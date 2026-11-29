@@ -1,0 +1,98 @@
+{
+  "label": "convert-mtp-bf16",
+  "started": "2026-11-28T22:10:47+0100",
+  "planned_s": 1800,
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 4.6,
+    "available_gib": 11.11,
+    "compressor_gib": 0.33,
+    "free_gib": 7.72,
+    "swap_used_gib": 3.96
+  },
+  "exit_code": -9,
+  "wall_s": 25.2,
+  "disk": {
+    "peak_outdir_gib": 52.493,
+    "free_before_gib": 828.78,
+    "min_free_gib": 826.4
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.6,
+      "compressor": 0.33,
+      "free": 7.74,
+      "swap_used": 3.95,
+      "anonymous": 2.7,
+      "file_backed": 3.09
+    },
+    "peak_proc_rss_gib": 9.81,
+    "peak_wired_gib": 1.68,
+    "peak_compressor_gib": 6.67,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 3.95,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.12,
+    "pageins_gib": 4.25,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 23.1,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.5
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 49,
+      "p50": 1.7,
+      "p99": 606.7,
+      "max": 606.7,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 910,
+      "p50": 9.2,
+      "p99": 10.1,
+      "max": 242.7,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 25,
+      "p50": 2.5,
+      "p99": 10.2,
+      "max": 10.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.22,
+      "mean": 0.15
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check stuck for >= 500 ms at t=22s in phase convert",
+  "responsive": false,
+  "memory_failure": false,
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16
+  },
+  "run": 1
+}

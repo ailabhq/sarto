@@ -1,0 +1,100 @@
+{
+  "label": "convert-mtp-bf16",
+  "started": "2026-11-28T22:12:18+0100",
+  "planned_s": 1800,
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 5.1,
+    "available_gib": 9.99,
+    "compressor_gib": 0.31,
+    "free_gib": 6.7,
+    "swap_used_gib": 3.68
+  },
+  "exit_code": 0,
+  "wall_s": 41.4,
+  "disk": {
+    "peak_outdir_gib": 55.652,
+    "free_before_gib": 826.4,
+    "min_free_gib": 823.24
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.63,
+      "compressor": 0.32,
+      "free": 6.46,
+      "swap_used": 3.65,
+      "anonymous": 3.81,
+      "file_backed": 3.25
+    },
+    "peak_proc_rss_gib": 9.57,
+    "peak_wired_gib": 1.68,
+    "peak_compressor_gib": 7.77,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 3.66,
+    "swapouts_gib": 0.04,
+    "pageouts_gib": 0.33,
+    "pageins_gib": 5.7,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 38.9,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 7.2
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 82,
+      "p50": 1.6,
+      "p99": 45.4,
+      "max": 45.4,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 1522,
+      "p50": 8.4,
+      "p99": 10.1,
+      "max": 157.5,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 41,
+      "p50": 2.6,
+      "p99": 46.6,
+      "max": 46.6,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "bun": 1.22
+    },
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.34,
+      "mean": 0.19
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "memory_failure": false,
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16
+  },
+  "run": 2
+}

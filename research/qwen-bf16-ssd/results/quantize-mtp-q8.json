@@ -1,0 +1,104 @@
+{
+  "label": "quantize-mtp-q8",
+  "started": "2026-11-28T22:16:56+0100",
+  "planned_s": 900,
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 12.4,
+    "available_gib": 8.99,
+    "compressor_gib": 0.38,
+    "free_gib": 4.32,
+    "swap_used_gib": 2.55
+  },
+  "exit_code": 0,
+  "wall_s": 26.4,
+  "disk": {
+    "peak_outdir_gib": 58.6,
+    "free_before_gib": 823.24,
+    "min_free_gib": 820.29
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.7,
+      "compressor": 0.38,
+      "free": 4.26,
+      "swap_used": 2.55,
+      "anonymous": 4.84,
+      "file_backed": 4.29
+    },
+    "peak_proc_rss_gib": 8.01,
+    "peak_wired_gib": 1.71,
+    "peak_compressor_gib": 8.1,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 2.78,
+    "swapouts_gib": 0.24,
+    "pageouts_gib": 0.83,
+    "pageins_gib": 6.22,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 24.3,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 8.2
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 53,
+      "p50": 1.0,
+      "p99": 7.8,
+      "max": 7.8,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 1095,
+      "p50": 3.2,
+      "p99": 10.5,
+      "max": 64.9,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 27,
+      "p50": 2.6,
+      "p99": 47.6,
+      "max": 47.6,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "bun": 1.32
+    },
+    "foreign_procs_over_quarter_core": {
+      "python3.13": 0.99,
+      "0.11.0": 0.54,
+      "cp": 0.38
+    },
+    "foreign_cores": {
+      "max": 1.96,
+      "mean": 1.42
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "memory_failure": false,
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16
+  },
+  "run": 1
+}

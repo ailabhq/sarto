@@ -1,0 +1,2 @@
+[  2443.2] {"n_kv_max": 8448, "n_batch": 2048, "n_ubatch": 2048, "flash_attn": 1, "is_pp_shared": 1, "n_gpu_layers": 0, "n_threads": 4, "n_threads_batch": 4, "pp": 8000, "tg": 8, "pl": 1, "n_kv": 8008, "t_pp": 900.674194, "speed_pp": 8.882236, "t_tg": 1265.781738, "speed_tg": 0.006320, "t": 2166.456055, "speed": 3.696359}
+[  2443.2] 

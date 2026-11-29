@@ -1,0 +1,167 @@
+{
+  "local_bytes": 3164007072,
+  "header_bytes": {
+    "local": 10945156,
+    "published": 10945074
+  },
+  "kv_only_local": [
+    "general.basename",
+    "general.finetune"
+  ],
+  "kv_only_published": [],
+  "kv_differ": {},
+  "tensors": {
+    "local": 18,
+    "published": 18
+  },
+  "tensors_only_local": [],
+  "tensors_only_published": [],
+  "tensors_type_or_shape_differ": [],
+  "sampled_tensors": [
+    {
+      "tensor": "output.weight",
+      "type": 8,
+      "bytes": 1350860800,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "output.weight",
+      "type": 8,
+      "bytes": 1350860800,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "output_norm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "token_embd.weight",
+      "type": 8,
+      "bytes": 1350860800,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "token_embd.weight",
+      "type": 8,
+      "bytes": 1350860800,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_k.weight",
+      "type": 8,
+      "bytes": 5570560,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_k_norm.weight",
+      "type": 0,
+      "bytes": 1024,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_norm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_norm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_output.weight",
+      "type": 8,
+      "bytes": 33423360,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_q.weight",
+      "type": 8,
+      "bytes": 66846720,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_q_norm.weight",
+      "type": 0,
+      "bytes": 1024,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_q_norm.weight",
+      "type": 0,
+      "bytes": 1024,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.attn_v.weight",
+      "type": 8,
+      "bytes": 5570560,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.ffn_down.weight",
+      "type": 8,
+      "bytes": 94699520,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.ffn_gate.weight",
+      "type": 8,
+      "bytes": 94699520,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.ffn_gate.weight",
+      "type": 8,
+      "bytes": 94699520,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.ffn_up.weight",
+      "type": 8,
+      "bytes": 94699520,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.nextn.eh_proj.weight",
+      "type": 8,
+      "bytes": 55705600,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.nextn.enorm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.nextn.enorm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.nextn.hnorm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.nextn.shared_head_norm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    },
+    {
+      "tensor": "blk.64.post_attention_norm.weight",
+      "type": 0,
+      "bytes": 20480,
+      "first_last_mib_equal": true
+    }
+  ],
+  "sampled_all_equal": true
+}

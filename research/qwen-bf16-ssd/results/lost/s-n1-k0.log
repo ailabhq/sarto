@@ -1,0 +1,28 @@
+[     0.4] 0.00.207.739 I srv  llama_server: initializing ...
+[     0.4] 0.00.207.745 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[     0.4] 0.00.209.139 I srv  init_listene: The UI is disabled
+[     0.4] 0.00.209.140 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+[     0.4] 0.00.209.570 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[     0.4] 0.00.212.126 I srv    load_model: loading model '/Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf'
+[   109.8] 1.49.610.821 I cmn          init: llama threadpool init, n_threads = 4
+[   440.7] 7.20.554.023 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'
+[   440.7] 7.20.554.655 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+[   440.7] 7.20.564.699 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[   440.7] 7.20.564.725 I srv  server_run_i: model loaded
+[   440.7] 7.20.565.372 I srv  server_on_li: listening on http://127.0.0.1:8090
+[   441.1] 7.20.922.436 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   441.1] 7.20.922.454 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[   651.8] 10.51.649.716 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.26, t = 210.73 s / 9.72 tokens per second
+[   868.3] 14.28.179.833 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.51, t = 427.26 s / 9.59 tokens per second
+[  1083.1] 18.02.966.318 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5952, progress = 0.74, t = 642.04 s / 9.27 tokens per second
+[  1311.9] 21.51.725.348 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7996, progress = 1.00, t = 870.80 s / 9.18 tokens per second
+[  1311.9] 21.51.726.132 W slot create_check: id  0 | task 0 | erasing old context checkpoint (pos_min = 5951, pos_max = 5951, n_tokens = 5952, size = 149.626 MiB)
+[  1478.7] 24.38.501.799 I slot print_timing: id  0 | task 0 | prompt eval time = 1037579.15 ms /  8000 tokens (  129.70 ms per token,     7.71 tokens per second)
+[  1478.7] 24.38.501.801 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+[  1478.7] 24.38.501.802 I slot print_timing: id  0 | task 0 |       total time = 1037579.15 ms /  8001 tokens
+[  1478.7] 24.38.501.802 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+[  1478.7] 24.38.501.802 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[  1478.7] 24.38.503.179 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8000, truncated = 0
+[  1478.7] 24.38.510.655 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+[  1478.7] 24.38.510.684 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+[  1478.7] 24.38.566.968 W slot create_check: id  0 | task 6 | erasing old context checkpoint (pos_min = 7995, pos_max = 7995, n_tokens = 7996, size = 149.626 MiB)

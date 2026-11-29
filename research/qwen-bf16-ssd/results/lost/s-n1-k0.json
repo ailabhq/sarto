@@ -1,0 +1,170 @@
+{
+  "config": "s-n1-k0",
+  "runner": "server",
+  "n_seq": 1,
+  "draft_k": 0,
+  "gen_tokens": 8,
+  "prompt_tokens": 8000,
+  "ubatch": 2048,
+  "model": "Qwen3.8-27B-BF16.gguf",
+  "model_bytes": 53808276768,
+  "draft": null,
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "22b99122e1dfe1d8a5175bfa2eaa8389699c0b92",
+    "has_gdn_replay_31669": true
+  },
+  "extra_args": [],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 2700
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-11-29T00:32:35+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 5.1,
+    "available_gib": 9.61,
+    "compressor_gib": 2.15,
+    "free_gib": 7.88,
+    "swap_used_gib": 1.9
+  },
+  "file_backed_at_start_gib": 1.0,
+  "placement": [
+    "--fit",
+    "off",
+    "-ngl",
+    "0"
+  ],
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m /Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf -c 8704 -np 1 -fa on -b 2048 -ub 2048 --cache-ram 0 -ctxcp 1 --port 8090 --no-webui -lv 3 --fit off -ngl 0",
+  "load_s": 441.0,
+  "prefill": [
+    {
+      "end": 1037.6,
+      "prompt_n": 8000,
+      "prompt_ms": 1037579.153
+    }
+  ],
+  "prefill_all_s": 1037.6,
+  "prefill_tps": 7.71,
+  "requests": [
+    {
+      "first_token_s": 166.0,
+      "tokens": 4,
+      "error": "ChunkedEncodingError: Response ended prematurely",
+      "prompt_n": null,
+      "cache_n": null,
+      "predicted_n": null,
+      "predicted_ms": null,
+      "predicted_per_second": null,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "chunks": [
+        [
+          166.05,
+          1
+        ],
+        [
+          324.94,
+          1
+        ],
+        [
+          483.32,
+          1
+        ],
+        [
+          642.45,
+          1
+        ]
+      ]
+    }
+  ],
+  "decode": {
+    "all_decoding_s": 476.4,
+    "tokens": 3,
+    "tps": 0.0063,
+    "tok_per_h": 23,
+    "chunk_gap_s_median": 158.9
+  },
+  "decode_tps": 0.0063,
+  "decode_tok_per_h": 23,
+  "tokens_per_step": 1.0,
+  "memory": {
+    "baseline": {
+      "wired": 1.99,
+      "compressor": 2.15,
+      "free": 7.86,
+      "swap_used": 1.9,
+      "anonymous": 2.47,
+      "file_backed": 1.0
+    },
+    "peak_proc_rss_gib": 8.82,
+    "peak_wired_gib": 2.3,
+    "peak_compressor_gib": 4.86,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 1.9,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.03,
+    "pageins_gib": 614.83,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 2325.4,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 4603,
+      "p50": 1.0,
+      "p99": 2.1,
+      "max": 13.9,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 95135,
+      "p50": 3.9,
+      "p99": 10.0,
+      "max": 17.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 2309,
+      "p50": 2.9,
+      "p99": 6.3,
+      "max": 11.9,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "mediaanalysisd": 0.84
+    },
+    "foreign_cores": {
+      "max": 1.12,
+      "mean": 0.25
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "stall": false,
+  "log_excerpt": [
+    "[   440.7] 7.20.554.023 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "finished": "2026-11-29T01:12:27+0100",
+  "volume_lost": true,
+  "note": "SSD1 reset at 01:12:21 and did not re-enumerate; the server died mid-decode (4 tokens at 159 s/step)"
+}

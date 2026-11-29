@@ -1,0 +1,60 @@
+{
+  "limit_gib_per_test": 2.0,
+  "fs_block": 1048576,
+  "tests": [
+    {
+      "mode": "nocache",
+      "block_mib": 8.0,
+      "threads": 1,
+      "bytes": 2147483648,
+      "s": 4.27,
+      "gb_per_s": 0.503,
+      "file": "model-00001-of-00018.safetensors"
+    },
+    {
+      "mode": "nocache",
+      "block_mib": 1.0,
+      "threads": 1,
+      "bytes": 2147483648,
+      "s": 4.44,
+      "gb_per_s": 0.483,
+      "file": "model-00002-of-00018.safetensors"
+    },
+    {
+      "mode": "nocache",
+      "block_mib": 4.0,
+      "threads": 4,
+      "bytes": 2147483648,
+      "s": 4.16,
+      "gb_per_s": 0.517,
+      "file": "model-00003-of-00018.safetensors"
+    },
+    {
+      "mode": "nocache",
+      "block_mib": 1.0,
+      "threads": 8,
+      "bytes": 2147483648,
+      "s": 4.22,
+      "gb_per_s": 0.509,
+      "file": "model-00004-of-00018.safetensors"
+    },
+    {
+      "mode": "buffered",
+      "block_mib": 8.0,
+      "threads": 1,
+      "bytes": 2099339864,
+      "s": 3.92,
+      "gb_per_s": 0.535,
+      "file": "model-00005-of-00018.safetensors"
+    },
+    {
+      "mode": "mmap",
+      "block_mib": 0.015625,
+      "threads": 1,
+      "bytes": 2147483648,
+      "s": 5.4,
+      "gb_per_s": 0.398,
+      "file": "model-00006-of-00018.safetensors"
+    }
+  ]
+}
