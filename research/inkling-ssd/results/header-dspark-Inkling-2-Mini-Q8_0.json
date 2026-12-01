@@ -1,0 +1,16 @@
+{
+  "architecture": "dflash",
+  "n_tensors": 58,
+  "file_bytes": 404128640,
+  "types": {
+    "F32": {
+      "tensors": 27,
+      "bytes": 918656
+    },
+    "Q8_0": {
+      "tensors": 31,
+      "bytes": 391276096
+    }
+  },
+  "expert_types": []
+}

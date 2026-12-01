@@ -1,0 +1,24 @@
+{
+  "architecture": "inkling2_loop",
+  "n_tensors": 744,
+  "file_bytes": 22924076128,
+  "types": {
+    "F32": {
+      "tensors": 518,
+      "bytes": 147544064
+    },
+    "BF16": {
+      "tensors": 186,
+      "bytes": 11298373632
+    },
+    "NVFP4": {
+      "tensors": 40,
+      "bytes": 11466178560
+    }
+  },
+  "expert_types": [
+    "BF16",
+    "F32",
+    "NVFP4"
+  ]
+}
