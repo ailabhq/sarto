@@ -1,0 +1,76 @@
+W1201 21:31:14.452000 86065 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+$IMG_ROOT/diffusers/src/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading pipeline components...:  67%|██████▋   | 2/3 [00:00<00:00,  8.26it/s]
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s][A
+
+Loading weights:  15%|█▌        | 60/398 [00:00<00:00, 540.05it/s][A
+
+Loading weights:  29%|██▉       | 115/398 [00:00<00:00, 516.93it/s][A
+
+Loading weights:  42%|████▏     | 167/398 [00:00<00:00, 465.32it/s][A
+
+Loading weights:  60%|█████▉    | 237/398 [00:00<00:00, 532.82it/s][A
+
+Loading weights:  76%|███████▌  | 301/398 [00:00<00:00, 554.89it/s][A
+
+Loading weights:  91%|█████████ | 363/398 [00:00<00:00, 561.92it/s][A
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 581.12it/s]
+
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.54it/s]
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.95it/s]
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 66.58it/s]
+
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading pipeline components...:  67%|██████▋   | 2/3 [00:00<00:00,  7.49it/s]
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s][A
+
+Loading weights:  14%|█▍        | 55/398 [00:00<00:00, 547.00it/s][A
+
+Loading weights:  28%|██▊       | 110/398 [00:00<00:00, 483.21it/s][A
+
+Loading weights:  40%|███▉      | 159/398 [00:00<00:00, 413.27it/s][A
+
+Loading weights:  52%|█████▏    | 207/398 [00:00<00:00, 418.65it/s][A
+
+Loading weights:  71%|███████   | 283/398 [00:00<00:00, 523.76it/s][A
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 603.94it/s]
+
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.52it/s]
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.91it/s]
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 96.31it/s]
+
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading pipeline components...:  67%|██████▋   | 2/3 [00:00<00:00,  5.71it/s]
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s][A
+
+Loading weights:  12%|█▏        | 47/398 [00:00<00:00, 460.87it/s][A
+
+Loading weights:  25%|██▌       | 100/398 [00:00<00:00, 490.65it/s][A
+
+Loading weights:  38%|███▊      | 150/398 [00:00<00:00, 431.88it/s][A
+
+Loading weights:  49%|████▊     | 194/398 [00:00<00:00, 405.06it/s][A
+
+Loading weights:  61%|██████▏   | 244/398 [00:00<00:00, 432.90it/s][A
+
+Loading weights:  72%|███████▏  | 288/398 [00:00<00:00, 430.53it/s][A
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 598.23it/s]
+
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.40it/s]
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.71it/s]
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+100%|██████████| 4/4 [00:00<00:00, 76.38it/s]

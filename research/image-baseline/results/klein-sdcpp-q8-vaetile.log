@@ -1,0 +1,622 @@
+[V] version: stable-diffusion.cpp version master-1133-52491bd, commit 52491bd --- main.cpp:87
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.071 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.034 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.071 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.067 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.024 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.069 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.048 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.005 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.023 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.044 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.029 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.039 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.065 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.017 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.053 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.060 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.043 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.053 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.005 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.021 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.008 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.021 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.008 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.063 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.071 sec (max single = 0.071 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB
+[V] System Info: 
+   NEON = 1 |    ARM_FMA = 1 |    FP16_VA = 1 |    MATMUL_INT8 = 1 |    DOTPROD = 1 |    SME = 1 |    SME2 = 1 |    ACCELERATE = 1 |    REPACK = 1 |  --- main.cpp:88
+[I] listening on: http://127.0.0.1:8091 --- main.cpp:164
+[V] parse '$MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=149, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b-Q8_0.gguf) --- generation.cpp:124
+[V] parse '$MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=149, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[V] Initializing backend: MTL0 --- ggml_extend_backend.cpp:421
+[I] ggml: ggml_metal_init: allocating
+[I] ggml: ggml_metal_init: found device: Apple M4
+[I] ggml: ggml_metal_init: picking default device: Apple M4
+[I] ggml: ggml_metal_init: use fusion         = true
+[I] ggml: ggml_metal_init: use concurrency    = true
+[I] ggml: ggml_metal_init: use graph optimize = true
+2026-12-01 18:16:42.686 sd-server[24484:22377745] sd.cpp Metal INT8: using TensorOps INT8 x INT8 -> INT32
+[V] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24 --- flux.hpp:192
+[I] flash attention auto: MTL0 -> on (probe: normal 5.763 ms, flash 4.589 ms) --- flash_attn.cpp:99
+[I] conv2d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 4101.40 MiB --- model_runtime.cpp:483
+[V] parse '$MODELS/unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=398, metadata_kv_count=32 --- gguf_reader_ext.h:225
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728 --- llm.hpp:464
+[I] Conditioner model weights: 4076.43 MiB --- model_runtime.cpp:483
+[V] parse '$MODELS/Comfy-Org/flux2-klein-4B/split_files/vae/flux2-vae.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:483
+[V] auto-fit plan: 3 models, 3 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:75
+[V]   load_dit: 4101.40 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 4076.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] parse '<|im_start|>user\nA red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- conditioner.hpp:2290
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail" to 25 tokens ["A", "Ġred", "Ġfox", "Ġsitting", "Ġin", "Ġa", "Ġsnowy", "Ġpine", "Ġforest", "Ġat", "Ġdawn", ",", "Ġsoft", "Ġgolden", "Ġlight", "Ġthrough", "Ġthe", "Ġtrees", ",", "Ġphot", "oreal", "istic", ",", "Ġhigh", "Ġdetail", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 298/398 tensors from $MODELS/unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf --- model_loader.cpp:1184
+
+  |###                                               |  16/298 - 267.08MB/s[K
+  |####                                              |  23/298 - 312.79MB/s[K
+  |######                                            |  34/298 - 375.86MB/s[K
+  |########                                          |  45/298 - 404.66MB/s[K
+  |##########                                        |  54/298 - 397.37MB/s[K
+  |###########                                       |  65/298 - 412.53MB/s[K
+  |#############                                     |  75/298 - 405.93MB/s[K
+  |###############                                   |  86/298 - 429.76MB/s[K
+  |################                                  |  95/298 - 430.51MB/s[K
+  |##################                                | 106/298 - 437.05MB/s[K
+  |####################                              | 115/298 - 427.47MB/s[K
+  |######################                            | 126/298 - 432.50MB/s[K
+  |#######################                           | 133/298 - 427.04MB/s[K
+  |########################                          | 142/298 - 422.69MB/s[K
+  |##########################                        | 153/298 - 427.17MB/s[K
+  |############################                      | 163/298 - 423.36MB/s[K
+  |##############################                    | 174/298 - 427.39MB/s[K
+  |###############################                   | 182/298 - 427.53MB/s[K
+  |#################################                 | 192/298 - 428.77MB/s[K
+  |##################################                | 199/298 - 425.00MB/s[K
+  |###################################               | 208/298 - 422.59MB/s[K
+  |#####################################             | 219/298 - 426.39MB/s[K
+  |#######################################           | 229/298 - 424.58MB/s[K
+  |#########################################         | 240/298 - 427.47MB/s[K
+  |##########################################        | 248/298 - 427.33MB/s[K
+  |###########################################       | 255/298 - 427.19MB/s[K
+  |#############################################     | 265/298 - 424.93MB/s[K
+  |###############################################   | 276/298 - 427.47MB/s[K
+  |################################################  | 285/298 - 425.49MB/s[K
+  |##################################################| 296/298 - 427.57MB/s[K
+  |##################################################| 298/298 - 418.71MB/s[K
+[I] loading tensors completed, taking 7.54s (read: 6.66s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (3155.85 MB, 298 tensors, 4 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] qwen3 compute buffer size: 62.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] qwen3 compute buffer size: 1.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[I] computing condition graph completed, taking 8535 ms --- conditioner.hpp:3451
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:129
+[V] free compute buffer: 62.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 1.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] flux build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[I] loading 149/149 tensors from $MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q8_0.gguf --- model_loader.cpp:1184
+
+  |####                                              |  11/149 - 227.69MB/s[K
+  |######                                            |  16/149 - 341.52MB/s[K
+  |#######                                           |  18/149 - 366.03MB/s[K
+  |########                                          |  23/149 - 354.17MB/s[K
+  |##########                                        |  29/149 - 401.87MB/s[K
+  |############                                      |  34/149 - 410.80MB/s[K
+  |#############                                     |  36/149 - 410.66MB/s[K
+  |##############                                    |  41/149 - 400.59MB/s[K
+  |################                                  |  46/149 - 408.44MB/s[K
+  |#################                                 |  48/149 - 409.37MB/s[K
+  |##################                                |  53/149 - 402.28MB/s[K
+  |####################                              |  59/149 - 419.95MB/s[K
+  |#####################                             |  61/149 - 419.01MB/s[K
+  |#####################                             |  61/149 - 388.70MB/s[K
+  |#####################                             |  62/149 - 397.81MB/s[K
+  |#######################                           |  66/149 - 416.98MB/s[K
+  |#######################                           |  67/149 - 416.56MB/s[K
+  |########################                          |  71/149 - 426.42MB/s[K
+  |#########################                         |  74/149 - 413.42MB/s[K
+  |###########################                       |  78/149 - 423.05MB/s[K
+  |###########################                       |  79/149 - 422.71MB/s[K
+  |############################                      |  82/149 - 412.36MB/s[K
+  |#############################                     |  86/149 - 420.45MB/s[K
+  |###############################                   |  90/149 - 427.78MB/s[K
+  |###############################                   |  91/149 - 427.38MB/s[K
+  |################################                  |  94/149 - 417.83MB/s[K
+  |#################################                 |  98/149 - 424.36MB/s[K
+  |###################################               | 102/149 - 431.08MB/s[K
+  |###################################               | 103/149 - 430.34MB/s[K
+  |####################################              | 106/149 - 422.03MB/s[K
+  |#####################################             | 110/149 - 428.11MB/s[K
+  |######################################            | 111/149 - 427.53MB/s[K
+  |#######################################           | 114/149 - 420.31MB/s[K
+  |########################################          | 118/149 - 425.42MB/s[K
+  |#########################################         | 122/149 - 430.42MB/s[K
+  |##########################################        | 123/149 - 429.78MB/s[K
+  |###########################################       | 126/149 - 423.17MB/s[K
+  |############################################      | 130/149 - 427.62MB/s[K
+  |############################################      | 131/149 - 427.63MB/s[K
+  |##############################################    | 135/149 - 425.18MB/s[K
+  |###############################################   | 139/149 - 429.50MB/s[K
+  |################################################  | 143/149 - 432.52MB/s[K
+  |################################################# | 146/149 - 426.62MB/s[K
+  |##################################################| 149/149 - 436.69MB/s[K
+[I] loading tensors completed, taking 9.39s (read: 9.24s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.04s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (4101.40 MB, 149 tensors, 5 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 1172.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 21.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  26.14s/it - ETA 01:18[K[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+
+  |=========================>                        | 2/4 -  16.41s/it - ETA 00:42[K
+  |=====================================>            | 3/4 -  16.78s/it - ETA 00:19[K
+  |==================================================| 4/4 -  17.25s/it[K
+[I] sampling completed, taking 76.58s --- sampling.cpp:99
+[V] free compute buffer: 1172.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 21.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:178
+[V] processing 49 tiles --- tiling.cpp:179
+[V] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 140/251 tensors from $MODELS/Comfy-Org/flux2-klein-4B/split_files/vae/flux2-vae.safetensors --- model_loader.cpp:1184
+
+  |####################################              |  99/140 - 299.65MB/s[K
+  |################################################# | 137/140 - 408.77MB/s[K
+  |##################################################| 140/140 - 302.37MB/s[K
+[I] loading tensors completed, taking 0.63s (read: 0.43s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers ( 94.72 MB, 140 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] vae compute buffer size: 416.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 0.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |=>                                                |  1/49 -   1.44s/it - ETA 01:09[K
+  |==>                                               |  2/49 -   1.29it/s - ETA 00:52[K
+  |===>                                              |  3/49 -   1.29it/s - ETA 00:45[K
+  |====>                                             |  4/49 -   1.29it/s - ETA 00:42[K
+  |=====>                                            |  5/49 -   1.29it/s - ETA 00:39[K
+  |======>                                           |  6/49 -   1.29it/s - ETA 00:38[K
+  |=======>                                          |  7/49 -   1.29it/s - ETA 00:36[K
+  |========>                                         |  8/49 -   1.29it/s - ETA 00:35[K
+  |=========>                                        |  9/49 -   1.30it/s - ETA 00:33[K
+  |==========>                                       | 10/49 -   1.29it/s - ETA 00:32[K
+  |===========>                                      | 11/49 -   1.29it/s - ETA 00:31[K
+  |============>                                     | 12/49 -   1.29it/s - ETA 00:30[K
+  |=============>                                    | 13/49 -   1.29it/s - ETA 00:29[K
+  |==============>                                   | 14/49 -   1.30it/s - ETA 00:28[K
+  |===============>                                  | 15/49 -   1.29it/s - ETA 00:27[K
+  |================>                                 | 16/49 -   1.29it/s - ETA 00:26[K
+  |=================>                                | 17/49 -   1.29it/s - ETA 00:26[K
+  |==================>                               | 18/49 -   1.29it/s - ETA 00:25[K
+  |===================>                              | 19/49 -   1.29it/s - ETA 00:24[K
+  |====================>                             | 20/49 -   1.29it/s - ETA 00:23[K
+  |=====================>                            | 21/49 -   1.29it/s - ETA 00:22[K
+  |======================>                           | 22/49 -   1.29it/s - ETA 00:21[K
+  |=======================>                          | 23/49 -   1.29it/s - ETA 00:20[K
+  |========================>                         | 24/49 -   1.29it/s - ETA 00:20[K
+  |=========================>                        | 25/49 -   1.29it/s - ETA 00:19[K
+  |==========================>                       | 26/49 -   1.29it/s - ETA 00:18[K
+  |===========================>                      | 27/49 -   1.30it/s - ETA 00:17[K
+  |============================>                     | 28/49 -   1.29it/s - ETA 00:16[K
+  |=============================>                    | 29/49 -   1.29it/s - ETA 00:15[K
+  |==============================>                   | 30/49 -   1.29it/s - ETA 00:15[K
+  |===============================>                  | 31/49 -   1.29it/s - ETA 00:14[K
+  |================================>                 | 32/49 -   1.30it/s - ETA 00:13[K
+  |=================================>                | 33/49 -   1.30it/s - ETA 00:12[K
+  |==================================>               | 34/49 -   1.29it/s - ETA 00:11[K
+  |===================================>              | 35/49 -   1.29it/s - ETA 00:11[K
+  |====================================>             | 36/49 -   1.29it/s - ETA 00:10[K
+  |=====================================>            | 37/49 -   1.29it/s - ETA 00:09[K
+  |======================================>           | 38/49 -   1.29it/s - ETA 00:08[K
+  |=======================================>          | 39/49 -   1.29it/s - ETA 00:07[K
+  |========================================>         | 40/49 -   1.30it/s - ETA 00:07[K
+  |=========================================>        | 41/49 -   1.29it/s - ETA 00:06[K
+  |==========================================>       | 42/49 -   1.29it/s - ETA 00:05[K
+  |===========================================>      | 43/49 -   1.29it/s - ETA 00:04[K
+  |============================================>     | 44/49 -   1.29it/s - ETA 00:03[K
+  |=============================================>    | 45/49 -   1.29it/s - ETA 00:03[K
+  |==============================================>   | 46/49 -   1.29it/s - ETA 00:02[K
+  |===============================================>  | 47/49 -   1.29it/s - ETA 00:01[K
+  |================================================> | 48/49 -   1.29it/s - ETA 00:00[K
+  |==================================================| 49/49 -   1.29it/s[K
+[V] free compute buffer: 416.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.13 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 38.60s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.40 MiB --- run_plan.cpp:75
+[V]   load_dit: 4101.40 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 4076.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] parse '<|im_start|>user\nA cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- conditioner.hpp:2290
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style" to 26 tokens ["A", "Ġcozy", "Ġbook", "shop", "Ġinterior", "Ġwith", "Ġtall", "Ġwooden", "Ġshelves", "Ġand", "Ġa", "Ġcat", "Ġasleep", "Ġon", "Ġa", "Ġstack", "Ġof", "Ġbooks", ",", "Ġwarm", "Ġlamp", "Ġlight", ",", "Ġwater", "color", "Ġstyle", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 compute buffer size: 62.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] qwen3 compute buffer size: 1.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[I] computing condition graph completed, taking 948 ms --- conditioner.hpp:3451
+[V] conditioning cache stored (2/4) --- conditioning_cache.h:129
+[V] free compute buffer: 62.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 1.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 1172.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 21.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  17.44s/it - ETA 00:52[K
+  |=========================>                        | 2/4 -  17.51s/it - ETA 00:34[K
+  |=====================================>            | 3/4 -  17.51s/it - ETA 00:17[K
+  |==================================================| 4/4 -  17.51s/it[K
+[I] sampling completed, taking 69.97s --- sampling.cpp:99
+[V] free compute buffer: 1172.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 21.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:178
+[V] processing 49 tiles --- tiling.cpp:179
+[V] vae compute buffer size: 416.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 0.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |=>                                                |  1/49 -   1.12it/s - ETA 00:42[K
+  |==>                                               |  2/49 -   1.26it/s - ETA 00:39[K
+  |===>                                              |  3/49 -   1.28it/s - ETA 00:37[K
+  |====>                                             |  4/49 -   1.28it/s - ETA 00:36[K
+  |=====>                                            |  5/49 -   1.29it/s - ETA 00:35[K
+  |======>                                           |  6/49 -   1.29it/s - ETA 00:34[K
+  |=======>                                          |  7/49 -   1.29it/s - ETA 00:33[K
+  |========>                                         |  8/49 -   1.29it/s - ETA 00:32[K
+  |=========>                                        |  9/49 -   1.29it/s - ETA 00:31[K
+  |==========>                                       | 10/49 -   1.29it/s - ETA 00:30[K
+  |===========>                                      | 11/49 -   1.29it/s - ETA 00:29[K
+  |============>                                     | 12/49 -   1.29it/s - ETA 00:29[K
+  |=============>                                    | 13/49 -   1.30it/s - ETA 00:28[K
+  |==============>                                   | 14/49 -   1.29it/s - ETA 00:27[K
+  |===============>                                  | 15/49 -   1.29it/s - ETA 00:26[K
+  |================>                                 | 16/49 -   1.29it/s - ETA 00:25[K
+  |=================>                                | 17/49 -   1.29it/s - ETA 00:25[K
+  |==================>                               | 18/49 -   1.29it/s - ETA 00:24[K
+  |===================>                              | 19/49 -   1.29it/s - ETA 00:23[K
+  |====================>                             | 20/49 -   1.29it/s - ETA 00:22[K
+  |=====================>                            | 21/49 -   1.29it/s - ETA 00:21[K
+  |======================>                           | 22/49 -   1.29it/s - ETA 00:21[K
+  |=======================>                          | 23/49 -   1.29it/s - ETA 00:20[K
+  |========================>                         | 24/49 -   1.29it/s - ETA 00:19[K
+  |=========================>                        | 25/49 -   1.29it/s - ETA 00:18[K
+  |==========================>                       | 26/49 -   1.29it/s - ETA 00:17[K
+  |===========================>                      | 27/49 -   1.29it/s - ETA 00:17[K
+  |============================>                     | 28/49 -   1.29it/s - ETA 00:16[K
+  |=============================>                    | 29/49 -   1.29it/s - ETA 00:15[K
+  |==============================>                   | 30/49 -   1.29it/s - ETA 00:14[K
+  |===============================>                  | 31/49 -   1.29it/s - ETA 00:14[K
+  |================================>                 | 32/49 -   1.29it/s - ETA 00:13[K
+  |=================================>                | 33/49 -   1.29it/s - ETA 00:12[K
+  |==================================>               | 34/49 -   1.30it/s - ETA 00:11[K
+  |===================================>              | 35/49 -   1.29it/s - ETA 00:10[K
+  |====================================>             | 36/49 -   1.29it/s - ETA 00:10[K
+  |=====================================>            | 37/49 -   1.29it/s - ETA 00:09[K
+  |======================================>           | 38/49 -   1.29it/s - ETA 00:08[K
+  |=======================================>          | 39/49 -   1.29it/s - ETA 00:07[K
+  |========================================>         | 40/49 -   1.29it/s - ETA 00:07[K
+  |=========================================>        | 41/49 -   1.29it/s - ETA 00:06[K
+  |==========================================>       | 42/49 -   1.30it/s - ETA 00:05[K
+  |===========================================>      | 43/49 -   1.29it/s - ETA 00:04[K
+  |============================================>     | 44/49 -   1.29it/s - ETA 00:03[K
+  |=============================================>    | 45/49 -   1.29it/s - ETA 00:03[K
+  |==============================================>   | 46/49 -   1.29it/s - ETA 00:02[K
+  |===============================================>  | 47/49 -   1.29it/s - ETA 00:01[K
+  |================================================> | 48/49 -   1.29it/s - ETA 00:00[K
+  |==================================================| 49/49 -   1.29it/s[K
+[V] free compute buffer: 416.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.13 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 38.11s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.40 MiB --- run_plan.cpp:75
+[V]   load_dit: 4101.40 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 4076.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] parse '<|im_start|>user\nA neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['A neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- conditioner.hpp:2290
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt" to 28 tokens ["A", "Ġneon", "Ġsign", "Ġreading", "Ġ"", "OPEN", "ĠL", "ATE", """, "Ġabove", "Ġa", "Ġsmall", "Ġram", "en", "Ġshop", "Ġon", "Ġa", "Ġrainy", "Ġcity", "Ġstreet", "Ġat", "Ġnight", ",", "Ġreflections", "Ġon", "Ġthe", "Ġwet", "Ġasphalt", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 compute buffer size: 62.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] qwen3 compute buffer size: 1.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[I] computing condition graph completed, taking 946 ms --- conditioner.hpp:3451
+[V] conditioning cache stored (3/4) --- conditioning_cache.h:129
+[V] free compute buffer: 62.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 1.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 1172.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 21.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  17.38s/it - ETA 00:52[K
+  |=========================>                        | 2/4 -  17.49s/it - ETA 00:34[K
+  |=====================================>            | 3/4 -  17.50s/it - ETA 00:17[K
+  |==================================================| 4/4 -  17.51s/it[K
+[I] sampling completed, taking 69.87s --- sampling.cpp:99
+[V] free compute buffer: 1172.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 21.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:178
+[V] processing 49 tiles --- tiling.cpp:179
+[V] vae compute buffer size: 416.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 0.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |=>                                                |  1/49 -   1.12it/s - ETA 00:42[K
+  |==>                                               |  2/49 -   1.29it/s - ETA 00:39[K
+  |===>                                              |  3/49 -   1.29it/s - ETA 00:37[K
+  |====>                                             |  4/49 -   1.30it/s - ETA 00:36[K
+  |=====>                                            |  5/49 -   1.30it/s - ETA 00:35[K
+  |======>                                           |  6/49 -   1.30it/s - ETA 00:34[K
+  |=======>                                          |  7/49 -   1.30it/s - ETA 00:33[K
+  |========>                                         |  8/49 -   1.29it/s - ETA 00:32[K
+  |=========>                                        |  9/49 -   1.29it/s - ETA 00:31[K
+  |==========>                                       | 10/49 -   1.30it/s - ETA 00:30[K
+  |===========>                                      | 11/49 -   1.29it/s - ETA 00:29[K
+  |============>                                     | 12/49 -   1.29it/s - ETA 00:28[K
+  |=============>                                    | 13/49 -   1.30it/s - ETA 00:28[K
+  |==============>                                   | 14/49 -   1.29it/s - ETA 00:27[K
+  |===============>                                  | 15/49 -   1.29it/s - ETA 00:26[K
+  |================>                                 | 16/49 -   1.29it/s - ETA 00:25[K
+  |=================>                                | 17/49 -   1.28it/s - ETA 00:24[K
+  |==================>                               | 18/49 -   1.29it/s - ETA 00:24[K
+  |===================>                              | 19/49 -   1.28it/s - ETA 00:23[K
+  |====================>                             | 20/49 -   1.28it/s - ETA 00:22[K
+  |=====================>                            | 21/49 -   1.28it/s - ETA 00:21[K
+  |======================>                           | 22/49 -   1.28it/s - ETA 00:21[K
+  |=======================>                          | 23/49 -   1.28it/s - ETA 00:20[K
+  |========================>                         | 24/49 -   1.28it/s - ETA 00:19[K
+  |=========================>                        | 25/49 -   1.29it/s - ETA 00:18[K
+  |==========================>                       | 26/49 -   1.28it/s - ETA 00:17[K
+  |===========================>                      | 27/49 -   1.28it/s - ETA 00:17[K
+  |============================>                     | 28/49 -   1.28it/s - ETA 00:16[K
+  |=============================>                    | 29/49 -   1.28it/s - ETA 00:15[K
+  |==============================>                   | 30/49 -   1.28it/s - ETA 00:14[K
+  |===============================>                  | 31/49 -   1.28it/s - ETA 00:14[K
+  |================================>                 | 32/49 -   1.28it/s - ETA 00:13[K
+  |=================================>                | 33/49 -   1.28it/s - ETA 00:12[K
+  |==================================>               | 34/49 -   1.28it/s - ETA 00:11[K
+  |===================================>              | 35/49 -   1.28it/s - ETA 00:10[K
+  |====================================>             | 36/49 -   1.28it/s - ETA 00:10[K
+  |=====================================>            | 37/49 -   1.29it/s - ETA 00:09[K
+  |======================================>           | 38/49 -   1.28it/s - ETA 00:08[K
+  |=======================================>          | 39/49 -   1.28it/s - ETA 00:07[K
+  |========================================>         | 40/49 -   1.28it/s - ETA 00:07[K
+  |=========================================>        | 41/49 -   1.29it/s - ETA 00:06[K
+  |==========================================>       | 42/49 -   1.28it/s - ETA 00:05[K
+  |===========================================>      | 43/49 -   1.28it/s - ETA 00:04[K
+  |============================================>     | 44/49 -   1.29it/s - ETA 00:03[K
+  |=============================================>    | 45/49 -   1.29it/s - ETA 00:03[K
+  |==============================================>   | 46/49 -   1.29it/s - ETA 00:02[K
+  |===============================================>  | 47/49 -   1.28it/s - ETA 00:01[K
+  |================================================> | 48/49 -   1.28it/s - ETA 00:00[K
+  |==================================================| 49/49 -   1.28it/s[K
+[V] free compute buffer: 416.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.13 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 38.21s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.40 MiB --- run_plan.cpp:75
+[V]   load_dit: 4101.40 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 4076.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] parse '<|im_start|>user\nIsometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- conditioner.hpp:2290
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors" to 27 tokens ["Is", "ometric", "Ġillustration", "Ġof", "Ġa", "Ġtiny", "Ġisland", "Ġwith", "Ġa", "Ġl", "ighthouse", ",", "Ġtwo", "Ġsail", "boats", "Ġand", "Ġse", "ag", "ulls", ",", "Ġclean", "Ġvector", "Ġstyle", ",", "Ġpast", "el", "Ġcolors", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 compute buffer size: 62.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] qwen3 compute buffer size: 1.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[I] computing condition graph completed, taking 976 ms --- conditioner.hpp:3451
+[V] conditioning cache stored (4/4) --- conditioning_cache.h:129
+[V] free compute buffer: 62.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 1.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 1172.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 21.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  17.79s/it - ETA 00:53[K
+  |=========================>                        | 2/4 -  17.70s/it - ETA 00:35[K
+  |=====================================>            | 3/4 -  17.57s/it - ETA 00:17[K
+  |==================================================| 4/4 -  17.51s/it[K
+[I] sampling completed, taking 70.58s --- sampling.cpp:99
+[V] free compute buffer: 1172.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 21.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:178
+[V] processing 49 tiles --- tiling.cpp:179
+[V] vae compute buffer size: 416.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 0.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |=>                                                |  1/49 -   1.08it/s - ETA 00:44[K
+  |==>                                               |  2/49 -   1.29it/s - ETA 00:39[K
+  |===>                                              |  3/49 -   1.29it/s - ETA 00:37[K
+  |====>                                             |  4/49 -   1.29it/s - ETA 00:36[K
+  |=====>                                            |  5/49 -   1.30it/s - ETA 00:35[K
+  |======>                                           |  6/49 -   1.29it/s - ETA 00:34[K
+  |=======>                                          |  7/49 -   1.29it/s - ETA 00:33[K
+  |========>                                         |  8/49 -   1.29it/s - ETA 00:32[K
+  |=========>                                        |  9/49 -   1.29it/s - ETA 00:31[K
+  |==========>                                       | 10/49 -   1.29it/s - ETA 00:30[K
+  |===========>                                      | 11/49 -   1.29it/s - ETA 00:29[K
+  |============>                                     | 12/49 -   1.30it/s - ETA 00:29[K
+  |=============>                                    | 13/49 -   1.30it/s - ETA 00:28[K
+  |==============>                                   | 14/49 -   1.29it/s - ETA 00:27[K
+  |===============>                                  | 15/49 -   1.29it/s - ETA 00:26[K
+  |================>                                 | 16/49 -   1.29it/s - ETA 00:25[K
+  |=================>                                | 17/49 -   1.29it/s - ETA 00:25[K
+  |==================>                               | 18/49 -   1.29it/s - ETA 00:24[K
+  |===================>                              | 19/49 -   1.29it/s - ETA 00:23[K
+  |====================>                             | 20/49 -   1.29it/s - ETA 00:22[K
+  |=====================>                            | 21/49 -   1.29it/s - ETA 00:21[K
+  |======================>                           | 22/49 -   1.29it/s - ETA 00:21[K
+  |=======================>                          | 23/49 -   1.29it/s - ETA 00:20[K
+  |========================>                         | 24/49 -   1.29it/s - ETA 00:19[K
+  |=========================>                        | 25/49 -   1.29it/s - ETA 00:18[K
+  |==========================>                       | 26/49 -   1.29it/s - ETA 00:17[K
+  |===========================>                      | 27/49 -   1.29it/s - ETA 00:17[K
+  |============================>                     | 28/49 -   1.29it/s - ETA 00:16[K
+  |=============================>                    | 29/49 -   1.29it/s - ETA 00:15[K
+  |==============================>                   | 30/49 -   1.29it/s - ETA 00:14[K
+  |===============================>                  | 31/49 -   1.29it/s - ETA 00:14[K
+  |================================>                 | 32/49 -   1.29it/s - ETA 00:13[K
+  |=================================>                | 33/49 -   1.29it/s - ETA 00:12[K
+  |==================================>               | 34/49 -   1.29it/s - ETA 00:11[K
+  |===================================>              | 35/49 -   1.29it/s - ETA 00:10[K
+  |====================================>             | 36/49 -   1.30it/s - ETA 00:10[K
+  |=====================================>            | 37/49 -   1.30it/s - ETA 00:09[K
+  |======================================>           | 38/49 -   1.30it/s - ETA 00:08[K
+  |=======================================>          | 39/49 -   1.30it/s - ETA 00:07[K
+  |========================================>         | 40/49 -   1.30it/s - ETA 00:06[K
+  |=========================================>        | 41/49 -   1.30it/s - ETA 00:06[K
+  |==========================================>       | 42/49 -   1.30it/s - ETA 00:05[K
+  |===========================================>      | 43/49 -   1.29it/s - ETA 00:04[K
+  |============================================>     | 44/49 -   1.29it/s - ETA 00:03[K
+  |=============================================>    | 45/49 -   1.29it/s - ETA 00:03[K
+  |==============================================>   | 46/49 -   1.29it/s - ETA 00:02[K
+  |===============================================>  | 47/49 -   1.29it/s - ETA 00:01[K
+  |================================================> | 48/49 -   1.29it/s - ETA 00:00[K
+  |==================================================| 49/49 -   1.29it/s[K
+[V] free compute buffer: 416.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.13 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 38.07s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.40 MiB --- run_plan.cpp:75
+[V]   load_dit: 4101.40 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 4076.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[I] conditioning cache hit --- conditioning_cache.h:119
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 1172.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 21.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  17.08s/it - ETA 00:51[K
+  |=========================>                        | 2/4 -  17.30s/it - ETA 00:34[K
+  |=====================================>            | 3/4 -  17.37s/it - ETA 00:17[K
+  |==================================================| 4/4 -  17.39s/it[K
+[I] sampling completed, taking 69.14s --- sampling.cpp:99
+[V] free compute buffer: 1172.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 21.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:178
+[V] processing 49 tiles --- tiling.cpp:179
+[V] vae compute buffer size: 416.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 0.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |=>                                                |  1/49 -   1.16it/s - ETA 00:41[K
+  |==>                                               |  2/49 -   1.30it/s - ETA 00:38[K
+  |===>                                              |  3/49 -   1.29it/s - ETA 00:36[K
+  |====>                                             |  4/49 -   1.29it/s - ETA 00:35[K
+  |=====>                                            |  5/49 -   1.29it/s - ETA 00:34[K
+  |======>                                           |  6/49 -   1.29it/s - ETA 00:33[K
+  |=======>                                          |  7/49 -   1.29it/s - ETA 00:33[K
+  |========>                                         |  8/49 -   1.29it/s - ETA 00:32[K
+  |=========>                                        |  9/49 -   1.29it/s - ETA 00:31[K
+  |==========>                                       | 10/49 -   1.29it/s - ETA 00:30[K
+  |===========>                                      | 11/49 -   1.29it/s - ETA 00:29[K
+  |============>                                     | 12/49 -   1.29it/s - ETA 00:28[K
+  |=============>                                    | 13/49 -   1.29it/s - ETA 00:28[K
+  |==============>                                   | 14/49 -   1.29it/s - ETA 00:27[K
+  |===============>                                  | 15/49 -   1.30it/s - ETA 00:26[K
+  |================>                                 | 16/49 -   1.29it/s - ETA 00:25[K
+  |=================>                                | 17/49 -   1.29it/s - ETA 00:24[K
+  |==================>                               | 18/49 -   1.30it/s - ETA 00:24[K
+  |===================>                              | 19/49 -   1.29it/s - ETA 00:23[K
+  |====================>                             | 20/49 -   1.29it/s - ETA 00:22[K
+  |=====================>                            | 21/49 -   1.29it/s - ETA 00:21[K
+  |======================>                           | 22/49 -   1.30it/s - ETA 00:20[K
+  |=======================>                          | 23/49 -   1.29it/s - ETA 00:20[K
+  |========================>                         | 24/49 -   1.29it/s - ETA 00:19[K
+  |=========================>                        | 25/49 -   1.29it/s - ETA 00:18[K
+  |==========================>                       | 26/49 -   1.29it/s - ETA 00:17[K
+  |===========================>                      | 27/49 -   1.29it/s - ETA 00:17[K
+  |============================>                     | 28/49 -   1.29it/s - ETA 00:16[K
+  |=============================>                    | 29/49 -   1.29it/s - ETA 00:15[K
+  |==============================>                   | 30/49 -   1.29it/s - ETA 00:14[K
+  |===============================>                  | 31/49 -   1.29it/s - ETA 00:13[K
+  |================================>                 | 32/49 -   1.29it/s - ETA 00:13[K
+  |=================================>                | 33/49 -   1.29it/s - ETA 00:12[K
+  |==================================>               | 34/49 -   1.29it/s - ETA 00:11[K
+  |===================================>              | 35/49 -   1.29it/s - ETA 00:10[K
+  |====================================>             | 36/49 -   1.29it/s - ETA 00:10[K
+  |=====================================>            | 37/49 -   1.29it/s - ETA 00:09[K
+  |======================================>           | 38/49 -   1.29it/s - ETA 00:08[K
+  |=======================================>          | 39/49 -   1.29it/s - ETA 00:07[K
+  |========================================>         | 40/49 -   1.29it/s - ETA 00:06[K
+  |=========================================>        | 41/49 -   1.29it/s - ETA 00:06[K
+  |==========================================>       | 42/49 -   1.29it/s - ETA 00:05[K
+  |===========================================>      | 43/49 -   1.29it/s - ETA 00:04[K
+  |============================================>     | 44/49 -   1.29it/s - ETA 00:03[K
+  |=============================================>    | 45/49 -   1.29it/s - ETA 00:03[K
+  |==============================================>   | 46/49 -   1.29it/s - ETA 00:02[K
+  |===============================================>  | 47/49 -   1.29it/s - ETA 00:01[K
+  |================================================> | 48/49 -   1.29it/s - ETA 00:00[K
+  |==================================================| 49/49 -   1.29it/s[K
+[V] free compute buffer: 416.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.13 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 38.02s --- vae.hpp:372

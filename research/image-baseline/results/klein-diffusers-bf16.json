@@ -1,0 +1,323 @@
+{
+  "config": "klein-diffusers-bf16",
+  "runtime": "diffusers",
+  "runtime_version": {
+    "commit": "3d336834a7855493cb665b20db99bdcf0be8c7e8",
+    "diffusers": "0.44.0.dev0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "gguf": "0.19.0",
+    "optimum-quanto": "0.2.7",
+    "accelerate": "1.16.0"
+  },
+  "source_model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "task": "text-to-image",
+  "build": {
+    "pipeline": {
+      "repo": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+      "components": {
+        "text_encoder": {
+          "bytes": 8044981992,
+          "tensors": 398,
+          "bytes_by_dtype_gb": {
+            "BF16": 8.04
+          }
+        },
+        "transformer": {
+          "bytes": 7751109744,
+          "tensors": 169,
+          "bytes_by_dtype_gb": {
+            "BF16": 7.75
+          }
+        },
+        "vae": {
+          "bytes": 168120878,
+          "tensors": 251,
+          "bytes_by_dtype_gb": {
+            "BF16": 0.17,
+            "I64": 0.0
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T18:54:29+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 900
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 5.4,
+    "available_gib": 10.99,
+    "compressor_gib": 0.32,
+    "free_gib": 9.25,
+    "swap_used_gib": 3.1
+  },
+  "load_s": 2.89,
+  "cmdline": "-u ~/checkouts/image-baseline/research/image-baseline/diffusers_worker.py {\"model\": \"klein\", \"pipeline\": \"$MODELS/black-forest-labs/FLUX.2-klein-4B\", \"quantize_at_load\": null, \"width\": 1024, \"height\": 1024, \"steps\": 4, \"cfg\": 1.0}",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 131.55,
+      "since_start_s": 134.47,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "0a596171ae5a9c9f80beaffe6a5cccb4d6dd0b9e23f4aae7249798c5c26f9118",
+      "te_load_s": 22.43,
+      "encode_s": 7.73,
+      "te_peak_mps_gib": 8.79,
+      "after_te_free_mps_gib": 1.06,
+      "dit_vae_load_s": 52.98,
+      "denoise_decode_s": 46.93,
+      "dit_peak_mps_gib": 10.16
+    },
+    {
+      "i": 2,
+      "seconds": 123.77,
+      "since_start_s": 258.28,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "25f133e49d64511c7739f5dbdfbc156b762f2095ed8db251cdf5cf3ec98be83d",
+      "te_load_s": 22.55,
+      "encode_s": 12.47,
+      "te_peak_mps_gib": 8.06,
+      "after_te_free_mps_gib": 1.06,
+      "dit_vae_load_s": 39.84,
+      "denoise_decode_s": 47.79,
+      "dit_peak_mps_gib": 10.16
+    },
+    {
+      "i": 3,
+      "seconds": 116.84,
+      "since_start_s": 375.18,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "1a05ab989acfc9492c1f378e0e85905d9654ac4588c4495336b3ceb6a8c0b01f",
+      "te_load_s": 22.72,
+      "encode_s": 6.67,
+      "te_peak_mps_gib": 8.06,
+      "after_te_free_mps_gib": 1.06,
+      "dit_vae_load_s": 39.77,
+      "denoise_decode_s": 46.92,
+      "dit_peak_mps_gib": 10.16
+    },
+    {
+      "i": 4,
+      "seconds": 124.4,
+      "since_start_s": 499.62,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "45766374906d81a901aeace4a50bb32c235130f703aaa85cb82de0308e7f5886",
+      "te_load_s": 22.74,
+      "encode_s": 7.33,
+      "te_peak_mps_gib": 8.06,
+      "after_te_free_mps_gib": 1.06,
+      "dit_vae_load_s": 45.62,
+      "denoise_decode_s": 47.3,
+      "dit_peak_mps_gib": 10.16
+    },
+    {
+      "i": 5,
+      "seconds": 122.73,
+      "since_start_s": 622.39,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "0a596171ae5a9c9f80beaffe6a5cccb4d6dd0b9e23f4aae7249798c5c26f9118",
+      "te_load_s": 22.55,
+      "encode_s": 6.59,
+      "te_peak_mps_gib": 8.06,
+      "after_te_free_mps_gib": 1.06,
+      "dit_vae_load_s": 45.04,
+      "denoise_decode_s": 46.95,
+      "dit_peak_mps_gib": 10.16
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.41,
+      "compressor": 0.29,
+      "free": 9.22,
+      "swap_used": 3.1,
+      "anonymous": 2.61,
+      "file_backed": 0.94
+    },
+    "peak_proc_rss_gib": 0.53,
+    "peak_wired_gib": 12.7,
+    "peak_compressor_gib": 8.8,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 9.29,
+    "swapouts_gib": 48.56,
+    "pageouts_gib": 0.03,
+    "pageins_gib": 84.74,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 625.9,
+      "critical_s": 20.9,
+      "critical_share": 0.033,
+      "critical_longest_s": 5.4,
+      "warning_s": 108.6
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 1230,
+      "p50": 1.5,
+      "p99": 4.7,
+      "max": 65.5,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 22612,
+      "p50": 10.0,
+      "p99": 10.1,
+      "max": 120.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 619,
+      "p50": 3.1,
+      "p99": 20.8,
+      "max": 118.9,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "replayd": 0.42,
+      "siriactionsd": 0.4,
+      "corespotlightd": 0.35,
+      "BackgroundShortcutRunner": 0.66,
+      "mediaanalysisd": 2.06,
+      "WallpaperAerialsExtension": 0.27
+    },
+    "foreign_cores": {
+      "max": 2.69,
+      "mean": 0.67
+    },
+    "peak_footprint_gib": 10.7,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "load": 0.26,
+      "req1": 10.69,
+      "req2": 10.69,
+      "req3": 10.69,
+      "req4": 10.7,
+      "req5": 10.7,
+      "unload": 1.51
+    },
+    "max_lifetime_footprint_one_process_gib": 10.69
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 3.1,
+      "compressor_gib": 0.29,
+      "wired_gib": 2.41,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 9.23,
+      "compressor_gib": 8.8,
+      "wired_gib": 12.17,
+      "max_pressure": 4
+    },
+    "req2": {
+      "swap_used_gib": 9.04,
+      "compressor_gib": 7.46,
+      "wired_gib": 12.63,
+      "max_pressure": 4
+    },
+    "req3": {
+      "swap_used_gib": 8.35,
+      "compressor_gib": 8.49,
+      "wired_gib": 12.7,
+      "max_pressure": 4
+    },
+    "req4": {
+      "swap_used_gib": 9.23,
+      "compressor_gib": 7.62,
+      "wired_gib": 12.68,
+      "max_pressure": 4
+    },
+    "req5": {
+      "swap_used_gib": 9.29,
+      "compressor_gib": 8.51,
+      "wired_gib": 12.2,
+      "max_pressure": 4
+    },
+    "unload": {
+      "swap_used_gib": 3.23,
+      "compressor_gib": 0.9,
+      "wired_gib": 2.5,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "cold_s": 134.44,
+  "warm_s_mean": 121.67,
+  "images_per_hour_warm": 29.6,
+  "run_s": 622.39,
+  "images_per_hour_run": 28.9,
+  "same_seed_identical": true,
+  "log_excerpt": [
+    "$IMG_ROOT/diffusers/src/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead."
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

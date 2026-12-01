@@ -1,0 +1,45 @@
+### mflux request seed=42
+W1201 19:31:32.196000 47511 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:38<04:32, 38.97s/it]
+ 25%|██▌       | 2/8 [00:59<02:47, 27.84s/it]
+ 38%|███▊      | 3/8 [01:20<02:03, 24.75s/it]
+ 50%|█████     | 4/8 [01:41<01:33, 23.36s/it]
+ 62%|██████▎   | 5/8 [02:02<01:07, 22.55s/it]
+ 75%|███████▌  | 6/8 [02:23<00:44, 22.05s/it]
+ 88%|████████▊ | 7/8 [02:44<00:21, 21.73s/it]
+100%|██████████| 8/8 [03:05<00:00, 21.52s/it]
+100%|██████████| 8/8 [03:05<00:00, 23.21s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/qwen-mflux-4bit/1.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/qwen-mflux-4bit/1.png
+Peak MLX memory: 12.03 GB
+### mflux request seed=43
+W1201 19:34:54.634000 48631 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:38<04:30, 38.68s/it]
+ 25%|██▌       | 2/8 [00:58<02:46, 27.81s/it]
+ 38%|███▊      | 3/8 [01:19<02:02, 24.60s/it]
+ 50%|█████     | 4/8 [01:40<01:32, 23.18s/it]
+ 62%|██████▎   | 5/8 [02:01<01:07, 22.41s/it]
+ 75%|███████▌  | 6/8 [02:22<00:43, 21.95s/it]
+ 88%|████████▊ | 7/8 [02:43<00:21, 21.66s/it]
+100%|██████████| 8/8 [03:04<00:00, 21.47s/it]
+100%|██████████| 8/8 [03:04<00:00, 23.11s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/qwen-mflux-4bit/2.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/qwen-mflux-4bit/2.png
+Peak MLX memory: 12.03 GB
+### mflux request seed=44
+W1201 19:38:15.398000 49715 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:38<04:31, 38.77s/it]
+ 25%|██▌       | 2/8 [00:59<02:48, 28.14s/it]
+ 38%|███▊      | 3/8 [01:20<02:04, 24.89s/it]
+ 50%|█████     | 4/8 [01:41<01:33, 23.38s/it]
+ 62%|██████▎   | 5/8 [02:02<01:07, 22.54s/it]
+ 75%|███████▌  | 6/8 [02:23<00:44, 22.04s/it]
+ 88%|████████▊ | 7/8 [02:44<00:21, 21.72s/it]
+100%|██████████| 8/8 [03:05<00:00, 21.51s/it]
+100%|██████████| 8/8 [03:05<00:00, 23.22s/it]

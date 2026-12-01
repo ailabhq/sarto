@@ -1,0 +1,294 @@
+{
+  "config": "klein-comfy-q8-edit",
+  "runtime": "ComfyUI",
+  "runtime_version": {
+    "commit": "a2103ae69d98d8ef94c150f5a472b89775eed929",
+    "comfyui_gguf_commit": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+    "torch": "2.15.0",
+    "comfy-aimdo": "0.6.0",
+    "comfy-kitchen": "0.2.42",
+    "gguf": "0.19.0"
+  },
+  "source_model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "task": "edit",
+  "build": {
+    "diffusion": {
+      "repo": "unsloth/FLUX.2-klein-4B-GGUF",
+      "revision": "a09d5bb51ac4000ccd9643d10e9db3ed14200508",
+      "file": "flux-2-klein-4b-Q8_0.gguf",
+      "bytes": 4300644928,
+      "params_b": 3.876,
+      "bytes_by_type_gb": {
+        "Q8_0": 3.91,
+        "BF16": 0.39,
+        "F32": 0.0
+      },
+      "architecture": "flux"
+    },
+    "te": {
+      "repo": "unsloth/Qwen3-4B-GGUF",
+      "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+      "file": "Qwen3-4B-Q8_0.gguf",
+      "bytes": 4280405792,
+      "params_b": 4.022,
+      "bytes_by_type_gb": {
+        "Q8_0": 4.27,
+        "F32": 0.0
+      },
+      "architecture": "qwen3"
+    },
+    "vae": {
+      "repo": "Comfy-Org/flux2-klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "file": "split_files/vae/flux2-vae.safetensors",
+      "bytes": 336211292,
+      "tensors": 251,
+      "bytes_by_dtype_gb": {
+        "F32": 0.34,
+        "I64": 0.0
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T21:21:05+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 900
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.4,
+    "cpu_percent": 5.1,
+    "available_gib": 10.34,
+    "compressor_gib": 0.22,
+    "free_gib": 7.84,
+    "swap_used_gib": 3.01
+  },
+  "load_s": 4.67,
+  "cmdline": "main.py --listen 127.0.0.1 --port 8091 --disable-auto-launch",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 176.23,
+      "since_start_s": 180.95,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "dea6a133c3548880d23cad488f8a546c0950855f84a4d30f52b7a2c7f0b61623",
+      "server_ms": 176083
+    },
+    {
+      "i": 2,
+      "seconds": 143.83,
+      "since_start_s": 324.8,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "785ec2b9281205eb688ca64e6c1b0387c5a249618e84e217e447640ef01d38e4",
+      "server_ms": 143620
+    },
+    {
+      "i": 3,
+      "seconds": 146.72,
+      "since_start_s": 471.57,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "a6ce00811db4470af8e557e1df98092747f8e152b7c750edf4a33e06333b77d2",
+      "server_ms": 144562
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.42,
+      "compressor": 0.22,
+      "free": 7.85,
+      "swap_used": 3.01,
+      "anonymous": 3.53,
+      "file_backed": 1.45
+    },
+    "peak_proc_rss_gib": 6.12,
+    "peak_wired_gib": 11.64,
+    "peak_compressor_gib": 5.58,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 3.87,
+    "swapouts_gib": 2.06,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 27.72,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 474.6,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 119.3
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 933,
+      "p50": 1.5,
+      "p99": 5.0,
+      "max": 6.2,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 17278,
+      "p50": 9.6,
+      "p99": 10.4,
+      "max": 77.4,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 469,
+      "p50": 4.8,
+      "p99": 13.0,
+      "max": 80.1,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.26
+    },
+    "foreign_cores": {
+      "max": 0.92,
+      "mean": 0.4
+    },
+    "peak_footprint_gib": 10.94,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "load": 0.46,
+      "req1": 10.94,
+      "req2": 10.7,
+      "req3": 10.94,
+      "unload": 0.01
+    },
+    "max_lifetime_footprint_one_process_gib": 10.93
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 3.01,
+      "compressor_gib": 0.22,
+      "wired_gib": 2.43,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 3.81,
+      "compressor_gib": 4.64,
+      "wired_gib": 11.64,
+      "max_pressure": 2
+    },
+    "req2": {
+      "swap_used_gib": 3.6,
+      "compressor_gib": 4.47,
+      "wired_gib": 11.58,
+      "max_pressure": 2
+    },
+    "req3": {
+      "swap_used_gib": 3.87,
+      "compressor_gib": 5.58,
+      "wired_gib": 11.58,
+      "max_pressure": 2
+    },
+    "unload": {
+      "swap_used_gib": 3.72,
+      "compressor_gib": 0.57,
+      "wired_gib": 2.42,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "cold_s": 180.9,
+  "warm_s_mean": 143.83,
+  "images_per_hour_warm": 25.0,
+  "run_s": 471.57,
+  "images_per_hour_run": 22.9,
+  "same_seed_identical": false,
+  "same_seed_diff": {
+    "same_shape": true,
+    "max_abs": 40,
+    "mean_abs": 0.4505,
+    "pixels_differing_share": 0.6158,
+    "psnr_db": 48.13
+  },
+  "log_excerpt": [
+    "\u001b[1m\u001b[33m[WARNING]\u001b[0m Could not autodetect AIMDO implementation, assuming Nvidia",
+    "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': \"ImportError: No module named 'triton'\", 'capabilities': []}",
+    "\u001b[32m[INFO]\u001b[0m Checkpoint files will always be loaded safely.",
+    "\u001b[32m[INFO]\u001b[0m Total VRAM 16384 MB, total RAM 16384 MB",
+    "\u001b[32m[INFO]\u001b[0m Set vram state to: SHARED",
+    "\u001b[32m[INFO]\u001b[0m Using sub quadratic optimization for attention, if you have memory or speed issues try using: --use-split-cross-attention",
+    "\u001b[32m[INFO]\u001b[0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'",
+    "\u001b[32m[INFO]\u001b[0m VAE load device: mps, offload device: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  160.31 MB loaded, full load: True",
+    "\u001b[1m\u001b[33m[WARNING]\u001b[0m Dequantizing token_embd.weight to prevent runtime OOM.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4424.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4209.39 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  160.31 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 176.09 seconds\u001b[0m",
+    "\u001b[1m\u001b[33m[WARNING]\u001b[0m Dequantizing token_embd.weight to prevent runtime OOM.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4424.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4209.39 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  160.31 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 143.62 seconds\u001b[0m",
+    "\u001b[32m[INFO]\u001b[0m VAE load device: mps, offload device: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  160.31 MB loaded, full load: True",
+    "\u001b[1m\u001b[33m[WARNING]\u001b[0m Dequantizing token_embd.weight to prevent runtime OOM.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4424.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  4209.39 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  160.31 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 144.56 seconds\u001b[0m",
+    "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+    "  warnings.warn('resource_tracker: There appear to be %d '"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

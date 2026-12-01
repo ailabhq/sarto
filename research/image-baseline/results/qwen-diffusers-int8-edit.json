@@ -1,0 +1,262 @@
+{
+  "config": "qwen-diffusers-int8-edit",
+  "runtime": "diffusers",
+  "runtime_version": {
+    "commit": "3d336834a7855493cb665b20db99bdcf0be8c7e8",
+    "diffusers": "0.44.0.dev0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "gguf": "0.19.0",
+    "optimum-quanto": "0.2.7",
+    "accelerate": "1.16.0"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "edit",
+  "build": {
+    "pipeline": {
+      "repo": "Qwen/Qwen-Image-2.1-Turbo",
+      "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+      "components": {
+        "text_encoder": {
+          "bytes": 17534340584,
+          "tensors": 750,
+          "bytes_by_dtype_gb": {
+            "BF16": 17.53
+          }
+        },
+        "transformer": {
+          "bytes": 14230284408,
+          "tensors": 297,
+          "bytes_by_dtype_gb": {
+            "BF16": 14.23
+          }
+        },
+        "vae": {
+          "bytes": 675508656,
+          "tensors": 238,
+          "bytes_by_dtype_gb": {
+            "BF16": 0.68
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T22:42:54+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 5.7,
+    "available_gib": 10.42,
+    "compressor_gib": 0.34,
+    "free_gib": 8.37,
+    "swap_used_gib": 2.97
+  },
+  "load_s": 2.87,
+  "cmdline": "-u ~/checkouts/image-baseline/research/image-baseline/diffusers_worker.py {\"model\": \"qwen\", \"pipeline\": \"$MODELS/Qwen/Qwen-Image-2.1-Turbo\", \"quantize_at_load\": \"optimum-quanto int8: text encoder, denoiser\", \"width\": 1024, \"height\": 1024, \"steps\": 8, \"cfg\": 1.0}",
+  "error": "RuntimeError: diffusers worker exited with code -9",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 817.78,
+      "since_start_s": 820.73,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "7b4b5fde00b69c7ea1fe504e571feab76445b236e7c138b221401ca987540051",
+      "te_load_s": 125.61,
+      "encode_s": 55.59,
+      "te_peak_mps_gib": 11.88,
+      "after_te_free_mps_gib": 1.09,
+      "dit_vae_load_s": 77.25,
+      "denoise_decode_s": 555.12,
+      "dit_peak_mps_gib": 12.07
+    },
+    {
+      "i": 2,
+      "seconds": 820.48,
+      "since_start_s": 1641.26,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "0df9685bd693c4325b9ff0dfc0593e5ceee46567b52f83d5f9350f07fc11ef1b",
+      "te_load_s": 91.21,
+      "encode_s": 31.85,
+      "te_peak_mps_gib": 11.63,
+      "after_te_free_mps_gib": 0.12,
+      "dit_vae_load_s": 58.2,
+      "denoise_decode_s": 633.59,
+      "dit_peak_mps_gib": 12.1
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.57,
+      "compressor": 0.34,
+      "free": 8.29,
+      "swap_used": 2.97,
+      "anonymous": 3.0,
+      "file_backed": 1.27
+    },
+    "peak_proc_rss_gib": 9.1,
+    "peak_wired_gib": 10.14,
+    "peak_compressor_gib": 8.39,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 6.49,
+    "swapouts_gib": 203.36,
+    "pageouts_gib": 0.15,
+    "pageins_gib": 113.47,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 2027.5,
+      "critical_s": 90.0,
+      "critical_share": 0.044,
+      "critical_longest_s": 3.6,
+      "warning_s": 1632.2
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 3994,
+      "p50": 1.5,
+      "p99": 3.6,
+      "max": 115.8,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 77611,
+      "p50": 6.9,
+      "p99": 10.0,
+      "max": 377.5,
+      "microhangs": 2
+    },
+    "spawn_ms": {
+      "n": 2006,
+      "p50": 3.1,
+      "p99": 42.9,
+      "max": 118.8,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.27,
+      "replayd": 0.36,
+      "CarbonComponentScannerXPC": 0.28,
+      "mediaanalysisd": 2.06,
+      "corespotlightd": 0.3,
+      "siriactionsd": 0.49,
+      "BackgroundShortcutRunner": 0.51,
+      "duetexpertd": 0.39
+    },
+    "foreign_cores": {
+      "max": 3.48,
+      "mean": 0.59
+    },
+    "peak_footprint_gib": 12.85,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "load": 0.26,
+      "req1": 12.81,
+      "req2": 12.85,
+      "req3": 12.68,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 12.84
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 2.97,
+      "compressor_gib": 0.34,
+      "wired_gib": 2.57,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 6.16,
+      "compressor_gib": 7.8,
+      "wired_gib": 10.05,
+      "max_pressure": 4
+    },
+    "req2": {
+      "swap_used_gib": 6.49,
+      "compressor_gib": 8.39,
+      "wired_gib": 10.14,
+      "max_pressure": 4
+    },
+    "req3": {
+      "swap_used_gib": 6.16,
+      "compressor_gib": 7.86,
+      "wired_gib": 9.9,
+      "max_pressure": 4
+    },
+    "unload": {
+      "swap_used_gib": 5.25,
+      "compressor_gib": 1.62,
+      "wired_gib": 7.56,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "memory pressure critical for 90 s in total at t=2016s in phase req3",
+  "responsive": false,
+  "cold_s": 820.65,
+  "warm_s_mean": 820.48,
+  "images_per_hour_warm": 4.4,
+  "log_excerpt": [
+    "$IMG_ROOT/diffusers/src/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.",
+    "$IMG_ROOT/diffusers/src/diffusers/quantizers/quantization_config.py:696: FutureWarning: `QuantoConfig` is deprecated and will be removed in version 1.0.0. `QuantoConfig` is deprecated and will be removed in version 1.0.0.",
+    "$IMG_ROOT/diffusers/src/diffusers/quantizers/quanto/quanto_quantizer.py:52: FutureWarning: `QuantoQuantizer` is deprecated and will be removed in version 1.0.0. The Quanto quantizer is deprecated and will be removed in version 1.0.0."
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

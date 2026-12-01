@@ -1,0 +1,196 @@
+{
+  "config": "qwen-mflux-8bit-edit",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "edit",
+  "build": {
+    "pipeline": {
+      "repo": "OsaurusAI/Qwen-Image-2.1-Turbo-mflux-8bit",
+      "revision": "b03f3e21956b3f492f59f16299ec901c237bbc4e",
+      "components": {
+        "text_encoder": {
+          "bytes": 9443123310,
+          "tensors": 1440,
+          "bytes_by_dtype_gb": {
+            "U32": 8.63,
+            "BF16": 0.81,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 7655273884,
+          "tensors": 753,
+          "bytes_by_dtype_gb": {
+            "U32": 7.01,
+            "BF16": 0.64
+          }
+        },
+        "vae": {
+          "bytes": 1350988935,
+          "tensors": 238,
+          "bytes_by_dtype_gb": {
+            "F32": 1.35
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T22:17:23+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 14.9,
+    "available_gib": 10.3,
+    "compressor_gib": 0.36,
+    "free_gib": 8.0,
+    "swap_used_gib": 3.29
+  },
+  "load_s": 0.0,
+  "cmdline": null,
+  "error": "RuntimeError: mflux-generate-qwen-2.1-edit exited with code -9",
+  "images": [],
+  "memory": {
+    "baseline": {
+      "wired": 2.46,
+      "compressor": 0.36,
+      "free": 7.96,
+      "swap_used": 3.29,
+      "anonymous": 3.75,
+      "file_backed": 0.94
+    },
+    "peak_proc_rss_gib": 5.41,
+    "peak_wired_gib": 5.7,
+    "peak_compressor_gib": 7.75,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 8.0,
+    "swapouts_gib": 37.91,
+    "pageouts_gib": 0.02,
+    "pageins_gib": 7.01,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 408.4,
+      "critical_s": 1.0,
+      "critical_share": 0.003,
+      "critical_longest_s": 1.0,
+      "warning_s": 365.7
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 800,
+      "p50": 1.5,
+      "p99": 3.5,
+      "max": 862.6,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 14545,
+      "p50": 10.0,
+      "p99": 10.1,
+      "max": 214.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 404,
+      "p50": 2.8,
+      "p99": 35.8,
+      "max": 167.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "XProtectRemediatorPirrit": 0.83,
+      "WallpaperAerialsExtension": 0.26,
+      "duetexpertd": 0.33,
+      "siriactionsd": 0.56,
+      "BackgroundShortcutRunner": 0.34
+    },
+    "foreign_cores": {
+      "max": 1.23,
+      "mean": 0.71
+    },
+    "peak_footprint_gib": 12.84,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 12.84,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 12.84
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 8.0,
+      "compressor_gib": 7.75,
+      "wired_gib": 5.7,
+      "max_pressure": 4
+    },
+    "unload": {
+      "swap_used_gib": 4.67,
+      "compressor_gib": 0.44,
+      "wired_gib": 2.6,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check stuck for >= 500 ms at t=403s in phase req1",
+  "responsive": false,
+  "log_excerpt": [],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

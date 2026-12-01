@@ -1,0 +1,8 @@
+### mflux request seed=42
+W1201 22:18:30.955000 1031 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:48<05:36, 48.00s/it]
+ 25%|██▌       | 2/8 [02:31<08:03, 80.51s/it]
+ 38%|███▊      | 3/8 [04:20<07:49, 93.85s/it]
+ 50%|█████     | 4/8 [06:12<06:43, 100.89s/it]

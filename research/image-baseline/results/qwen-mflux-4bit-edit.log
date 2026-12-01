@@ -1,0 +1,22 @@
+### mflux request seed=42
+W1201 22:00:14.229000 94965 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:46<05:25, 46.50s/it]
+ 25%|██▌       | 2/8 [01:32<04:35, 45.93s/it]
+ 38%|███▊      | 3/8 [03:22<06:16, 75.39s/it]
+ 50%|█████     | 4/8 [05:26<06:17, 94.39s/it]
+ 62%|██████▎   | 5/8 [07:24<05:09, 103.14s/it]
+ 75%|███████▌  | 6/8 [09:39<03:47, 113.97s/it]
+ 88%|████████▊ | 7/8 [11:36<01:54, 114.84s/it]
+100%|██████████| 8/8 [13:21<00:00, 111.72s/it]
+100%|██████████| 8/8 [13:21<00:00, 100.17s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/qwen-mflux-4bit-edit/1.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/qwen-mflux-4bit-edit/1.png
+Peak MLX memory: 12.07 GB
+### mflux request seed=43
+W1201 22:14:14.148000 99600 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+ 12%|█▎        | 1/8 [00:47<05:33, 47.61s/it]
+ 25%|██▌       | 2/8 [01:44<05:19, 53.22s/it]

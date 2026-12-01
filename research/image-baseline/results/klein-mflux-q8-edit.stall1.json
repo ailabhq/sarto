@@ -1,0 +1,180 @@
+{
+  "config": "klein-mflux-q8-edit",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "task": "edit",
+  "build": {
+    "pipeline": {
+      "repo": "mflux-community/flux2-klein-4b-mflux-q8",
+      "revision": "755dc213d6767d4a4eae9291dd3f6e829454177e",
+      "components": {
+        "text_encoder": {
+          "bytes": 4274153581,
+          "tensors": 905,
+          "bytes_by_dtype_gb": {
+            "U32": 4.02,
+            "BF16": 0.25,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 4117819854,
+          "tensors": 387,
+          "bytes_by_dtype_gb": {
+            "U32": 3.88,
+            "BF16": 0.24
+          }
+        },
+        "vae": {
+          "bytes": 166156486,
+          "tensors": 266,
+          "bytes_by_dtype_gb": {
+            "BF16": 0.16,
+            "U32": 0.0
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T21:05:40+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 900
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 6.6,
+    "available_gib": 10.81,
+    "compressor_gib": 0.32,
+    "free_gib": 9.14,
+    "swap_used_gib": 3.43
+  },
+  "load_s": 0.0,
+  "cmdline": null,
+  "error": "RuntimeError: mflux-generate-flux2-edit exited with code -9",
+  "images": [],
+  "memory": {
+    "baseline": {
+      "wired": 2.45,
+      "compressor": 0.32,
+      "free": 8.93,
+      "swap_used": 3.43,
+      "anonymous": 2.66,
+      "file_backed": 1.1
+    },
+    "peak_proc_rss_gib": 1.08,
+    "peak_wired_gib": 12.22,
+    "peak_compressor_gib": 5.0,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 3.83,
+    "swapouts_gib": 0.43,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 1.84,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 14.9,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 1.4
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 29,
+      "p50": 1.6,
+      "p99": 506.1,
+      "max": 506.1,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 521,
+      "p50": 10.0,
+      "p99": 10.8,
+      "max": 495.3,
+      "microhangs": 1
+    },
+    "spawn_ms": {
+      "n": 15,
+      "p50": 2.8,
+      "p99": 11.7,
+      "max": 11.7,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.35,
+      "mean": 0.33
+    },
+    "peak_footprint_gib": 11.23,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 11.23,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 11.22
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 3.83,
+      "compressor_gib": 5.0,
+      "wired_gib": 12.22,
+      "max_pressure": 2
+    },
+    "unload": {
+      "swap_used_gib": 3.81,
+      "compressor_gib": 1.04,
+      "wired_gib": 2.52,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check took 506 ms at t=12s in phase req1",
+  "responsive": false,
+  "log_excerpt": [],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

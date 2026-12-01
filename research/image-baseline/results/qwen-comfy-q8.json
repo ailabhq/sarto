@@ -1,0 +1,329 @@
+{
+  "config": "qwen-comfy-q8",
+  "runtime": "ComfyUI",
+  "runtime_version": {
+    "commit": "a2103ae69d98d8ef94c150f5a472b89775eed929",
+    "comfyui_gguf_commit": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+    "torch": "2.15.0",
+    "comfy-aimdo": "0.6.0",
+    "comfy-kitchen": "0.2.42",
+    "gguf": "0.19.0"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "text-to-image",
+  "build": {
+    "diffusion": {
+      "repo": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
+      "revision": "bd53e520a64472adaff780da0b2f2d7eb1605e30",
+      "file": "qwen-image-2.1-turbo-Q8_0.gguf",
+      "bytes": 7640860480,
+      "params_b": 7.115,
+      "bytes_by_type_gb": {
+        "Q8_0": 7.51,
+        "BF16": 0.07,
+        "F32": 0.07
+      },
+      "architecture": "qwen_image"
+    },
+    "te": {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "file": "text_encoders/qwen3vl_8b_w4a8.safetensors",
+      "bytes": 6312105364,
+      "tensors": 1762,
+      "bytes_by_dtype_gb": {
+        "I8": 4.72,
+        "BF16": 1.15,
+        "F8_E4M3": 0.43,
+        "F32": 0.01,
+        "U8": 0.0
+      }
+    },
+    "vae": {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "file": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "bytes": 675509688,
+      "tensors": 238,
+      "bytes_by_dtype_gb": {
+        "BF16": 0.68
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T23:18:01+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 6.0,
+    "available_gib": 10.19,
+    "compressor_gib": 0.28,
+    "free_gib": 7.62,
+    "swap_used_gib": 2.93
+  },
+  "load_s": 4.87,
+  "cmdline": "main.py --listen 127.0.0.1 --port 8091 --disable-auto-launch",
+  "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 425.32,
+      "since_start_s": 430.21,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "5b7349ea0d5b2cd908ab463369450a3661530c3170c266106c0a4284caeaac87",
+      "server_ms": 424169
+    },
+    {
+      "i": 2,
+      "seconds": 303.53,
+      "since_start_s": 733.77,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "be305c5a65c377f141257e322fbf6309564a257b894f57d8a2a929a7693daf77",
+      "server_ms": 302798
+    },
+    {
+      "i": 3,
+      "seconds": 269.98,
+      "since_start_s": 1003.8,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "9bf841c2f3d4a8999feb0f4c431dbd85ed5c90b3f1272f9c2bdc9e6fbf3d4eee",
+      "server_ms": 269201
+    },
+    {
+      "i": 4,
+      "seconds": 251.15,
+      "since_start_s": 1254.98,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "2bb9aa0286d41385c7479d73efda08f51e621da65054fa232c0d478034b8268e",
+      "server_ms": 250281
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.47,
+      "compressor": 0.28,
+      "free": 7.65,
+      "swap_used": 2.93,
+      "anonymous": 3.55,
+      "file_backed": 1.52
+    },
+    "peak_proc_rss_gib": 6.96,
+    "peak_wired_gib": 12.7,
+    "peak_compressor_gib": 9.58,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 6.82,
+    "swapouts_gib": 62.58,
+    "pageouts_gib": 0.26,
+    "pageins_gib": 60.63,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 1262.5,
+      "critical_s": 16.2,
+      "critical_share": 0.013,
+      "critical_longest_s": 9.7,
+      "warning_s": 572.8
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 2489,
+      "p50": 1.4,
+      "p99": 6.1,
+      "max": 630.0,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 49781,
+      "p50": 5.3,
+      "p99": 10.1,
+      "max": 344.7,
+      "microhangs": 1
+    },
+    "spawn_ms": {
+      "n": 1249,
+      "p50": 3.5,
+      "p99": 37.3,
+      "max": 458.8,
+      "microhangs": 2
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "mediaanalysisd": 0.86,
+      "WallpaperAerialsExtension": 0.27,
+      "corespotlightd": 0.34,
+      "VTDecoderXPCService": 0.28
+    },
+    "foreign_cores": {
+      "max": 1.28,
+      "mean": 0.46
+    },
+    "peak_footprint_gib": 12.82,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "load": 0.43,
+      "req1": 12.82,
+      "req2": 12.3,
+      "req3": 12.28,
+      "req4": 10.76,
+      "req5": 8.11,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 12.82
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 2.93,
+      "compressor_gib": 0.28,
+      "wired_gib": 2.47,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 6.68,
+      "compressor_gib": 7.34,
+      "wired_gib": 12.67,
+      "max_pressure": 4
+    },
+    "req2": {
+      "swap_used_gib": 6.82,
+      "compressor_gib": 9.58,
+      "wired_gib": 12.7,
+      "max_pressure": 4
+    },
+    "req3": {
+      "swap_used_gib": 5.85,
+      "compressor_gib": 7.19,
+      "wired_gib": 12.5,
+      "max_pressure": 4
+    },
+    "req4": {
+      "swap_used_gib": 4.89,
+      "compressor_gib": 7.15,
+      "wired_gib": 11.18,
+      "max_pressure": 4
+    },
+    "req5": {
+      "swap_used_gib": 6.0,
+      "compressor_gib": 8.86,
+      "wired_gib": 7.67,
+      "max_pressure": 4
+    },
+    "unload": {
+      "swap_used_gib": 3.33,
+      "compressor_gib": 0.96,
+      "wired_gib": 2.38,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check stuck for >= 500 ms at t=1259s in phase req5",
+  "responsive": false,
+  "cold_s": 430.19,
+  "warm_s_mean": 274.89,
+  "images_per_hour_warm": 13.1,
+  "log_excerpt": [
+    "\u001b[1m\u001b[33m[WARNING]\u001b[0m Could not autodetect AIMDO implementation, assuming Nvidia",
+    "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': \"ImportError: No module named 'triton'\", 'capabilities': []}",
+    "\u001b[32m[INFO]\u001b[0m Checkpoint files will always be loaded safely.",
+    "\u001b[32m[INFO]\u001b[0m Total VRAM 16384 MB, total RAM 16384 MB",
+    "\u001b[32m[INFO]\u001b[0m Set vram state to: SHARED",
+    "\u001b[32m[INFO]\u001b[0m Using sub quadratic optimization for attention, if you have memory or speed issues try using: --use-split-cross-attention",
+    "\u001b[32m[INFO]\u001b[0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'",
+    "\u001b[32m[INFO]\u001b[0m VAE load device: mps, offload device: cpu, dtype: torch.bfloat16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  6019.50 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  7478.85 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  644.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 424.19 seconds\u001b[0m",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  6019.50 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  7478.85 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  644.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 302.81 seconds\u001b[0m",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  6019.50 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  7478.85 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  644.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 269.18 seconds\u001b[0m",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  6019.50 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  7478.85 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m Unloaded partially: 222.85 MB freed, 7256.04 MB remains loaded, 17.00 MB buffer reserved, lowvram patches: 0",
+    "\u001b[32m[INFO]\u001b[0m Unloaded partially: 952.00 MB freed, 6304.04 MB remains loaded, 17.00 MB buffer reserved, lowvram patches: 0",
+    "\u001b[32m[INFO]\u001b[0m 0 models unloaded.",
+    "\u001b[32m[INFO]\u001b[0m loaded completely;  644.19 MB loaded, full load: True",
+    "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 250.29 seconds\u001b[0m"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

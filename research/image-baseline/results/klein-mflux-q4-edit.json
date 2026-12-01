@@ -1,0 +1,240 @@
+{
+  "config": "klein-mflux-q4-edit",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "task": "edit",
+  "build": {
+    "pipeline": {
+      "repo": "mflux-community/flux2-klein-4b-mflux-q4",
+      "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+      "components": {
+        "text_encoder": {
+          "bytes": 2263017312,
+          "tensors": 905,
+          "bytes_by_dtype_gb": {
+            "U32": 2.01,
+            "BF16": 0.25,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 2180051497,
+          "tensors": 387,
+          "bytes_by_dtype_gb": {
+            "U32": 1.94,
+            "BF16": 0.24
+          }
+        },
+        "vae": {
+          "bytes": 165107888,
+          "tensors": 266,
+          "bytes_by_dtype_gb": {
+            "BF16": 0.16,
+            "U32": 0.0
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T21:14:11+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 900
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 6.1,
+    "available_gib": 10.76,
+    "compressor_gib": 0.24,
+    "free_gib": 8.73,
+    "swap_used_gib": 3.07
+  },
+  "load_s": 0.0,
+  "cmdline": "--model $MODELS/mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b --prompt Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer. --seed 42 --width 1024 --height 1024 --steps 4 --output $IMG_ROOT/out/klein-mflux-q4-edit/3.png --image-paths ~/checkouts/image-baseline/research/image-baseline/inputs/edit-input.png",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 111.84,
+      "since_start_s": 111.88,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "b019df171fff928536773f4587e1474b9c2208dfe2c17ace72db316e1fa56ea0",
+      "process_s": 111.84
+    },
+    {
+      "i": 2,
+      "seconds": 115.13,
+      "since_start_s": 227.04,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "bb5367d8b79b81c9152e156c220150ad991e354df0147cd2a9a102afa9649b1e",
+      "process_s": 115.13
+    },
+    {
+      "i": 3,
+      "seconds": 115.05,
+      "since_start_s": 342.13,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "b019df171fff928536773f4587e1474b9c2208dfe2c17ace72db316e1fa56ea0",
+      "process_s": 115.05
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.42,
+      "compressor": 0.24,
+      "free": 8.7,
+      "swap_used": 3.07,
+      "anonymous": 2.96,
+      "file_backed": 1.15
+    },
+    "peak_proc_rss_gib": 1.13,
+    "peak_wired_gib": 13.47,
+    "peak_compressor_gib": 6.83,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 7.07,
+    "swapouts_gib": 15.27,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 5.17,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 345.1,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 235.7
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 677,
+      "p50": 1.4,
+      "p99": 4.8,
+      "max": 51.5,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 12375,
+      "p50": 10.0,
+      "p99": 10.5,
+      "max": 467.6,
+      "microhangs": 1
+    },
+    "spawn_ms": {
+      "n": 341,
+      "p50": 3.2,
+      "p99": 28.8,
+      "max": 484.7,
+      "microhangs": 2
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.26,
+      "replayd": 0.25
+    },
+    "foreign_cores": {
+      "max": 0.81,
+      "mean": 0.38
+    },
+    "peak_footprint_gib": 11.57,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 11.5,
+      "req2": 11.57,
+      "req3": 11.49,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 11.82
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 6.49,
+      "compressor_gib": 6.51,
+      "wired_gib": 13.47,
+      "max_pressure": 2
+    },
+    "req2": {
+      "swap_used_gib": 6.06,
+      "compressor_gib": 6.83,
+      "wired_gib": 12.96,
+      "max_pressure": 2
+    },
+    "req3": {
+      "swap_used_gib": 7.07,
+      "compressor_gib": 6.49,
+      "wired_gib": 12.67,
+      "max_pressure": 2
+    },
+    "unload": {
+      "swap_used_gib": 3.1,
+      "compressor_gib": 0.2,
+      "wired_gib": 2.5,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "cold_s": 111.84,
+  "warm_s_mean": 115.13,
+  "images_per_hour_warm": 31.3,
+  "run_s": 342.13,
+  "images_per_hour_run": 31.6,
+  "same_seed_identical": true,
+  "log_excerpt": [
+    "Peak MLX memory: 5.76 GB",
+    "Peak MLX memory: 5.76 GB",
+    "Peak MLX memory: 5.76 GB"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

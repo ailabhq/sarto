@@ -1,0 +1,200 @@
+{
+  "config": "qwen-mflux-8bit",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "text-to-image",
+  "build": {
+    "pipeline": {
+      "repo": "OsaurusAI/Qwen-Image-2.1-Turbo-mflux-8bit",
+      "revision": "b03f3e21956b3f492f59f16299ec901c237bbc4e",
+      "components": {
+        "text_encoder": {
+          "bytes": 9443123310,
+          "tensors": 1440,
+          "bytes_by_dtype_gb": {
+            "U32": 8.63,
+            "BF16": 0.81,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 7655273884,
+          "tensors": 753,
+          "bytes_by_dtype_gb": {
+            "U32": 7.01,
+            "BF16": 0.64
+          }
+        },
+        "vae": {
+          "bytes": 1350988935,
+          "tensors": 238,
+          "bytes_by_dtype_gb": {
+            "F32": 1.35
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T19:41:28+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 8.0,
+    "available_gib": 10.64,
+    "compressor_gib": 0.28,
+    "free_gib": 8.71,
+    "swap_used_gib": 3.1
+  },
+  "load_s": 0.0,
+  "cmdline": null,
+  "error": "RuntimeError: mflux-generate-qwen-2.1 exited with code -9",
+  "images": [],
+  "memory": {
+    "baseline": {
+      "wired": 2.43,
+      "compressor": 0.28,
+      "free": 8.52,
+      "swap_used": 3.1,
+      "anonymous": 3.2,
+      "file_backed": 1.05
+    },
+    "peak_proc_rss_gib": 7.35,
+    "peak_wired_gib": 4.4,
+    "peak_compressor_gib": 7.45,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 4.03,
+    "swapouts_gib": 1.8,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 4.61,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 208.1,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 53.1
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 409,
+      "p50": 1.5,
+      "p99": 5.6,
+      "max": 561.3,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 7571,
+      "p50": 9.5,
+      "p99": 10.6,
+      "max": 478.7,
+      "microhangs": 1
+    },
+    "spawn_ms": {
+      "n": 206,
+      "p50": 5.1,
+      "p99": 16.6,
+      "max": 179.5,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.25
+    },
+    "foreign_cores": {
+      "max": 0.48,
+      "mean": 0.35
+    },
+    "peak_footprint_gib": 9.41,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 9.41,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 9.46
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 3.98,
+      "compressor_gib": 7.45,
+      "wired_gib": 4.4,
+      "max_pressure": 2
+    },
+    "unload": {
+      "swap_used_gib": 4.03,
+      "compressor_gib": 0.25,
+      "wired_gib": 2.47,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check stuck for >= 500 ms at t=205s in phase req1",
+  "responsive": false,
+  "log_excerpt": [],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

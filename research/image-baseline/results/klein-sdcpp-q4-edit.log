@@ -1,0 +1,267 @@
+[V] version: stable-diffusion.cpp version master-1133-52491bd, commit 52491bd --- main.cpp:87
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.070 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.024 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.063 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.071 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.026 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.068 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.072 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.061 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.037 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.043 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.015 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.057 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.022 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.017 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.038 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.049 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.037 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.032 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.022 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.022 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.057 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.023 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.037 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.072 sec (max single = 0.072 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB
+[V] System Info: 
+   NEON = 1 |    ARM_FMA = 1 |    FP16_VA = 1 |    MATMUL_INT8 = 1 |    DOTPROD = 1 |    SME = 1 |    SME2 = 1 |    ACCELERATE = 1 |    REPACK = 1 |  --- main.cpp:88
+[I] listening on: http://127.0.0.1:8091 --- main.cpp:164
+[V] parse '$MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q4_K_M.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=149, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b-Q4_K_M.gguf) --- generation.cpp:124
+[V] parse '$MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q4_K_M.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=149, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[V] Initializing backend: MTL0 --- ggml_extend_backend.cpp:421
+[I] ggml: ggml_metal_init: allocating
+[I] ggml: ggml_metal_init: found device: Apple M4
+[I] ggml: ggml_metal_init: picking default device: Apple M4
+[I] ggml: ggml_metal_init: use fusion         = true
+[I] ggml: ggml_metal_init: use concurrency    = true
+[I] ggml: ggml_metal_init: use graph optimize = true
+2026-12-01 20:56:45.206 sd-server[75423:22949598] sd.cpp Metal INT8: using TensorOps INT8 x INT8 -> INT32
+[V] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24 --- flux.hpp:192
+[I] flash attention auto: MTL0 -> on (probe: normal 5.507 ms, flash 4.377 ms) --- flash_attn.cpp:99
+[I] conv2d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 2483.65 MiB --- model_runtime.cpp:483
+[V] parse '$MODELS/unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=398, metadata_kv_count=32 --- gguf_reader_ext.h:225
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728 --- llm.hpp:464
+[I] Conditioner model weights: 2375.91 MiB --- model_runtime.cpp:483
+[V] parse '$MODELS/Comfy-Org/flux2-klein-4B/split_files/vae/flux2-vae.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:483
+[V] auto-fit plan: 3 models, 4 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:75
+[V]   load_dit: 2483.65 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 2375.91 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase vae_to_dit_latents: load_vae --- run_plan.cpp:91
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 108/251 tensors from $MODELS/Comfy-Org/flux2-klein-4B/split_files/vae/flux2-vae.safetensors --- model_loader.cpp:1184
+
+  |###########################################       |  92/108 - 378.85MB/s[K
+  |##################################################| 108/108 - 323.46MB/s[K
+[I] loading tensors completed, taking 0.41s (read: 0.26s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers ( 65.72 MB, 108 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] vae compute buffer size: 3394.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 12.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 3394.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 12.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] computing vae encode graph completed, taking 6.91s --- vae.hpp:298
+[V] parse '<|im_start|>user\nChange the season to autumn: replace the snow with fallen orange leaves and make the light warmer.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- conditioner.hpp:2290
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer." to 19 tokens ["Change", "Ġthe", "Ġseason", "Ġto", "Ġautumn", ":", "Ġreplace", "Ġthe", "Ġsnow", "Ġwith", "Ġfallen", "Ġorange", "Ġleaves", "Ġand", "Ġmake", "Ġthe", "Ġlight", "Ġwarmer", ".", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 298/398 tensors from $MODELS/unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf --- model_loader.cpp:1184
+
+  |####                                              |  18/298 - 269.02MB/s[K
+  |######                                            |  34/298 - 334.77MB/s[K
+  |########                                          |  45/298 - 322.21MB/s[K
+  |###########                                       |  65/298 - 357.98MB/s[K
+  |##############                                    |  80/298 - 385.01MB/s[K
+  |#################                                 |  98/298 - 381.29MB/s[K
+  |###################                               | 111/298 - 375.36MB/s[K
+  |######################                            | 130/298 - 381.95MB/s[K
+  |#########################                         | 144/298 - 387.05MB/s[K
+  |############################                      | 166/298 - 401.23MB/s[K
+  |################################                  | 186/298 - 409.89MB/s[K
+  |###################################               | 204/298 - 414.63MB/s[K
+  |######################################            | 221/298 - 415.37MB/s[K
+  |########################################          | 236/298 - 409.71MB/s[K
+  |###########################################       | 251/298 - 406.45MB/s[K
+  |##############################################    | 269/298 - 410.60MB/s[K
+  |################################################  | 285/298 - 411.39MB/s[K
+  |##################################################| 298/298 - 443.74MB/s[K
+[I] loading tensors completed, taking 4.15s (read: 3.80s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (1841.08 MB, 298 tensors, 2 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] qwen3 compute buffer size: 62.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] qwen3 compute buffer size: 1.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[I] computing condition graph completed, taking 5204 ms --- conditioner.hpp:3451
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:129
+[V] free compute buffer: 62.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 1.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] flux build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[I] loading 149/149 tensors from $MODELS/unsloth/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q4_K_M.gguf --- model_loader.cpp:1184
+
+  |####                                              |  11/149 - 150.92MB/s[K
+  |######                                            |  17/149 - 269.57MB/s[K
+  |#########                                         |  24/149 - 342.28MB/s[K
+  |############                                      |  34/149 - 367.19MB/s[K
+  |##############                                    |  41/149 - 379.42MB/s[K
+  |#################                                 |  48/149 - 397.20MB/s[K
+  |###################                               |  54/149 - 393.87MB/s[K
+  |#####################                             |  61/149 - 405.03MB/s[K
+  |#####################                             |  61/149 - 360.52MB/s[K
+  |#####################                             |  62/149 - 377.76MB/s[K
+  |#######################                           |  66/149 - 408.81MB/s[K
+  |########################                          |  70/149 - 407.60MB/s[K
+  |#########################                         |  74/149 - 407.03MB/s[K
+  |###########################                       |  79/149 - 416.98MB/s[K
+  |#############################                     |  86/149 - 417.17MB/s[K
+  |###############################                   |  90/149 - 411.12MB/s[K
+  |#################################                 |  96/149 - 424.67MB/s[K
+  |###################################               | 103/149 - 424.40MB/s[K
+  |#####################################             | 110/149 - 423.72MB/s[K
+  |#######################################           | 114/149 - 414.56MB/s[K
+  |########################################          | 119/149 - 420.72MB/s[K
+  |###########################################       | 126/149 - 421.05MB/s[K
+  |############################################      | 130/149 - 417.13MB/s[K
+  |##############################################    | 135/149 - 422.50MB/s[K
+  |################################################  | 142/149 - 422.56MB/s[K
+  |################################################# | 146/149 - 418.63MB/s[K
+  |##################################################| 149/149 - 437.80MB/s[K
+[I] loading tensors completed, taking 5.67s (read: 5.54s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (2483.65 MB, 149 tensors, 3 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 2190.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 27.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  41.97s/it - ETA 02:05[K[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+
+  |=========================>                        | 2/4 -  37.67s/it - ETA 01:19[K
+  |=====================================>            | 3/4 -  38.41s/it - ETA 00:39[K
+  |==================================================| 4/4 -  38.47s/it[K
+[I] sampling completed, taking 156.53s --- sampling.cpp:99
+[V] free compute buffer: 2190.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 27.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 140/251 tensors from $MODELS/Comfy-Org/flux2-klein-4B/split_files/vae/flux2-vae.safetensors --- model_loader.cpp:1184
+
+  |##########                                        |  26/140 -  22.80MB/s[K
+  |########################################          | 110/140 - 245.04MB/s[K
+  |##################################################| 140/140 - 241.74MB/s[K
+[I] loading tensors completed, taking 0.78s (read: 0.69s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers ( 94.72 MB, 140 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:695
+[V] vae compute buffer size: 6656.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 2.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 6656.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 2.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 15.47s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 4 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.43 MiB --- run_plan.cpp:75
+[V]   load_dit: 2483.65 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 2375.91 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase vae_to_dit_latents: load_vae --- run_plan.cpp:91
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] vae compute buffer size: 3394.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 12.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 3394.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 12.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] computing vae encode graph completed, taking 6.24s --- vae.hpp:298
+[I] conditioning cache hit --- conditioning_cache.h:119
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 2190.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 27.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  38.22s/it - ETA 01:54[K
+  |=========================>                        | 2/4 -  38.74s/it - ETA 01:16[K
+  |=====================================>            | 3/4 -  38.67s/it - ETA 00:38[K
+  |==================================================| 4/4 -  37.95s/it[K
+[I] sampling completed, taking 153.59s --- sampling.cpp:99
+[V] free compute buffer: 2190.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 27.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] vae compute buffer size: 6656.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 2.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 6656.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 2.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 14.92s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 4 phases --- run_plan.cpp:73
+[V]   MTL0: available weight/compute budget 11611.43 MiB --- run_plan.cpp:75
+[V]   load_dit: 2483.65 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_text_encoder: 2375.91 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   load_vae: 160.43 MiB params -> MTL0 --- run_plan.cpp:79
+[V]   phase vae_to_dit_latents: load_vae --- run_plan.cpp:91
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] vae compute buffer size: 3394.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 12.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 3394.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 12.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] computing vae encode graph completed, taking 6.22s --- vae.hpp:298
+[I] conditioning cache hit --- conditioning_cache.h:119
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1189
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] flux compute buffer size: 2190.94 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] flux compute buffer size: 27.50 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+
+  |============>                                     | 1/4 -  37.06s/it - ETA 01:51[K
+  |=========================>                        | 2/4 -  37.69s/it - ETA 01:14[K
+  |=====================================>            | 3/4 -  37.80s/it - ETA 00:37[K
+  |==================================================| 4/4 -  38.02s/it[K
+[I] sampling completed, taking 150.58s --- sampling.cpp:99
+[V] free compute buffer: 2190.94 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 27.50 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] vae compute buffer size: 6656.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:756
+[V] vae compute buffer size: 2.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:756
+[V] free compute buffer: 6656.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 2.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] computing vae decode graph completed, taking 14.44s --- vae.hpp:372

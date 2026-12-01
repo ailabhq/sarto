@@ -1,0 +1,19 @@
+# diffusers GGUF loader vs unsloth/Qwen-Image-2.1-Turbo-GGUF@bd53e52 qwen-image-2.1-turbo-Q8_0.gguf (diffusers 3d33683)
+
+load_gguf_checkpoint() keeps BF16 tensors (GGUF type 30) as raw uint8 bytes; Linear layers dequantize them, RMSNorm does not:
+  txt_in.text_norm.weight  GGUFParameter uint8 (8192,)  quant_type 30  quant_shape (4096,)
+  txt_in.in_layer.weight   GGUFParameter uint8 (4096, 8192)  quant_type 30  quant_shape (4096, 4096)
+
+First request (edit, smoke run) fails in the first block:
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$IMG_ROOT/venv-diffusers/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$IMG_ROOT/diffusers/src/diffusers/models/transformers/transformer_qwenimage21.py", line 188, in forward
+    return (hidden_states * rrms * (self.weight.float() + 1)).to(input_dtype)
+            ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "$IMG_ROOT/diffusers/src/diffusers/quantizers/gguf/utils.py", line 578, in __torch_function__
+    result = super().__torch_function__(func, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (4096) must match the size of tensor b (8192) at non-singleton dimension 2

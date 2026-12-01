@@ -1,0 +1,221 @@
+{
+  "config": "qwen-mflux-4bit-edit",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "edit",
+  "build": {
+    "pipeline": {
+      "repo": "OsaurusAI/Qwen-Image-2.1-Turbo-mflux-4bit",
+      "revision": "972ad82377ce1190b64256d35966108c500075df",
+      "components": {
+        "text_encoder": {
+          "bytes": 5127766542,
+          "tensors": 1440,
+          "bytes_by_dtype_gb": {
+            "U32": 4.32,
+            "BF16": 0.81,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 4148573384,
+          "tensors": 753,
+          "bytes_by_dtype_gb": {
+            "U32": 3.51,
+            "BF16": 0.64
+          }
+        },
+        "vae": {
+          "bytes": 1350988935,
+          "tensors": 238,
+          "bytes_by_dtype_gb": {
+            "F32": 1.35
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 43
+    },
+    {
+      "prompt": "Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer.",
+      "seed": 42
+    }
+  ],
+  "edit_input": "edit-input.png",
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T21:59:06+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 5.2,
+    "available_gib": 10.89,
+    "compressor_gib": 0.4,
+    "free_gib": 9.11,
+    "swap_used_gib": 3.26
+  },
+  "load_s": 0.0,
+  "cmdline": "--model $MODELS/OsaurusAI/Qwen-Image-2.1-Turbo-mflux-4bit --base-model qwen-image-2.1-turbo --prompt Change the season to autumn: replace the snow with fallen orange leaves and make the light warmer. --seed 42 --width 1024 --height 1024 --steps 8 --output $IMG_ROOT/out/qwen-mflux-4bit-edit/1.png --image-paths ~/checkouts/image-baseline/research/image-baseline/inputs/edit-input.png",
+  "error": "RuntimeError: mflux-generate-qwen-2.1-edit exited with code -9",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 839.39,
+      "since_start_s": 839.51,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "ff38e01a1cf398927505c886f9ccb80c8bd221c602d437af45ba3b37c293edab",
+      "process_s": 839.39
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.48,
+      "compressor": 0.4,
+      "free": 9.2,
+      "swap_used": 3.26,
+      "anonymous": 2.48,
+      "file_backed": 0.9
+    },
+    "peak_proc_rss_gib": 5.08,
+    "peak_wired_gib": 9.4,
+    "peak_compressor_gib": 7.71,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 7.23,
+    "swapouts_gib": 91.67,
+    "pageouts_gib": 0.04,
+    "pageins_gib": 14.51,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 1030.2,
+      "critical_s": 1.5,
+      "critical_share": 0.002,
+      "critical_longest_s": 0.5,
+      "warning_s": 918.9
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 2023,
+      "p50": 1.5,
+      "p99": 3.4,
+      "max": 113.3,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 36698,
+      "p50": 10.0,
+      "p99": 10.1,
+      "max": 583.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 1019,
+      "p50": 2.7,
+      "p99": 19.7,
+      "max": 296.7,
+      "microhangs": 1
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.27,
+      "duetexpertd": 0.87,
+      "mediaanalysisd": 2.07,
+      "siriactionsd": 0.43,
+      "corespotlightd": 0.34,
+      "BackgroundShortcutRunner": 0.35,
+      "XProtectRemediatorWaterNet": 0.26,
+      "XProtectRemediatorPirrit": 0.87
+    },
+    "foreign_cores": {
+      "max": 2.85,
+      "mean": 0.7
+    },
+    "peak_footprint_gib": 11.73,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 11.73,
+      "req2": 11.7,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 12.01
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 7.23,
+      "compressor_gib": 7.71,
+      "wired_gib": 9.4,
+      "max_pressure": 4
+    },
+    "req2": {
+      "swap_used_gib": 6.76,
+      "compressor_gib": 7.65,
+      "wired_gib": 9.06,
+      "max_pressure": 4
+    },
+    "unload": {
+      "swap_used_gib": 6.62,
+      "compressor_gib": 6.97,
+      "wired_gib": 2.72,
+      "max_pressure": 2
+    }
+  },
+  "contaminated": null,
+  "aborted": "timer check stuck for >= 500 ms at t=1025s in phase req2",
+  "responsive": false,
+  "cold_s": 839.39,
+  "log_excerpt": [
+    "Peak MLX memory: 12.07 GB"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

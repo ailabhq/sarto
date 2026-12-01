@@ -1,0 +1,33 @@
+### mflux request seed=42
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:29<01:28, 29.62s/it]
+ 50%|█████     | 2/4 [00:54<00:53, 26.57s/it]
+ 75%|███████▌  | 3/4 [01:19<00:26, 26.02s/it]
+100%|██████████| 4/4 [01:45<00:00, 25.86s/it]
+100%|██████████| 4/4 [01:45<00:00, 26.26s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/1.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/1.png
+Peak MLX memory: 5.76 GB
+### mflux request seed=43
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:31<01:34, 31.61s/it]
+ 50%|█████     | 2/4 [00:57<00:56, 28.15s/it]
+ 75%|███████▌  | 3/4 [01:22<00:26, 26.99s/it]
+100%|██████████| 4/4 [01:48<00:00, 26.43s/it]
+100%|██████████| 4/4 [01:48<00:00, 27.13s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/2.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/2.png
+Peak MLX memory: 5.76 GB
+### mflux request seed=42
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:31<01:34, 31.49s/it]
+ 50%|█████     | 2/4 [00:57<00:56, 28.09s/it]
+ 75%|███████▌  | 3/4 [01:22<00:26, 26.97s/it]
+100%|██████████| 4/4 [01:48<00:00, 26.44s/it]
+100%|██████████| 4/4 [01:48<00:00, 27.12s/it]
+INFO: Image saved successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/3.png
+INFO: Metadata embedded successfully at: $IMG_ROOT/out/klein-mflux-q4-edit/3.png
+Peak MLX memory: 5.76 GB

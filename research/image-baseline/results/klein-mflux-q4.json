@@ -1,0 +1,285 @@
+{
+  "config": "klein-mflux-q4",
+  "runtime": "mflux",
+  "runtime_version": {
+    "commit": "3d1d17a93ee45707f0e987eed2c494a3665296b7",
+    "mflux": "0.24.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5"
+  },
+  "source_model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "task": "text-to-image",
+  "build": {
+    "pipeline": {
+      "repo": "mflux-community/flux2-klein-4b-mflux-q4",
+      "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+      "components": {
+        "text_encoder": {
+          "bytes": 2263017312,
+          "tensors": 905,
+          "bytes_by_dtype_gb": {
+            "U32": 2.01,
+            "BF16": 0.25,
+            "F32": 0.0
+          }
+        },
+        "transformer": {
+          "bytes": 2180051497,
+          "tensors": 387,
+          "bytes_by_dtype_gb": {
+            "U32": 1.94,
+            "BF16": 0.24
+          }
+        },
+        "vae": {
+          "bytes": 165107888,
+          "tensors": 266,
+          "bytes_by_dtype_gb": {
+            "BF16": 0.16,
+            "U32": 0.0
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-01T18:40:47+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 900
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 5.0,
+    "available_gib": 11.03,
+    "compressor_gib": 0.24,
+    "free_gib": 9.18,
+    "swap_used_gib": 3.99
+  },
+  "load_s": 0.0,
+  "cmdline": "--model $MODELS/mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b --prompt A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail --seed 42 --width 1024 --height 1024 --steps 4 --output $IMG_ROOT/out/klein-mflux-q4/5.png",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 54.18,
+      "since_start_s": 54.19,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "81e930f1bea1e1ce6362b85b3efd114f0b25bda6d69fff972f53f56404e52e76",
+      "process_s": 54.18
+    },
+    {
+      "i": 2,
+      "seconds": 52.44,
+      "since_start_s": 106.64,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "224cce10bb45100942e18a75480c6b8920641e65748db597eda2923accdd9685",
+      "process_s": 52.44
+    },
+    {
+      "i": 3,
+      "seconds": 53.43,
+      "since_start_s": 160.09,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "cfb613e92489c7351bb76dd90bd25c37ed8af13d88f8b6aca1e549700cc5469d",
+      "process_s": 53.43
+    },
+    {
+      "i": 4,
+      "seconds": 53.19,
+      "since_start_s": 213.3,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "dffae3c3743855a58c69dbf4143c7a13d35afe434868c984df7c2f01805ac8ca",
+      "process_s": 53.19
+    },
+    {
+      "i": 5,
+      "seconds": 52.92,
+      "since_start_s": 266.23,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "81e930f1bea1e1ce6362b85b3efd114f0b25bda6d69fff972f53f56404e52e76",
+      "process_s": 52.92
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 2.39,
+      "compressor": 0.23,
+      "free": 9.17,
+      "swap_used": 3.99,
+      "anonymous": 2.9,
+      "file_backed": 0.77
+    },
+    "peak_proc_rss_gib": 3.01,
+    "peak_wired_gib": 5.87,
+    "peak_compressor_gib": 0.25,
+    "min_free_gib": 0.05,
+    "peak_swap_used_gib": 3.99,
+    "swapouts_gib": 0.11,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 1.8,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 269.2,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 530,
+      "p50": 1.5,
+      "p99": 3.4,
+      "max": 11.9,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 9747,
+      "p50": 10.0,
+      "p99": 10.5,
+      "max": 18.3,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 267,
+      "p50": 4.9,
+      "p99": 8.5,
+      "max": 9.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "WallpaperAerialsExtension": 0.26
+    },
+    "foreign_cores": {
+      "max": 0.49,
+      "mean": 0.33
+    },
+    "peak_footprint_gib": 6.11,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 5.49,
+      "req2": 6.11,
+      "req3": 6.1,
+      "req4": 6.11,
+      "req5": 6.11,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 6.1
+  },
+  "memory_by_phase": {
+    "req1": {
+      "swap_used_gib": 3.99,
+      "compressor_gib": 0.23,
+      "wired_gib": 5.68,
+      "max_pressure": 1
+    },
+    "req2": {
+      "swap_used_gib": 3.99,
+      "compressor_gib": 0.22,
+      "wired_gib": 5.86,
+      "max_pressure": 1
+    },
+    "req3": {
+      "swap_used_gib": 3.97,
+      "compressor_gib": 0.24,
+      "wired_gib": 5.86,
+      "max_pressure": 1
+    },
+    "req4": {
+      "swap_used_gib": 2.96,
+      "compressor_gib": 0.24,
+      "wired_gib": 5.86,
+      "max_pressure": 1
+    },
+    "req5": {
+      "swap_used_gib": 2.95,
+      "compressor_gib": 0.25,
+      "wired_gib": 5.87,
+      "max_pressure": 1
+    },
+    "unload": {
+      "swap_used_gib": 2.95,
+      "compressor_gib": 0.25,
+      "wired_gib": 2.39,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "cold_s": 54.18,
+  "warm_s_mean": 53.02,
+  "images_per_hour_warm": 67.9,
+  "run_s": 266.23,
+  "images_per_hour_run": 67.6,
+  "same_seed_identical": true,
+  "log_excerpt": [
+    "Peak MLX memory: 3.64 GB",
+    "Peak MLX memory: 3.64 GB",
+    "Peak MLX memory: 3.64 GB",
+    "Peak MLX memory: 3.64 GB",
+    "Peak MLX memory: 3.64 GB"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}
