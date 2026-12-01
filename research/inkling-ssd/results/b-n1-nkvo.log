@@ -1,0 +1,261 @@
+[     1.0] 0.00.059.152 I ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+[     1.0] 0.00.059.165 I ggml_metal_library_init: using embedded metal library
+[     1.1] 0.00.148.329 I ggml_metal_library_compile_all: loaded 37 libraries from embedded data in 0.089 sec (max single = 0.089 sec)
+[     1.1] 0.00.148.699 I ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+[     1.1] 0.00.150.791 I ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+[     1.1] 0.00.150.795 I ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+[     1.1] 0.00.150.798 I ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+[     1.1] 0.00.150.799 I ggml_metal_device_init: simdgroup reduction   = true
+[     1.1] 0.00.150.799 I ggml_metal_device_init: simdgroup matrix mul. = true
+[     1.1] 0.00.150.799 I ggml_metal_device_init: has unified memory    = true
+[     1.1] 0.00.150.799 I ggml_metal_device_init: has bfloat            = true
+[     1.1] 0.00.150.799 I ggml_metal_device_init: has tensor            = false
+[     1.1] 0.00.150.800 I ggml_metal_device_init: use residency sets    = true
+[     1.1] 0.00.150.800 I ggml_metal_device_init: use shared buffers    = true
+[     1.1] 0.00.150.801 I ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB
+[     1.2] 0.00.197.065 I llama_model_loader: loaded meta data with 59 key-value pairs and 744 tensors from /Volumes/SSD1/sarto/gguf/Inkling-2-Mini-native.gguf (version GGUF V3 (latest))
+[     1.2] 0.00.197.078 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+[     1.2] 0.00.197.092 I llama_model_loader: - kv   0:                       general.architecture str              = inkling2_loop
+[     1.2] 0.00.197.094 I llama_model_loader: - kv   1:                               general.type str              = model
+[     1.2] 0.00.197.096 I llama_model_loader: - kv   2:                      general.sampling.temp f32              = 1.000000
+[     1.2] 0.00.197.096 I llama_model_loader: - kv   3:                               general.name str              = Inkling-2-Mini
+[     1.2] 0.00.197.097 I llama_model_loader: - kv   4:                           general.basename str              = inkling-2
+[     1.2] 0.00.197.097 I llama_model_loader: - kv   5:                         general.size_label str              = mini
+[     1.2] 0.00.197.097 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+[     1.2] 0.00.197.100 I llama_model_loader: - kv   7:                       general.license.link str              = https://www.apache.org/licenses/LICEN...
+[     1.2] 0.00.197.102 I llama_model_loader: - kv   8:                               general.tags arr[str,4]       = ["conversational", "image-text-to-tex...
+[     1.2] 0.00.197.103 I llama_model_loader: - kv   9:                  inkling2_loop.block_count u32              = 24
+[     1.2] 0.00.197.103 I llama_model_loader: - kv  10:               inkling2_loop.context_length u32              = 1048576
+[     1.2] 0.00.197.104 I llama_model_loader: - kv  11:             inkling2_loop.embedding_length u32              = 2304
+[     1.2] 0.00.197.104 I llama_model_loader: - kv  12:          inkling2_loop.feed_forward_length u32              = 1152
+[     1.2] 0.00.197.106 I llama_model_loader: - kv  13:         inkling2_loop.attention.head_count arr[i32,24]      = [24, 24, 24, 24, 24, 24, 24, 24, 24, ...
+[     1.2] 0.00.197.107 I llama_model_loader: - kv  14:      inkling2_loop.attention.head_count_kv arr[i32,24]      = [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, ...
+[     1.2] 0.00.197.108 I llama_model_loader: - kv  15: inkling2_loop.attention.layer_norm_rms_epsilon f32              = 0.000001
+[     1.2] 0.00.197.109 I llama_model_loader: - kv  16:                 inkling2_loop.expert_count u32              = 128
+[     1.2] 0.00.197.109 I llama_model_loader: - kv  17:            inkling2_loop.expert_used_count u32              = 8
+[     1.2] 0.00.197.109 I llama_model_loader: - kv  18:         inkling2_loop.attention.key_length u32              = 128
+[     1.2] 0.00.197.109 I llama_model_loader: - kv  19:       inkling2_loop.attention.value_length u32              = 128
+[     1.2] 0.00.197.110 I llama_model_loader: - kv  20:                          general.file_type u32              = 39
+[     1.2] 0.00.197.110 I llama_model_loader: - kv  21:                   inkling2_loop.vocab_size u32              = 201024
+[     1.2] 0.00.197.110 I llama_model_loader: - kv  22:          inkling2_loop.vocab_size_unpadded u32              = 200058
+[     1.2] 0.00.197.110 I llama_model_loader: - kv  23:   inkling2_loop.expert_feed_forward_length u32              = 1152
+[     1.2] 0.00.197.111 I llama_model_loader: - kv  24:     inkling2_loop.attention.key_length_swa u32              = 128
+[     1.2] 0.00.197.111 I llama_model_loader: - kv  25:   inkling2_loop.attention.value_length_swa u32              = 128
+[     1.2] 0.00.197.111 I llama_model_loader: - kv  26:         inkling2_loop.rope.dimension_count u32              = 0
+[     1.2] 0.00.197.111 I llama_model_loader: - kv  27:     inkling2_loop.attention.sliding_window u32              = 1024
+[     1.2] 0.00.197.122 I llama_model_loader: - kv  28: inkling2_loop.attention.sliding_window_pattern arr[bool,24]     = [true, true, true, true, true, false,...
+[     1.2] 0.00.197.122 I llama_model_loader: - kv  29:            inkling2_loop.shortconv.l_cache u32              = 4
+[     1.2] 0.00.197.123 I llama_model_loader: - kv  30:         inkling2_loop.expert_weights_scale f32              = 8.000000
+[     1.2] 0.00.197.123 I llama_model_loader: - kv  31:         inkling2_loop.activation.situ_beta f32              = 4.000000
+[     1.2] 0.00.197.124 I llama_model_loader: - kv  32:  inkling2_loop.activation.situ_linear_beta f32              = 25.000000
+[     1.2] 0.00.197.124 I llama_model_loader: - kv  33:          inkling2_loop.attn_res.block_size u32              = 6
+[     1.2] 0.00.197.124 I llama_model_loader: - kv  34:      inkling2_loop.final_logit_softcapping f32              = 30.000000
+[     1.2] 0.00.197.124 I llama_model_loader: - kv  35:    inkling2_loop.attention.relative_length u32              = 16
+[     1.2] 0.00.197.125 I llama_model_loader: - kv  36:    inkling2_loop.attention.relative_extent u32              = 1024
+[     1.2] 0.00.197.125 I llama_model_loader: - kv  37:            inkling2_loop.attention.qk_clip f32              = 22.627417
+[     1.2] 0.00.197.125 I llama_model_loader: - kv  38:      inkling2_loop.attention.relative_clip f32              = 8.000000
+[     1.2] 0.00.197.126 I llama_model_loader: - kv  39:    inkling2_loop.attention.log_scale_floor u32              = 8192
+[     1.2] 0.00.197.126 I llama_model_loader: - kv  40:    inkling2_loop.attention.log_scale_alpha f32              = 0.100000
+[     1.2] 0.00.197.126 I llama_model_loader: - kv  41:                   inkling2_loop.loop.start u32              = 6
+[     1.2] 0.00.197.127 I llama_model_loader: - kv  42:                     inkling2_loop.loop.end u32              = 18
+[     1.2] 0.00.197.127 I llama_model_loader: - kv  43:                   inkling2_loop.loop.count u32              = 3
+[     1.2] 0.00.197.127 I llama_model_loader: - kv  44:               inkling2_loop.loop.gate_rank u32              = 64
+[     1.2] 0.00.197.127 I llama_model_loader: - kv  45:                 inkling2_loop.loop.varying bool             = false
+[     1.2] 0.00.197.128 I llama_model_loader: - kv  46:               general.quantization_version u32              = 2
+[     1.2] 0.00.197.128 I llama_model_loader: - kv  47:                       tokenizer.ggml.model str              = gpt2
+[     1.2] 0.00.197.128 I llama_model_loader: - kv  48:                         tokenizer.ggml.pre str              = inkling2
+[     1.2] 0.00.197.130 I llama_model_loader: - kv  49:                      tokenizer.ggml.tokens arr[str,200058]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+[     1.2] 0.00.197.131 I llama_model_loader: - kv  50:                  tokenizer.ggml.token_type arr[i32,200058]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+[     1.2] 0.00.197.132 I llama_model_loader: - kv  51:                      tokenizer.ggml.merges arr[str,424413]  = ["i n", "e r", "t h", "a n", "o n", "...
+[     1.2] 0.00.197.133 I llama_model_loader: - kv  52:                tokenizer.ggml.eos_token_id u32              = 200006
+[     1.2] 0.00.197.134 I llama_model_loader: - kv  53:            tokenizer.ggml.padding_token_id u32              = 199999
+[     1.2] 0.00.197.134 I llama_model_loader: - kv  54:                tokenizer.ggml.eot_token_id u32              = 200006
+[     1.2] 0.00.197.134 I llama_model_loader: - kv  55:               tokenizer.ggml.add_bos_token bool             = false
+[     1.2] 0.00.197.135 I llama_model_loader: - kv  56:               tokenizer.ggml.add_eos_token bool             = false
+[     1.2] 0.00.197.136 I llama_model_loader: - kv  57:                    tokenizer.chat_template str              = {%- set effort_map = {"none": 0.0, "m...
+[     1.2] 0.00.197.137 I llama_model_loader: - kv  58:                tokenizer.ggml.clean_spaces bool             = false
+[     1.2] 0.00.197.137 I llama_model_loader: - type  f32:  518 tensors
+[     1.2] 0.00.197.137 I llama_model_loader: - type bf16:  186 tensors
+[     1.2] 0.00.197.138 I llama_model_loader: - type nvfp4:   40 tensors
+[     1.2] 0.00.197.138 I print_info: file format = GGUF V3 (latest)
+[     1.2] 0.00.197.139 I print_info: file type   = NVFP4
+[     1.2] 0.00.197.139 I print_info: file size   = 21.34 GiB (7.03 BPW)
+[     1.2] 0.00.197.392 I llama_prepare_model_devices: using device MTL0 (Apple M4) (unknown id) - 12123 MiB free
+[     1.2] 0.00.248.123 I load: 45 unused tokens
+[     1.2] 0.00.257.740 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+[     1.2] 0.00.257.741 I load: printing all EOG tokens:
+[     1.2] 0.00.257.742 I load:   - 199999 ('<|endoftext|>')
+[     1.2] 0.00.257.742 I load:   - 200006 ('<|content_model_end_sampling|>')
+[     1.2] 0.00.257.860 I load: special tokens cache size = 60
+[     1.2] 0.00.271.209 I load: token to piece cache size = 1.2012 MB
+[     1.2] 0.00.271.274 I print_info: arch                  = inkling2_loop
+[     1.2] 0.00.271.275 I print_info: vocab_only            = 0
+[     1.2] 0.00.271.275 I print_info: no_alloc              = 0
+[     1.2] 0.00.271.276 I print_info: n_ctx_train           = 1048576
+[     1.2] 0.00.271.276 I print_info: n_embd_inp            = 2304
+[     1.2] 0.00.271.278 I print_info: n_embd                = 2304
+[     1.2] 0.00.271.278 I print_info: n_embd_out            = 2304
+[     1.2] 0.00.271.278 I print_info: n_layer               = 48
+[     1.2] 0.00.271.278 I print_info: n_layer_all           = 48
+[     1.2] 0.00.271.294 I print_info: n_head                = 24
+[     1.2] 0.00.271.296 I print_info: n_head_kv             = 8
+[     1.2] 0.00.271.296 I print_info: n_rot                 = 0
+[     1.2] 0.00.271.297 I print_info: n_swa                 = 1024
+[     1.2] 0.00.271.298 I print_info: is_swa_any            = 1
+[     1.2] 0.00.271.298 I print_info: non_causal_type       = 0
+[     1.2] 0.00.271.298 I print_info: n_embd_head_k         = 128
+[     1.2] 0.00.271.298 I print_info: n_embd_head_v         = 128
+[     1.2] 0.00.271.299 I print_info: n_gqa                 = 3
+[     1.2] 0.00.271.300 I print_info: n_embd_k_gqa          = 1024
+[     1.2] 0.00.271.300 I print_info: n_embd_v_gqa          = 1024
+[     1.2] 0.00.271.301 I print_info: f_norm_eps            = 0.0e+00
+[     1.2] 0.00.271.301 I print_info: f_norm_rms_eps        = 1.0e-06
+[     1.2] 0.00.271.301 I print_info: f_clamp_kqv           = 0.0e+00
+[     1.2] 0.00.271.301 I print_info: f_max_alibi_bias      = 0.0e+00
+[     1.2] 0.00.271.301 I print_info: f_logit_scale         = 0.0e+00
+[     1.2] 0.00.271.302 I print_info: f_attn_scale          = 0.0e+00
+[     1.2] 0.00.271.302 I print_info: f_attn_value_scale    = 0.0000
+[     1.2] 0.00.271.302 I print_info: n_ff                  = 1152
+[     1.2] 0.00.271.303 I print_info: n_expert              = 128
+[     1.2] 0.00.271.303 I print_info: n_expert_used         = 8
+[     1.2] 0.00.271.303 I print_info: n_expert_groups       = 0
+[     1.2] 0.00.271.303 I print_info: n_group_used          = 0
+[     1.2] 0.00.271.303 I print_info: causal attn           = 1
+[     1.2] 0.00.271.303 I print_info: pooling type          = -1
+[     1.2] 0.00.271.303 I print_info: rope type             = -1
+[     1.2] 0.00.271.304 I print_info: rope scaling          = linear
+[     1.2] 0.00.271.304 I print_info: freq_base_train       = 10000.0
+[     1.2] 0.00.271.304 I print_info: freq_scale_train      = 1
+[     1.2] 0.00.271.304 I print_info: freq_base_swa         = 10000.0
+[     1.2] 0.00.271.304 I print_info: freq_scale_swa        = 1
+[     1.2] 0.00.271.305 I print_info: n_embd_head_k_swa     = 128
+[     1.2] 0.00.271.305 I print_info: n_embd_head_v_swa     = 128
+[     1.2] 0.00.271.305 I print_info: n_rot_swa             = 0
+[     1.2] 0.00.271.306 I print_info: n_ctx_orig_yarn       = 1048576
+[     1.2] 0.00.271.307 I print_info: rope_yarn_log_mul     = 0.0000
+[     1.2] 0.00.271.307 I print_info: rope_finetuned        = unknown
+[     1.2] 0.00.271.307 I print_info: model type            = ?B
+[     1.2] 0.00.271.308 I print_info: model params          = 26.07 B
+[     1.2] 0.00.271.308 I print_info: general.name          = Inkling-2-Mini
+[     1.2] 0.00.271.308 I print_info: vocab type            = BPE
+[     1.2] 0.00.271.308 I print_info: n_vocab               = 200058
+[     1.2] 0.00.271.308 I print_info: n_merges              = 424413
+[     1.2] 0.00.271.309 I print_info: EOS token             = 200006 '<|content_model_end_sampling|>'
+[     1.2] 0.00.271.309 I print_info: EOT token             = 200006 '<|content_model_end_sampling|>'
+[     1.2] 0.00.271.309 I print_info: PAD token             = 199999 '<|endoftext|>'
+[     1.2] 0.00.271.310 I print_info: LF token              = 198 'Ċ'
+[     1.2] 0.00.271.310 I print_info: EOG token             = 199999 '<|endoftext|>'
+[     1.2] 0.00.271.311 I print_info: EOG token             = 200006 '<|content_model_end_sampling|>'
+[     1.2] 0.00.271.311 I print_info: max token length      = 92
+[     1.2] 0.00.271.313 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+[     1.2] 0.00.272.112 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+[    50.8] 0.49.886.475 I load_tensors: offloading output layer to GPU
+[    50.8] 0.49.886.478 I load_tensors: offloading 47 repeating layers to GPU
+[    50.8] 0.49.886.478 I load_tensors: offloaded 49/49 layers to GPU
+[    50.8] 0.49.886.479 I load_tensors:   CPU_Mapped model buffer size =   883.41 MiB
+[    50.8] 0.49.886.479 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.480 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.480 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.480 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.480 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.481 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.481 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.481 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.481 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.481 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.482 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.482 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.482 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.482 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB
+[    50.8] 0.49.886.484 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB
+[    50.8] 0.49.886.485 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB
+[    50.8] 0.49.886.487 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB
+[    50.8] 0.49.886.487 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.487 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.487 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.488 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.488 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.488 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.488 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB
+[    50.8] 0.49.886.489 I load_tensors:  MTL0_Mapped model buffer size =     0.49 MiB
+[    50.8] 0.49.886.489 I load_tensors:  MTL0_Mapped model buffer size =    51.45 MiB
+[    50.8] 0.49.886.490 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.490 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.490 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB
+[    50.8] 0.49.886.490 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB
+[    50.8] 0.49.886.490 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.491 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.491 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.491 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.491 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB
+[    50.8] 0.49.886.491 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB
+[    50.8] 0.49.886.492 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.492 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.492 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.492 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.492 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.493 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB
+[    50.8] 0.49.886.497 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB
+[    50.8] 0.49.886.498 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB
+[    50.8] 0.49.886.498 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB
+[    50.8] 0.49.886.498 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB
+[    50.8] 0.49.886.498 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.498 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.499 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB
+[    50.8] 0.49.886.499 I load_tensors:  MTL0_Mapped model buffer size =   885.01 MiB
+[    50.8] .........................................................
+[    50.8] 0.49.889.758 I llama_context: constructing llama_context
+[    50.8] 0.49.889.761 I llama_context: n_seq_max             = 1
+[    50.8] 0.49.889.761 I llama_context: n_ctx                 = 8448
+[    50.8] 0.49.889.761 I llama_context: n_ctx_seq             = 8448
+[    50.8] 0.49.889.761 I llama_context: n_batch               = 512
+[    50.8] 0.49.889.761 I llama_context: n_ubatch              = 512
+[    50.8] 0.49.889.761 I llama_context: causal_attn           = 1
+[    50.8] 0.49.889.762 I llama_context: flash_attn            = enabled
+[    50.8] 0.49.889.762 I llama_context: kv_unified            = true
+[    50.8] 0.49.889.763 I llama_context: freq_base             = 10000.0
+[    50.8] 0.49.889.763 I llama_context: freq_scale            = 1
+[    50.8] 0.49.889.763 I llama_context: n_rs_seq              = 0
+[    50.8] 0.49.889.763 I llama_context: rs_replay             = false
+[    50.8] 0.49.889.764 I llama_context: n_outputs_max         = 512
+[    50.8] 0.49.889.764 I llama_context: n_outputs_max_per_seq = 1
+[    50.8] 0.49.889.765 I llama_context: n_ctx_seq (8448) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+[    50.8] 0.49.890.507 I ggml_metal_init: allocating
+[    50.8] 0.49.890.576 I ggml_metal_init: found device: Apple M4
+[    50.8] 0.49.890.584 I ggml_metal_init: picking default device: Apple M4
+[    50.8] 0.49.890.626 I ggml_metal_init: use fusion         = true
+[    50.8] 0.49.890.627 I ggml_metal_init: use concurrency    = true
+[    50.8] 0.49.890.627 I ggml_metal_init: use graph optimize = true
+[    50.8] 0.49.890.683 I llama_context:        CPU  output buffer size =     0.76 MiB
+[    50.8] 0.49.890.940 I llama_kv_cache_iswa: creating non-SWA KV cache, size = 8448 cells
+[    50.9] 0.49.923.951 I llama_kv_cache:        CPU KV buffer size =   264.00 MiB
+[    50.9] 0.49.923.956 I llama_kv_cache: size =  264.00 MiB (  8448 cells,   8 layers,  1/1 seqs), K (f16):  132.00 MiB, V (f16):  132.00 MiB
+[    50.9] 0.49.923.957 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+[    50.9] 0.49.923.958 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+[    50.9] 0.49.923.959 I llama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells
+[    50.9] 0.49.949.023 I llama_kv_cache:        CPU KV buffer size =   240.00 MiB
+[    50.9] 0.49.949.034 I llama_kv_cache: size =  240.00 MiB (  1536 cells,  40 layers,  1/1 seqs), K (f16):  120.00 MiB, V (f16):  120.00 MiB
+[    50.9] 0.49.949.036 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+[    50.9] 0.49.949.036 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+[    50.9] 0.49.949.827 I llama_memory_recurrent:        CPU RS buffer size =     3.66 MiB
+[    50.9] 0.49.949.832 I llama_memory_recurrent: size =    3.66 MiB (     1 cells,  48 layers,  1 seqs  0 rs_seq), R (f32):    3.66 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+[    51.1] 0.50.100.250 I impl:       MTL0 MoE cache size =  1016.14 MiB for 31833.04 MiB of host experts, 0% of the misses on the CPU
+[    51.1] 0.50.100.253 I impl: 44 layers, nvfp4:   180 slots (3.2%, 0.5 tokens worth)
+[    51.1] 0.50.100.254 I impl:  4 layers, bf16:    15 slots (2.9%, 0.5 tokens worth)
+[    51.1] 0.50.100.255 I sched_reserve: reserving ...
+[    51.1] 0.50.105.047 I resolve_fused_ops: Flash Attention over K/V rows enabled
+[    51.1] 0.50.105.049 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+[    51.1] 0.50.108.087 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+[    51.1] 0.50.111.078 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+[    51.1] 0.50.114.066 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+[    51.9] 0.50.938.523 I sched_reserve:       MTL0 compute buffer size =  6722.68 MiB
+[    51.9] 0.50.938.542 I sched_reserve:        CPU compute buffer size =    93.82 MiB
+[    51.9] 0.50.938.545 I sched_reserve: graph (pp bs=512, tg bs=1): nodes = 10588 / 10700, splits = 768 / 720, input objects = 4 / 4, input tensors = 10 / 10
+[    51.9] 0.50.938.546 I sched_reserve: reserve took 838.04 ms, sched copies = 1
+[   144.6] 2.23.653.180 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 1, n_diff = 0
+[   200.5] 3.19.546.686 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 2, n_diff = 0
+[   258.6] 4.17.602.804 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 3, n_diff = 0
+[   316.4] 5.15.431.686 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 4, n_diff = 0
+[   373.5] 6.12.538.926 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 5, n_diff = 0
+[   431.8] 7.10.850.565 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 6, n_diff = 0
+[   493.5] 8.12.516.178 I sched_graph_realloc: graph reallocation: nodes = 12286 (changed = 0), splits = 768, n_same = 7, n_diff = 0

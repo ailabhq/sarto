@@ -1,0 +1,185 @@
+{
+ "config": "score-native",
+ "runtime": "llamacpp",
+ "pack": {
+  "source": {
+   "repo": "thinkingmachines/Inkling-2-Mini",
+   "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195"
+  },
+  "prompt_set": {
+   "version": "v0-draft",
+   "sha256": "ec0e2dfcebfdf0a131bbd0f1a9060822d6e16bc19bbe3ea5b5fae217d430f3b1"
+  },
+  "k": 20,
+  "positions": 21976
+ },
+ "args": [
+  "-m",
+  "/Volumes/SSD1/sarto/gguf/Inkling-2-Mini-native.gguf",
+  "-c",
+  "8704",
+  "-np",
+  "1",
+  "-fa",
+  "on",
+  "-b",
+  "512",
+  "-b",
+  "512",
+  "-ub",
+  "512",
+  "--fit",
+  "off",
+  "-ngl",
+  "999",
+  "--cpu-moe",
+  "--moe-cache-mib",
+  "1024",
+  "--moe-cache-cpu-share",
+  "0"
+ ],
+ "started": "2026-12-01T10:16:05+0100",
+ "quiet_criteria": {
+  "cpu_percent_max": 100,
+  "available_gib_min": 6,
+  "hold_s": 60,
+  "foreign_cores_max": 1.5,
+  "busy_checks": 1000000000,
+  "retries": 3
+ },
+ "runtime_version": "version: 1.1.0-dev (build 12891, commit ce94c097b)",
+ "start_gate": {
+  "waited_s": 65.3,
+  "cpu_percent": 31.4,
+  "available_gib": 8.65,
+  "compressor_gib": 0.5,
+  "free_gib": 4.12,
+  "swap_used_gib": 4.23
+ },
+ "wall_s": 1171.9,
+ "returncode": -9,
+ "memory": {
+  "baseline": {
+   "wired": 1.81,
+   "compressor": 0.49,
+   "free": 4.12,
+   "swap_used": 4.23,
+   "anonymous": 4.31,
+   "file_backed": 4.74
+  },
+  "peak_proc_rss_gib": 9.93,
+  "peak_wired_gib": 12.65,
+  "peak_compressor_gib": 2.03,
+  "min_free_gib": 0.01,
+  "peak_swap_used_gib": 5.25,
+  "swapouts_gib": 11.21,
+  "pageouts_gib": 0.14,
+  "pageins_gib": 417.4,
+  "max_pressure_level": 2,
+  "pressure": {
+   "benchmark_s": 1171.8,
+   "critical_s": 0.0,
+   "critical_share": 0.0,
+   "critical_longest_s": 0.0,
+   "warning_s": 1122.9
+  },
+  "window_checked": true,
+  "window_ms": {
+   "n": 2304,
+   "p50": 1.5,
+   "p99": 6.1,
+   "max": 1234.4,
+   "microhangs": 0
+  },
+  "timer_late_ms": {
+   "n": 43460,
+   "p50": 8.1,
+   "p99": 10.1,
+   "max": 169.1,
+   "microhangs": 0
+  },
+  "spawn_ms": {
+   "n": 1160,
+   "p50": 2.9,
+   "p99": 25.6,
+   "max": 94.5,
+   "microhangs": 0
+  },
+  "foreign_procs_over_1gib": {},
+  "foreign_procs_over_quarter_core": {
+   "mediaanalysisd": 2.28,
+   "spotlightknowledged.updater": 0.35,
+   "corespotlightd": 0.36,
+   "duetexpertd": 0.67,
+   "BackgroundShortcutRunner": 0.49,
+   "siriactionsd": 0.72
+  },
+  "foreign_cores": {
+   "max": 3.19,
+   "mean": 0.69
+  }
+ },
+ "contaminated": null,
+ "aborted": "window check stuck for >= 500 ms at t=1172s in phase score",
+ "responsive": false,
+ "worker": {
+  "ready": {
+   "ready": true,
+   "load_s": 54.83,
+   "n_vocab": 200058,
+   "n_ctx": 8704,
+   "n_batch": 512,
+   "n_ubatch": 512,
+   "items": 17
+  },
+  "done": null,
+  "items": [
+   {
+    "item": 0,
+    "tokens": 1080,
+    "s": 166.21,
+    "tok_s": 6.5
+   },
+   {
+    "item": 1,
+    "tokens": 1073,
+    "s": 170.26,
+    "tok_s": 6.3
+   },
+   {
+    "item": 2,
+    "tokens": 670,
+    "s": 113.52,
+    "tok_s": 5.9
+   },
+   {
+    "item": 3,
+    "tokens": 810,
+    "s": 115.87,
+    "tok_s": 7.0
+   },
+   {
+    "item": 4,
+    "tokens": 1098,
+    "s": 169.51,
+    "tok_s": 6.5
+   },
+   {
+    "item": 5,
+    "tokens": 1137,
+    "s": 168.88,
+    "tok_s": 6.7
+   },
+   {
+    "item": 6,
+    "tokens": 1098,
+    "s": 168.85,
+    "tok_s": 6.5
+   }
+  ]
+ },
+ "machine": {
+  "chip": "Apple M4",
+  "mem_gib": 16
+ }
+}

@@ -1,0 +1,503 @@
+{
+  "config": "s-n1-k4-c512",
+  "runner": "server",
+  "n_seq": 1,
+  "draft_k": 4,
+  "gen_tokens": 64,
+  "prompt_tokens": 8000,
+  "ubatch": 512,
+  "model": "Inkling-2-Mini-native.gguf",
+  "model_bytes": 22924076128,
+  "draft": "dspark-Inkling-2-Mini-Q8_0.gguf",
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "ce94c097bc2e6d8023728ce9f85de8247264d8b7",
+    "has_gdn_replay_31669": true,
+    "has_inkling_nvfp4_33062": true
+  },
+  "extra_args": [
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "512",
+    "--moe-cache-cpu-share",
+    "0"
+  ],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-12-01T12:12:10+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 3.1,
+    "available_gib": 11.73,
+    "compressor_gib": 0.34,
+    "free_gib": 10.09,
+    "swap_used_gib": 3.56
+  },
+  "file_backed_at_start_gib": 0.8,
+  "placement": [
+    "--fit",
+    "off",
+    "-ngl",
+    "999"
+  ],
+  "cmdline": "~/mf-bench/llama.cpp-master/build/bin/llama-server -m /Volumes/SSD1/sarto/gguf/Inkling-2-Mini-native.gguf -c 8704 -np 1 -fa on -b 512 -ub 512 --cache-ram 0 -ctxcp 1 --port 8090 --no-webui -lv 4 --fit off -ngl 999 --spec-type draft-dspark -md /Volumes/SSD1/sarto/gguf/dspark-Inkling-2-Mini-Q8_0.gguf --spec-draft-n-max 4 --cpu-moe --moe-cache-mib 512 --moe-cache-cpu-share 0",
+  "load_s": 63.2,
+  "prefill": [
+    {
+      "end": 996.9,
+      "prompt_n": 8000,
+      "prompt_ms": 996746.883
+    }
+  ],
+  "prefill_all_s": 996.9,
+  "prefill_tps": 8.02,
+  "requests": [
+    {
+      "first_token_s": 18.3,
+      "tokens": 64,
+      "error": null,
+      "prompt_n": 4,
+      "cache_n": 7996,
+      "predicted_n": 64,
+      "predicted_ms": 313588.429,
+      "predicted_per_second": 0.20090026982468795,
+      "draft_n": 56,
+      "draft_n_accepted": 48,
+      "chunks": [
+        [
+          18.32,
+          1
+        ],
+        [
+          43.36,
+          1
+        ],
+        [
+          43.36,
+          1
+        ],
+        [
+          43.36,
+          1
+        ],
+        [
+          65.54,
+          1
+        ],
+        [
+          65.54,
+          1
+        ],
+        [
+          65.54,
+          1
+        ],
+        [
+          65.54,
+          1
+        ],
+        [
+          65.54,
+          1
+        ],
+        [
+          90.71,
+          1
+        ],
+        [
+          90.71,
+          1
+        ],
+        [
+          90.72,
+          1
+        ],
+        [
+          90.72,
+          1
+        ],
+        [
+          90.72,
+          1
+        ],
+        [
+          112.28,
+          1
+        ],
+        [
+          112.28,
+          1
+        ],
+        [
+          112.28,
+          1
+        ],
+        [
+          112.28,
+          1
+        ],
+        [
+          112.28,
+          1
+        ],
+        [
+          135.05,
+          1
+        ],
+        [
+          135.05,
+          1
+        ],
+        [
+          135.05,
+          1
+        ],
+        [
+          157.56,
+          1
+        ],
+        [
+          157.56,
+          1
+        ],
+        [
+          157.56,
+          1
+        ],
+        [
+          157.56,
+          1
+        ],
+        [
+          157.56,
+          1
+        ],
+        [
+          179.28,
+          1
+        ],
+        [
+          179.28,
+          1
+        ],
+        [
+          179.28,
+          1
+        ],
+        [
+          179.28,
+          1
+        ],
+        [
+          179.28,
+          1
+        ],
+        [
+          203.66,
+          1
+        ],
+        [
+          203.66,
+          1
+        ],
+        [
+          203.66,
+          1
+        ],
+        [
+          203.66,
+          1
+        ],
+        [
+          203.66,
+          1
+        ],
+        [
+          226.82,
+          1
+        ],
+        [
+          226.82,
+          1
+        ],
+        [
+          226.82,
+          1
+        ],
+        [
+          226.82,
+          1
+        ],
+        [
+          247.46,
+          1
+        ],
+        [
+          247.46,
+          1
+        ],
+        [
+          269.14,
+          1
+        ],
+        [
+          269.14,
+          1
+        ],
+        [
+          269.14,
+          1
+        ],
+        [
+          269.14,
+          1
+        ],
+        [
+          269.14,
+          1
+        ],
+        [
+          288.89,
+          1
+        ],
+        [
+          288.89,
+          1
+        ],
+        [
+          288.89,
+          1
+        ],
+        [
+          288.89,
+          1
+        ],
+        [
+          288.89,
+          1
+        ],
+        [
+          307.58,
+          1
+        ],
+        [
+          307.58,
+          1
+        ],
+        [
+          307.58,
+          1
+        ],
+        [
+          307.58,
+          1
+        ],
+        [
+          307.58,
+          1
+        ],
+        [
+          325.39,
+          1
+        ],
+        [
+          325.39,
+          1
+        ],
+        [
+          325.39,
+          1
+        ],
+        [
+          325.39,
+          1
+        ],
+        [
+          325.39,
+          1
+        ],
+        [
+          331.9,
+          1
+        ]
+      ]
+    }
+  ],
+  "decode": {
+    "all_decoding_s": 313.6,
+    "tokens": 63,
+    "tps": 0.20091,
+    "tok_per_h": 723,
+    "chunk_gap_s_median": 0.0
+  },
+  "decode_tps": 0.20091,
+  "decode_tok_per_h": 723,
+  "draft_acceptance": 0.857,
+  "tokens_per_step": 4.0,
+  "memory": {
+    "baseline": {
+      "wired": 1.75,
+      "compressor": 0.34,
+      "free": 10.08,
+      "swap_used": 3.56,
+      "anonymous": 2.5,
+      "file_backed": 0.8
+    },
+    "peak_proc_rss_gib": 10.46,
+    "peak_wired_gib": 12.88,
+    "peak_compressor_gib": 1.68,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 4.02,
+    "swapouts_gib": 2.02,
+    "pageouts_gib": 0.03,
+    "pageins_gib": 439.79,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 1395.3,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 1239.6
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 2745,
+      "p50": 1.4,
+      "p99": 7.2,
+      "max": 28.5,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 51716,
+      "p50": 8.3,
+      "p99": 10.1,
+      "max": 79.8,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 1382,
+      "p50": 3.1,
+      "p99": 10.7,
+      "max": 34.6,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "duetexpertd": 0.6,
+      "corespotlightd": 0.33,
+      "mediaanalysisd": 1.21,
+      "CGPDFService": 0.94
+    },
+    "foreign_cores": {
+      "max": 1.57,
+      "mean": 0.61
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "usb_storage_resets": [],
+  "volume_lost": false,
+  "stall": false,
+  "log_excerpt": [
+    "[     0.3] 0.00.153.632 I ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB",
+    "[     0.4] 0.00.154.896 I cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 |",
+    "[     0.5] 0.00.286.487 I print_info: n_ctx_train           = 1048576",
+    "[     0.5] 0.00.286.515 I print_info: n_ctx_orig_yarn       = 1048576",
+    "[    52.6] 0.52.414.266 I load_tensors: offloading output layer to GPU",
+    "[    52.6] 0.52.414.269 I load_tensors: offloading 47 repeating layers to GPU",
+    "[    52.6] 0.52.414.269 I load_tensors: offloaded 49/49 layers to GPU",
+    "[    52.6] 0.52.414.270 I load_tensors:   CPU_Mapped model buffer size =   883.41 MiB",
+    "[    52.6] 0.52.414.270 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.271 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.272 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.273 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.274 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.274 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.274 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.274 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.274 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    52.6] 0.52.414.275 I load_tensors:  MTL0_Mapped model buffer size =     0.49 MiB",
+    "[    52.6] 0.52.414.275 I load_tensors:  MTL0_Mapped model buffer size =    51.45 MiB",
+    "[    52.6] 0.52.414.277 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.277 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.278 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.279 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.280 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    52.6] 0.52.414.281 I load_tensors:  MTL0_Mapped model buffer size =   885.01 MiB",
+    "[    52.6] 0.52.419.055 I llama_context: n_ctx                 = 8704",
+    "[    52.6] 0.52.419.055 I llama_context: n_ctx_seq             = 8704",
+    "[    52.6] 0.52.419.058 I llama_context: n_ctx_seq (8704) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized",
+    "[    52.6] 0.52.450.066 I llama_kv_cache:       MTL0 KV buffer size =   272.00 MiB",
+    "[    52.7] 0.52.471.209 I llama_kv_cache:       MTL0 KV buffer size =   240.00 MiB",
+    "[    53.1] 0.52.908.208 I sched_reserve:       MTL0 compute buffer size =  6735.18 MiB",
+    "[    53.1] 0.52.908.214 I sched_reserve:        CPU compute buffer size =   128.57 MiB",
+    "[    61.9] 1.01.661.461 I print_info: n_ctx_train           = 1048576",
+    "[    61.9] 1.01.661.488 I print_info: n_ctx_orig_yarn       = 1048576",
+    "[    62.7] 1.02.487.565 I load_tensors: offloading output layer to GPU",
+    "[    62.7] 1.02.487.568 I load_tensors: offloading 2 repeating layers to GPU",
+    "[    62.7] 1.02.487.568 I load_tensors: offloaded 4/4 layers to GPU",
+    "[    62.7] 1.02.487.569 I load_tensors:   CPU_Mapped model buffer size =     0.02 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =     3.99 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =    52.67 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =    51.89 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =    23.93 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =    88.48 MiB",
+    "[    62.7] 1.02.487.570 I load_tensors:  MTL0_Mapped model buffer size =    88.48 MiB",
+    "[    62.7] 1.02.487.571 I load_tensors:  MTL0_Mapped model buffer size =    64.56 MiB",
+    "[    62.7] 1.02.488.615 I llama_context: n_ctx                 = 8704",
+    "[    62.7] 1.02.488.615 I llama_context: n_ctx_seq             = 8704"
+  ],
+  "moe_cache": [
+    "ubatch <= 8: hits = 14, misses = 17051 (0 on the CPU), hit rate = 0.08%, uploaded = 72833.21 MiB"
+  ],
+  "finished": "2026-12-01T12:36:34+0100"
+}

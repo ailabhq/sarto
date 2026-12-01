@@ -1,0 +1,255 @@
+{
+  "config": "s-n11-k4-nkvo",
+  "runner": "server",
+  "n_seq": 11,
+  "draft_k": 4,
+  "gen_tokens": 64,
+  "prompt_tokens": 8000,
+  "ubatch": 512,
+  "model": "Inkling-2-Mini-native.gguf",
+  "model_bytes": 22924076128,
+  "draft": "dspark-Inkling-2-Mini-Q8_0.gguf",
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "ce94c097bc2e6d8023728ce9f85de8247264d8b7",
+    "has_gdn_replay_31669": true,
+    "has_inkling_nvfp4_33062": true
+  },
+  "extra_args": [
+    "-nkvo",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "1024",
+    "--moe-cache-cpu-share",
+    "0"
+  ],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 12000
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-12-01T10:51:43+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 10.0,
+    "available_gib": 9.28,
+    "compressor_gib": 0.68,
+    "free_gib": 5.5,
+    "swap_used_gib": 4.5
+  },
+  "file_backed_at_start_gib": 1.69,
+  "placement": [
+    "--fit",
+    "off",
+    "-ngl",
+    "999"
+  ],
+  "cmdline": "~/mf-bench/llama.cpp-master/build/bin/llama-server -m /Volumes/SSD1/sarto/gguf/Inkling-2-Mini-native.gguf -c 95744 -np 11 -fa on -b 512 -ub 512 --cache-ram 0 -ctxcp 1 --port 8090 --no-webui -lv 4 --fit off -ngl 999 --spec-type draft-dspark -md /Volumes/SSD1/sarto/gguf/dspark-Inkling-2-Mini-Q8_0.gguf --spec-draft-n-max 4 -nkvo --cpu-moe --moe-cache-mib 1024 --moe-cache-cpu-share 0",
+  "load_s": 61.0,
+  "prefill": [
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.1,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.1,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.1,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 159.1,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
+  "error": "RuntimeError: prefill failed",
+  "memory": {
+    "baseline": {
+      "wired": 1.82,
+      "compressor": 0.68,
+      "free": 5.59,
+      "swap_used": 4.48,
+      "anonymous": 5.69,
+      "file_backed": 1.69
+    },
+    "peak_proc_rss_gib": 9.6,
+    "peak_wired_gib": 13.42,
+    "peak_compressor_gib": 2.51,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 6.33,
+    "swapouts_gib": 14.38,
+    "pageouts_gib": 0.02,
+    "pageins_gib": 93.62,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 222.9,
+      "critical_s": 0.5,
+      "critical_share": 0.002,
+      "critical_longest_s": 0.5,
+      "warning_s": 168.3
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 440,
+      "p50": 1.5,
+      "p99": 39.5,
+      "max": 952.5,
+      "microhangs": 1
+    },
+    "timer_late_ms": {
+      "n": 9341,
+      "p50": 5.0,
+      "p99": 5.5,
+      "max": 136.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 219,
+      "p50": 4.7,
+      "p99": 171.1,
+      "max": 211.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "homed": 0.26,
+      "assistantd": 0.33
+    },
+    "foreign_cores": {
+      "max": 1.29,
+      "mean": 0.78
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check stuck for >= 500 ms at t=220s in phase prefill@8k",
+  "responsive": false,
+  "usb_storage_resets": [],
+  "volume_lost": false,
+  "stall": false,
+  "log_excerpt": [
+    "[     0.2] 0.00.129.620 I ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB",
+    "[     0.2] 0.00.130.901 I cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | SME2 = 1 | ACCELERATE = 1 | REPACK = 1 |",
+    "[     0.3] 0.00.253.625 I print_info: n_ctx_train           = 1048576",
+    "[     0.3] 0.00.253.655 I print_info: n_ctx_orig_yarn       = 1048576",
+    "[    50.3] 0.50.275.556 I load_tensors: offloading output layer to GPU",
+    "[    50.3] 0.50.275.559 I load_tensors: offloading 47 repeating layers to GPU",
+    "[    50.3] 0.50.275.559 I load_tensors: offloaded 49/49 layers to GPU",
+    "[    50.3] 0.50.275.560 I load_tensors:   CPU_Mapped model buffer size =   883.41 MiB",
+    "[    50.3] 0.50.275.560 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.561 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.562 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    50.3] 0.50.275.563 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    50.3] 0.50.275.563 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    50.3] 0.50.275.565 I load_tensors:   CPU_Mapped model buffer size =  1944.00 MiB",
+    "[    50.3] 0.50.275.565 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.566 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.566 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.566 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.566 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.567 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.567 I load_tensors:   CPU_Mapped model buffer size =   546.75 MiB",
+    "[    50.3] 0.50.275.567 I load_tensors:  MTL0_Mapped model buffer size =     0.49 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    51.45 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.572 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    61.89 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.573 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.63 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.61 MiB",
+    "[    50.3] 0.50.275.574 I load_tensors:  MTL0_Mapped model buffer size =    52.89 MiB",
+    "[    50.3] 0.50.275.575 I load_tensors:  MTL0_Mapped model buffer size =    61.63 MiB",
+    "[    50.3] 0.50.275.575 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.575 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.575 I load_tensors:  MTL0_Mapped model buffer size =    61.61 MiB",
+    "[    50.3] 0.50.275.575 I load_tensors:  MTL0_Mapped model buffer size =   885.01 MiB",
+    "[    50.3] 0.50.282.229 I llama_context: n_ctx                 = 95744",
+    "[    50.3] 0.50.282.229 I llama_context: n_ctx_seq             = 8704",
+    "[    50.3] 0.50.282.232 I llama_context: n_ctx_seq (8704) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized",
+    "[    50.6] 0.50.502.775 I llama_kv_cache:        CPU KV buffer size =  2992.00 MiB",
+    "[    50.8] 0.50.734.920 I llama_kv_cache:        CPU KV buffer size =  2640.00 MiB",
+    "[    51.7] 0.51.634.360 I sched_reserve:       MTL0 compute buffer size =  6737.29 MiB",
+    "[    51.7] 0.51.634.366 I sched_reserve:        CPU compute buffer size =   100.87 MiB",
+    "[    59.4] 0.59.367.881 I print_info: n_ctx_train           = 1048576",
+    "[    59.4] 0.59.368.215 I print_info: n_ctx_orig_yarn       = 1048576",
+    "[    60.3] 1.00.210.553 I load_tensors: offloading output layer to GPU",
+    "[    60.3] 1.00.210.555 I load_tensors: offloading 2 repeating layers to GPU",
+    "[    60.3] 1.00.210.555 I load_tensors: offloaded 4/4 layers to GPU",
+    "[    60.3] 1.00.210.556 I load_tensors:   CPU_Mapped model buffer size =     0.02 MiB",
+    "[    60.3] 1.00.210.557 I load_tensors:  MTL0_Mapped model buffer size =     3.99 MiB",
+    "[    60.3] 1.00.210.557 I load_tensors:  MTL0_Mapped model buffer size =    52.67 MiB",
+    "[    60.3] 1.00.210.558 I load_tensors:  MTL0_Mapped model buffer size =    51.89 MiB",
+    "[    60.3] 1.00.210.558 I load_tensors:  MTL0_Mapped model buffer size =    23.93 MiB",
+    "[    60.3] 1.00.210.558 I load_tensors:  MTL0_Mapped model buffer size =    88.48 MiB",
+    "[    60.3] 1.00.210.558 I load_tensors:  MTL0_Mapped model buffer size =    88.48 MiB",
+    "[    60.3] 1.00.210.558 I load_tensors:  MTL0_Mapped model buffer size =    64.56 MiB",
+    "[    60.3] 1.00.211.889 I llama_context: n_ctx                 = 95744",
+    "[    60.3] 1.00.211.889 I llama_context: n_ctx_seq             = 8704"
+  ],
+  "moe_cache": [],
+  "finished": "2026-12-01T10:56:35+0100"
+}

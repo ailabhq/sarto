@@ -1,0 +1,5 @@
+0.00.000.372 W DEPRECATED: argument '-b' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.219.118 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.233.362 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.47.563.179 W impl: MoE cache budget is too small for 4 layers, they are not cached
+0.48.306.843 I cmn          init: llama threadpool init, n_threads = 4
