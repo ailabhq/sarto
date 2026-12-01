@@ -60,15 +60,25 @@ All runs: 8,000-token prompt, F16 KV cache, flash attention, `-ub 2048`.
 
 `--fit` sizes the GPU share against Metal's working-set limit with a 1 GiB margin. It doesn't know that the mmap stream needs the rest of RAM as page cache, so its choice fails here. Following the rule from "Does a candidate's memory cost add to the desktop's load…" (after a memory failure, back off on weights), every later run uses `-ngl 0`.
 
-### Single stream
+### Single stream and batched
 
-| Run | Prefill 8K | Decode | Responsive | Page-ins |
-|---|---|---|---|---|
-| `b-n1-ngl0` (batched-bench, random tokens, k = 0) | 900 s (8.9 tok/s), 4 ubatches | **158 s/token, 0.0063 tok/s, 23 tok/h** | yes | 675 GiB in 2,445 s (0.28 GB/s) |
-| `s-n1-k0` (llama-server, docs text, k = 0) | 1,038 s (7.7 tok/s) after a 441 s load | 4 tokens at **159 s/step** | yes, up to the drive dropping out | lost at 01:12 (see below) |
+| Run | Prefill 8K | Decode | Tokens/step | Responsive | Peak wired / swap-outs / warning pressure |
+|---|---|---|---|---|---|
+| `b-n1-ngl0` (batched-bench, k = 0) | 900 s (8.9 tok/s) | **158 s/token, 23 tok/h** | 1 | yes, window max 16 ms | 2.28 GiB / 0 / 0 s |
+| `s-n1-k0` (llama-server, docs text, k = 0) | 1,038 s (7.7 tok/s) after a 450 s load | **22 tok/h** (159 s/step) | 1 | yes, window max 16 ms | 2.08 GiB / 0 / 0 s |
+| `s-n1-k2` (MTP Q8_0 draft, k = 2) | 1,081 s | **52 tok/h** (171 s/step) | 2.5 (90 % of drafts accepted) | yes, window max 17 ms | 4.50 GiB / 0 / 163 s |
+| `s-n1-k4` (MTP Q8_0 draft, k = 4) | 1,087 s | **80 tok/h** (168 s/step) | 3.75 (73 % accepted) | yes, window max 24 ms | 4.87 GiB / 0.58 GiB / 1,776 s |
+| `b-n4.2` (batched-bench, N = 4, shared 8K prompt) | 899 s | **86 tok/h** (4 × 8 tokens in 1,338 s) | – | yes, window max 106 ms | 3.38 GiB / 0 / 182 s |
 
-(further runs pending)
+`b-n4` first ended as a Stall: one 2.16 s late sleep timer at t = 929 s, pressure never critical, window and spawn checks fine. It was retried once, as the rule says, and `b-n4.2` passed.
+
+Against the throughput research ("How much do batched decoding and speculative decoding multiply throughput…"), scaled from its 2.2 GB/s to the 0.28 GB/s mmap actually reaches:
+- single stream: predicted ≈ 26 tok/h at 0.28 GB/s, measured 22–23;
+- MTP: predicted E(k=4) = 3.64 tokens/step, measured 3.75; a step costs 6–8 % more than without a draft;
+- batching: four streams cost one weight read per step, as predicted: 86 tok/h is 3.7× the single stream.
+
+The 10-thread probe, N = 8, N = 14, N = 11 with k = 4 and the scoring pass did not finish: each died when the drive dropped (`results/lost/`). **The Qwen runs are paused here** until the drive problem is solved.
 
 ### The drive dropping out
 
-Under the sustained mmap reads, the kernel reset SSD1's USB mass-storage interface three times: at 00:04:58 and 00:15:03 (during `b-n1-ngl0`, which survived both) and at 01:12:21, after which the drive did not re-enumerate. The volume was force-unmounted and `s-n1-k0`'s server died mid-decode. That run is kept in `results/lost/`. From then on, every run records the resets in its window (`usb_storage_resets`), and the campaign waits for the volume before each run.
+Under the sustained mmap reads the kernel reset SSD1's USB mass-storage interface again and again. Sometimes the drive re-enumerated and the run survived; sometimes it did not, and the volume was force-unmounted mid-run. Drops that lost a run, all on 29 Nov: 01:12, 07:27, 12:00, 13:19, 14:30, 14:44, 15:50, 17:35, one during the scoring pass started at 17:46, and 18:42. Resets the drive recovered from: 00:04, 00:15, 06:08, 06:36, 10:24, 11:14. Before the 14:44 drop the drive's read commands timed out for about 25 s (`AppleUSBIORequest … status 0xe00002d6 (timeout)`). Changing to another port (USB location `0x00200000` → `0x01200000`) and letting the drive cool for 20 min didn't help: after a re-plug it lasted 68, 8 and 23 min. `[INFERENCE]` The drive or its cable fails under sustained reads, probably from heat; the USB link itself was always 10 Gb/s. Runs that lost the volume are kept in `results/lost/`. The campaign waits for the volume before each run and walks its list again until every run has a result. (`usb_storage_resets` in the run JSONs is empty because its log predicate was wrong; it was fixed after the runs.)

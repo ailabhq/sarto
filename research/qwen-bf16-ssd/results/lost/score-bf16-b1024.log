@@ -1,0 +1,2 @@
+0.00.002.854 W DEPRECATED: argument '-b' specified multiple times, use comma-separated values instead (only last value will be used)
+1.48.868.533 I cmn          init: llama threadpool init, n_threads = 4

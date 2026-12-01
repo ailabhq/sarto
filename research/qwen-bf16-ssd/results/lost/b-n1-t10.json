@@ -1,0 +1,129 @@
+{
+  "config": "b-n1-t10",
+  "runner": "batched",
+  "n_seq": 1,
+  "draft_k": 0,
+  "gen_tokens": 8,
+  "prompt_tokens": 8000,
+  "ubatch": 2048,
+  "model": "Qwen3.8-27B-BF16.gguf",
+  "model_bytes": 53808276768,
+  "draft": null,
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "22b99122e1dfe1d8a5175bfa2eaa8389699c0b92",
+    "has_gdn_replay_31669": true
+  },
+  "extra_args": [
+    "-t",
+    "10",
+    "-tb",
+    "10"
+  ],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 2400
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-11-29T15:27:48+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 4.8,
+    "available_gib": 6.92,
+    "compressor_gib": 2.46,
+    "free_gib": 2.3,
+    "swap_used_gib": 1.47
+  },
+  "file_backed_at_start_gib": 1.83,
+  "placement": [
+    "-ngl",
+    "0"
+  ],
+  "placement_from": "fixed",
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-batched-bench -m /Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf -c 8264 -b 2048 -ub 2048 -npp 8000 -ntg 8 -npl 1 -pps -kvu -fa on --output-format jsonl -lv 3 -ngl 0 -t 10 -tb 10",
+  "wall_s": 1295.6,
+  "exit_code": -10,
+  "memory": {
+    "baseline": {
+      "wired": 1.72,
+      "compressor": 2.46,
+      "free": 2.29,
+      "swap_used": 1.47,
+      "anonymous": 7.17,
+      "file_backed": 1.83
+    },
+    "peak_proc_rss_gib": 6.99,
+    "peak_wired_gib": 1.95,
+    "peak_compressor_gib": 6.54,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 1.48,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.4,
+    "pageins_gib": 318.28,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 1297.7,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 2557,
+      "p50": 1.0,
+      "p99": 8.1,
+      "max": 20.4,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 49084,
+      "p50": 7.2,
+      "p99": 11.9,
+      "max": 46.8,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 1286,
+      "p50": 2.8,
+      "p99": 17.5,
+      "max": 98.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "bun": 1.39
+    },
+    "foreign_procs_over_quarter_core": {
+      "python3.13": 1.0,
+      "0.11.0": 0.74,
+      "node": 0.48,
+      "mediaanalysisd": 0.67,
+      "chrome-headless-shell": 1.06,
+      "bun": 0.38
+    },
+    "foreign_cores": {
+      "max": 2.18,
+      "mean": 0.54
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "usb_storage_resets": [],
+  "volume_lost": true,
+  "stall": false,
+  "log_excerpt": [],
+  "finished": "2026-11-29T15:50:35+0100"
+}

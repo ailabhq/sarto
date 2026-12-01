@@ -1,0 +1,38 @@
+[     0.2] 0.00.182.141 I srv  llama_server: initializing ...
+[     0.2] 0.00.182.147 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[     0.2] 0.00.183.600 I srv  init_listene: The UI is disabled
+[     0.2] 0.00.183.601 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+[     0.2] 0.00.184.043 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[     0.2] 0.00.186.375 I srv    load_model: loading model '/Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf'
+[   110.1] 1.50.085.877 I cmn          init: llama threadpool init, n_threads = 4
+[   274.7] 4.34.690.528 I common_speculative_init_result: loading draft model '/Volumes/SSD1/sarto/gguf/mtp-Qwen3.8-27B-Q8_0.gguf'
+[   282.0] 4.41.936.817 I srv    load_model: initializing, n_slots = 11, n_ctx_slot = 8704, kv_unified = 'false'
+[   282.0] 4.41.937.864 W h_nextn_dev_alloc: the device has no events, extracting the h_nextn rows to host memory
+[   282.1] 4.42.078.466 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+[   282.1] 4.42.087.599 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[   282.1] 4.42.087.617 I srv  server_run_i: model loaded
+[   282.1] 4.42.088.116 I srv  server_on_li: listening on http://127.0.0.1:8090
+[   282.4] 4.42.357.345 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   282.4] 4.42.357.361 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[   282.4] 4.42.357.364 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   282.4] 4.42.357.371 I slot launch_slot_: id  1 | task 1 | processing task, is_child = 0
+[   282.4] 4.42.357.372 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   282.4] 4.42.357.378 I slot launch_slot_: id  2 | task 2 | processing task, is_child = 0
+[   501.7] 8.21.696.083 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.238 I slot launch_slot_: id  3 | task 4 | processing task, is_child = 0
+[   501.7] 8.21.696.241 I slot       select: id  4 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.268 I slot launch_slot_: id  4 | task 5 | processing task, is_child = 0
+[   501.7] 8.21.696.270 I slot       select: id  5 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.337 I slot launch_slot_: id  5 | task 6 | processing task, is_child = 0
+[   501.7] 8.21.696.339 I slot       select: id  6 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.380 I slot launch_slot_: id  6 | task 7 | processing task, is_child = 0
+[   501.7] 8.21.696.381 I slot       select: id  7 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.411 I slot launch_slot_: id  7 | task 8 | processing task, is_child = 0
+[   501.7] 8.21.696.413 I slot       select: id  8 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.440 I slot launch_slot_: id  8 | task 9 | processing task, is_child = 0
+[   501.7] 8.21.696.442 I slot       select: id  9 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.473 I slot launch_slot_: id  9 | task 10 | processing task, is_child = 0
+[   501.7] 8.21.696.474 I slot       select: id 10 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   501.7] 8.21.696.510 I slot launch_slot_: id 10 | task 11 | processing task, is_child = 0
+[   501.7] 8.21.696.711 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.26, t = 218.86 s / 9.36 tokens per second
+[   744.0] 12.23.999.739 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.51, t = 461.21 s / 8.88 tokens per second

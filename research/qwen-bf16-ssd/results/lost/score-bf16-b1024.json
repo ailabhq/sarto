@@ -1,0 +1,143 @@
+{
+ "config": "score-bf16-b1024",
+ "runtime": "llamacpp",
+ "pack": {
+  "source": {
+   "repo": "Qwen/Qwen3.8-27B",
+   "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  },
+  "prompt_set": {
+   "version": "v0-draft",
+   "sha256": "ec0e2dfcebfdf0a131bbd0f1a9060822d6e16bc19bbe3ea5b5fae217d430f3b1"
+  },
+  "k": 20,
+  "positions": 20983
+ },
+ "args": [
+  "-m",
+  "/Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf",
+  "-c",
+  "8704",
+  "-np",
+  "1",
+  "-fa",
+  "on",
+  "-b",
+  "512",
+  "-b",
+  "1024",
+  "-ub",
+  "1024",
+  "--fit",
+  "off",
+  "-ngl",
+  "0"
+ ],
+ "started": "2026-11-29T17:46:19+0100",
+ "quiet_criteria": {
+  "cpu_percent_max": 100,
+  "available_gib_min": 6,
+  "hold_s": 60,
+  "foreign_cores_max": 1.5,
+  "busy_checks": 1000000000,
+  "retries": 3
+ },
+ "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+ "start_gate": {
+  "waited_s": 65.2,
+  "cpu_percent": 27.8,
+  "available_gib": 6.12,
+  "compressor_gib": 1.5,
+  "free_gib": 0.73,
+  "swap_used_gib": 2.87
+ },
+ "wall_s": 744.3,
+ "returncode": -10,
+ "memory": {
+  "baseline": {
+   "wired": 2.39,
+   "compressor": 1.5,
+   "free": 0.63,
+   "swap_used": 2.87,
+   "anonymous": 7.95,
+   "file_backed": 3.0
+  },
+  "peak_proc_rss_gib": 7.21,
+  "peak_wired_gib": 2.66,
+  "peak_compressor_gib": 8.2,
+  "min_free_gib": 0.01,
+  "peak_swap_used_gib": 5.7,
+  "swapouts_gib": 5.32,
+  "pageouts_gib": 0.07,
+  "pageins_gib": 214.07,
+  "max_pressure_level": 2,
+  "pressure": {
+   "benchmark_s": 743.8,
+   "critical_s": 0.0,
+   "critical_share": 0.0,
+   "critical_longest_s": 0.0,
+   "warning_s": 276.6
+  },
+  "window_checked": true,
+  "window_ms": {
+   "n": 1474,
+   "p50": 1.0,
+   "p99": 6.5,
+   "max": 18.5,
+   "microhangs": 0
+  },
+  "timer_late_ms": {
+   "n": 31293,
+   "p50": 4.7,
+   "p99": 5.1,
+   "max": 28.1,
+   "microhangs": 0
+  },
+  "spawn_ms": {
+   "n": 740,
+   "p50": 2.8,
+   "p99": 7.8,
+   "max": 16.8,
+   "microhangs": 0
+  },
+  "foreign_procs_over_1gib": {},
+  "foreign_procs_over_quarter_core": {
+   "tern": 0.35,
+   "chrome-headless-shell": 0.51,
+   "ffmpeg-mac": 1.46,
+   "plugin-container": 0.4,
+   "duetexpertd": 0.7
+  },
+  "foreign_cores": {
+   "max": 2.21,
+   "mean": 0.7
+  }
+ },
+ "contaminated": null,
+ "aborted": null,
+ "responsive": true,
+ "worker": {
+  "ready": {
+   "ready": true,
+   "load_s": 277.5,
+   "n_vocab": 248320,
+   "n_ctx": 8704,
+   "n_batch": 1024,
+   "n_ubatch": 1024,
+   "items": 17
+  },
+  "done": null,
+  "items": [
+   {
+    "item": 0,
+    "tokens": 1114,
+    "s": 352.24,
+    "tok_s": 3.2
+   }
+  ]
+ },
+ "machine": {
+  "chip": "Apple M4",
+  "mem_gib": 16
+ }
+}

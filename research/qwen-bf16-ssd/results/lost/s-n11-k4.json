@@ -1,0 +1,174 @@
+{
+  "config": "s-n11-k4",
+  "runner": "server",
+  "n_seq": 11,
+  "draft_k": 4,
+  "gen_tokens": 16,
+  "prompt_tokens": 8000,
+  "ubatch": 2048,
+  "model": "Qwen3.8-27B-BF16.gguf",
+  "model_bytes": 53808276768,
+  "draft": "mtp-Qwen3.8-27B-Q8_0.gguf",
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "22b99122e1dfe1d8a5175bfa2eaa8389699c0b92",
+    "has_gdn_replay_31669": true
+  },
+  "extra_args": [],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 10800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-11-29T16:53:37+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 1448.8,
+    "cpu_percent": 23.8,
+    "available_gib": 6.26,
+    "compressor_gib": 1.32,
+    "free_gib": 0.67,
+    "swap_used_gib": 3.98
+  },
+  "file_backed_at_start_gib": 2.98,
+  "placement": [
+    "--fit",
+    "off",
+    "-ngl",
+    "0"
+  ],
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m /Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf -c 95744 -np 11 -fa on -b 2048 -ub 2048 --cache-ram 0 -ctxcp 1 --port 8090 --no-webui -lv 3 --fit off -ngl 0 --spec-type draft-mtp -md /Volumes/SSD1/sarto/gguf/mtp-Qwen3.8-27B-Q8_0.gguf --spec-draft-n-max 4",
+  "load_s": 282.3,
+  "prefill": [
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "end": 762.0,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
+  "error": "RuntimeError: prefill failed",
+  "memory": {
+    "baseline": {
+      "wired": 2.21,
+      "compressor": 1.32,
+      "free": 0.6,
+      "swap_used": 3.97,
+      "anonymous": 8.36,
+      "file_backed": 2.98
+    },
+    "peak_proc_rss_gib": 7.03,
+    "peak_wired_gib": 5.92,
+    "peak_compressor_gib": 5.92,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 3.95,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.12,
+    "pageins_gib": 265.74,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 1046.5,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 227.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 2072,
+      "p50": 1.0,
+      "p99": 7.4,
+      "max": 12.9,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 43354,
+      "p50": 5.0,
+      "p99": 10.0,
+      "max": 24.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 1040,
+      "p50": 3.0,
+      "p99": 11.5,
+      "max": 148.7,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "ffmpeg-mac": 0.26,
+      "deleted": 0.44,
+      "ffmpeg": 8.12,
+      "tern": 0.62,
+      "duetexpertd": 0.82,
+      "plugin-container": 0.5,
+      "firefox": 0.33,
+      "spotlightknowledged.updater": 0.41,
+      "corespotlightd": 0.25
+    },
+    "foreign_cores": {
+      "max": 8.37,
+      "mean": 1.19
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "usb_storage_resets": [],
+  "volume_lost": true,
+  "stall": false,
+  "log_excerpt": [
+    "[   282.0] 4.41.936.817 I srv    load_model: initializing, n_slots = 11, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "finished": "2026-11-29T17:35:19+0100"
+}

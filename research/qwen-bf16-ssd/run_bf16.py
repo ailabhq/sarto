@@ -273,7 +273,7 @@ def usb_storage_resets(since: str) -> list:
     """Times the kernel reset a USB mass-storage device since `since` (the project SSD reset under sustained reads;
     the third reset of the first night's campaign never re-enumerated and unmounted the volume mid-run)."""
     out = subprocess.run(["log", "show", "--start", since, "--style", "compact", "--predicate",
-                          'process == "kernel" AND eventMessage CONTAINS "IOUSBMassStorageDriver" AND eventMessage CONTAINS "will be reset"'],
+                          'process == "kernel" AND eventMessage CONTAINS "will be reset"'],
                          capture_output=True, text=True).stdout
     return [l[:23] for l in out.splitlines() if "will be reset" in l]
 

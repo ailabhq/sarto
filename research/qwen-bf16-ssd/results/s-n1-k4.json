@@ -1,0 +1,229 @@
+{
+  "config": "s-n1-k4",
+  "runner": "server",
+  "n_seq": 1,
+  "draft_k": 4,
+  "gen_tokens": 16,
+  "prompt_tokens": 8000,
+  "ubatch": 2048,
+  "model": "Qwen3.8-27B-BF16.gguf",
+  "model_bytes": 53808276768,
+  "draft": "mtp-Qwen3.8-27B-Q8_0.gguf",
+  "volume": "/Volumes/SSD1/sarto/gguf",
+  "llama_cpp": {
+    "commit": "22b99122e1dfe1d8a5175bfa2eaa8389699c0b92",
+    "has_gdn_replay_31669": true
+  },
+  "extra_args": [],
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 2700
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "started": "2026-11-29T13:24:17+0100",
+  "cold_cache": true,
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 14.2,
+    "available_gib": 7.52,
+    "compressor_gib": 3.05,
+    "free_gib": 4.63,
+    "swap_used_gib": 1.08
+  },
+  "file_backed_at_start_gib": 1.11,
+  "placement": [
+    "--fit",
+    "off",
+    "-ngl",
+    "0"
+  ],
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m /Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf -c 8704 -np 1 -fa on -b 2048 -ub 2048 --cache-ram 0 -ctxcp 1 --port 8090 --no-webui -lv 3 --fit off -ngl 0 --spec-type draft-mtp -md /Volumes/SSD1/sarto/gguf/mtp-Qwen3.8-27B-Q8_0.gguf --spec-draft-n-max 4",
+  "load_s": 288.6,
+  "prefill": [
+    {
+      "end": 1087.2,
+      "prompt_n": 8000,
+      "prompt_ms": 1087193.858
+    }
+  ],
+  "prefill_all_s": 1087.2,
+  "prefill_tps": 7.36,
+  "requests": [
+    {
+      "first_token_s": 173.6,
+      "tokens": 16,
+      "error": null,
+      "prompt_n": 4,
+      "cache_n": 7996,
+      "predicted_n": 16,
+      "predicted_ms": 672187.151,
+      "predicted_per_second": 0.02231521381758754,
+      "draft_n": 15,
+      "draft_n_accepted": 11,
+      "chunks": [
+        [
+          173.56,
+          1
+        ],
+        [
+          342.5,
+          1
+        ],
+        [
+          342.5,
+          1
+        ],
+        [
+          342.5,
+          1
+        ],
+        [
+          342.5,
+          1
+        ],
+        [
+          342.5,
+          1
+        ],
+        [
+          509.04,
+          1
+        ],
+        [
+          678.86,
+          1
+        ],
+        [
+          678.86,
+          1
+        ],
+        [
+          678.86,
+          1
+        ],
+        [
+          678.86,
+          1
+        ],
+        [
+          678.86,
+          1
+        ],
+        [
+          845.75,
+          1
+        ],
+        [
+          845.75,
+          1
+        ],
+        [
+          845.75,
+          1
+        ],
+        [
+          845.75,
+          1
+        ]
+      ]
+    }
+  ],
+  "decode": {
+    "all_decoding_s": 672.2,
+    "tokens": 15,
+    "tps": 0.02232,
+    "tok_per_h": 80,
+    "chunk_gap_s_median": 0.0
+  },
+  "decode_tps": 0.02232,
+  "decode_tok_per_h": 80,
+  "draft_acceptance": 0.733,
+  "tokens_per_step": 3.75,
+  "memory": {
+    "baseline": {
+      "wired": 1.95,
+      "compressor": 3.04,
+      "free": 4.57,
+      "swap_used": 1.08,
+      "anonymous": 4.8,
+      "file_backed": 1.11
+    },
+    "peak_proc_rss_gib": 6.92,
+    "peak_wired_gib": 4.87,
+    "peak_compressor_gib": 6.68,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 1.64,
+    "swapouts_gib": 0.58,
+    "pageouts_gib": 1.46,
+    "pageins_gib": 596.85,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 2224.1,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 1776.2
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 4397,
+      "p50": 1.1,
+      "p99": 6.6,
+      "max": 24.1,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 90547,
+      "p50": 5.0,
+      "p99": 10.0,
+      "max": 85.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 2207,
+      "p50": 2.9,
+      "p99": 21.5,
+      "max": 136.9,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "Grok Bot Helper (Renderer)": 0.34,
+      "python3.13": 1.0,
+      "corespotlightd": 0.56,
+      "duetexpertd": 0.64,
+      "plugin-container": 0.62,
+      "Spotlight": 0.89,
+      "Finder": 0.53,
+      "0.11.0": 0.71,
+      "cp": 0.34,
+      "node": 0.32,
+      "mediaanalysisd": 0.77
+    },
+    "foreign_cores": {
+      "max": 2.69,
+      "mean": 0.89
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "usb_storage_resets": [],
+  "volume_lost": false,
+  "stall": false,
+  "log_excerpt": [
+    "[   288.4] 4.48.302.223 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "finished": "2026-11-29T14:02:31+0100"
+}

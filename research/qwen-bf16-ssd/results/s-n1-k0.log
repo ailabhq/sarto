@@ -1,0 +1,35 @@
+[     0.3] 0.00.207.128 I srv  llama_server: initializing ...
+[     0.3] 0.00.207.134 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[     0.3] 0.00.208.565 I srv  init_listene: The UI is disabled
+[     0.3] 0.00.208.567 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+[     0.3] 0.00.208.995 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[     0.3] 0.00.211.477 I srv    load_model: loading model '/Volumes/SSD1/sarto/gguf/Qwen3.8-27B-BF16.gguf'
+[   113.4] 1.53.333.140 I cmn          init: llama threadpool init, n_threads = 4
+[   449.8] 7.29.643.343 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'
+[   449.8] 7.29.643.912 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+[   449.8] 7.29.654.863 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[   449.8] 7.29.654.878 I srv  server_run_i: model loaded
+[   449.8] 7.29.655.532 I srv  server_on_li: listening on http://127.0.0.1:8090
+[   450.1] 7.29.968.747 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[   450.1] 7.29.968.776 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[   661.2] 11.01.050.729 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.26, t = 211.08 s / 9.70 tokens per second
+[   877.2] 14.37.111.317 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.51, t = 427.14 s / 9.59 tokens per second
+[  1092.6] 18.12.484.429 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5952, progress = 0.74, t = 642.52 s / 9.26 tokens per second
+[  1320.1] 22.00.002.402 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7996, progress = 1.00, t = 870.03 s / 9.19 tokens per second
+[  1320.1] 22.00.003.146 W slot create_check: id  0 | task 0 | erasing old context checkpoint (pos_min = 5951, pos_max = 5951, n_tokens = 5952, size = 149.626 MiB)
+[  1491.2] 24.51.124.460 I slot print_timing: id  0 | task 0 | prompt eval time = 1041155.53 ms /  8000 tokens (  130.14 ms per token,     7.68 tokens per second)
+[  1491.2] 24.51.124.462 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+[  1491.2] 24.51.124.462 I slot print_timing: id  0 | task 0 |       total time = 1041155.53 ms /  8001 tokens
+[  1491.2] 24.51.124.463 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+[  1491.2] 24.51.124.463 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[  1491.2] 24.51.126.219 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8000, truncated = 0
+[  1491.2] 24.51.131.339 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+[  1491.2] 24.51.131.403 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+[  1491.3] 24.51.176.698 W slot create_check: id  0 | task 6 | erasing old context checkpoint (pos_min = 7995, pos_max = 7995, n_tokens = 7996, size = 149.626 MiB)
+[  2785.8] 46.25.722.698 I slot print_timing: id  0 | task 6 | prompt eval time =  170657.08 ms /     4 tokens (42664.27 ms per token,     0.02 tokens per second)
+[  2785.8] 46.25.722.700 I slot print_timing: id  0 | task 6 |        eval time = 1123934.09 ms /     8 tokens (160562.01 ms per token,     0.01 tokens per second)
+[  2785.8] 46.25.722.700 I slot print_timing: id  0 | task 6 |       total time = 1294591.17 ms /    12 tokens
+[  2785.8] 46.25.722.701 I slot print_timing: id  0 | task 6 |    graphs reused =          8
+[  2785.8] 46.25.722.701 I slot print_timing: id  0 | task 6 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[  2785.8] 46.25.724.804 I slot      release: id  0 | task 6 | stop processing: n_tokens = 8007, truncated = 0
+[  2785.8] 46.25.728.183 I srv    operator(): operator(): cleaning up before exit...
