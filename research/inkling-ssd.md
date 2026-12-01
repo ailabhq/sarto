@@ -69,12 +69,12 @@ All runs: 8,000-token prompts (consecutive slices of llama.cpp's docs), F16 KV c
 
 Following "Does a candidate's memory cost add to the desktop's load…" (after a memory failure, back off on weights), the cache was cut to 512 MiB, its minimum (8 BF16 slots for 4 layers, ~90 NVFP4 slots for 44 layer passes). That frees the room the draft and a second sequence need (`campaign-backoff.sh`):
 
-| Run (512 MiB cache) | 8K prefill | Decode | Tokens/step | Responsive | Peak wired / swap-outs |
-|---|---|---|---|---|---|
-| `s-n1-k0-c512.2` | 931 s (8.6 tok/s) | **607 tok/h** (0.169 tok/s) | 1 | yes, window max 112 ms | 12.40 GiB / 0.8 GiB |
-| `s-n1-k2-c512.2` | 940 s | **589 tok/h** | 2.67 (87 % of drafts accepted) | yes, window max 37 ms | 13.22 GiB / 3.7 GiB |
-| `s-n1-k4-c512` | 997 s | **723 tok/h** | 4.0 (86 % accepted) | yes, window max 29 ms | 12.88 GiB / 2.0 GiB |
-| `s-n2-k0-c512` (2 slots, 2 prompts) | 2 × 8K in 2,097 s (7.6 tok/s) | **562 tok/h** for both streams together | 1 | yes, window max 49 ms | 12.18 GiB / 1.0 GiB |
+| Run (512 MiB cache) | 8K prefill | Decode | Tokens/step | Cache hit rate | Responsive | Peak wired / swap-outs |
+|---|---|---|---|---|---|---|
+| `s-n1-k0-c512.2` | 931 s (8.6 tok/s) | **607 tok/h** (0.169 tok/s) | 1 | 6.9 % | yes, window max 112 ms | 12.40 GiB / 0.8 GiB |
+| `s-n1-k2-c512.2` | 940 s | **589 tok/h** | 2.67 (87 % of drafts accepted) | 1.3 % | yes, window max 37 ms | 13.22 GiB / 3.7 GiB |
+| `s-n1-k4-c512` | 997 s | **723 tok/h** | 4.0 (86 % accepted) | 0.1 % | yes, window max 29 ms | 12.88 GiB / 2.0 GiB |
+| `s-n2-k0-c512` (2 slots, 2 prompts) | 2 × 8K in 2,097 s (7.6 tok/s) | **562 tok/h** for both streams together | 1 | 3.5 % | yes, window max 49 ms | 12.18 GiB / 1.0 GiB |
 
 Both `s-n1-k0-c512` and `s-n1-k2-c512` first ended as Stalls (a 872 ms window hang in decode, and a 1,037 ms one 10 s into load, pressure never critical). Each passed on its single retry.
 
