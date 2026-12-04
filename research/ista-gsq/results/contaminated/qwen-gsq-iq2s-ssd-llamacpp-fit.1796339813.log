@@ -1,0 +1,23 @@
+0.00.003.205 I srv  llama_server: initializing ...
+0.00.207.069 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.208.856 I srv  init_listene: The UI is disabled
+0.00.208.857 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.208.962 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.211.846 I srv    load_model: loading model '~/mf-bench/models/ista/Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf'
+0.29.681.662 I cmn          init: llama threadpool init, n_threads = 4
+0.30.085.952 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'
+0.30.095.189 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.30.095.198 I srv  server_run_i: model loaded
+0.30.095.578 I srv  server_on_li: listening on http://127.0.0.1:8090
+0.30.319.069 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.30.319.084 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.54.303.337 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.26, t =  23.98 s / 85.39 tokens per second
+1.28.308.764 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.51, t =  57.99 s / 70.63 tokens per second
+2.04.081.524 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.77, t =  93.76 s / 65.53 tokens per second
+2.31.502.212 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7484, progress = 0.94, t = 121.18 s / 61.76 tokens per second
+2.37.354.519 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7996, progress = 1.00, t = 127.03 s / 62.94 tokens per second
+3.00.381.125 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =   7.27 t/s, tg_3s =   7.35 t/s
+3.03.489.816 I slot print_timing: id  0 | task 0 | n_gen =    122, tg =   7.24 t/s, tg_3s =   7.08 t/s
+3.06.502.336 I slot print_timing: id  0 | task 0 | n_gen =    143, tg =   7.20 t/s, tg_3s =   6.97 t/s
+3.09.619.079 I slot print_timing: id  0 | task 0 | n_gen =    165, tg =   7.18 t/s, tg_3s =   7.06 t/s
+3.12.708.293 I slot print_timing: id  0 | task 0 | n_gen =    187, tg =   7.17 t/s, tg_3s =   7.12 t/s

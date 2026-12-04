@@ -1,0 +1,141 @@
+{
+  "config": "qwen-ud-iq3xxs-ssd-llamacpp-fit",
+  "runtime": "llama.cpp",
+  "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+  "model": {
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "file": "Qwen3.8-27B-UD-IQ3_XXS.gguf"
+  },
+  "model_bytes": 10934860704,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "args": []
+  },
+  "started": "2026-12-03T18:26:11+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 4.1,
+    "available_gib": 8.22,
+    "compressor_gib": 2.61,
+    "free_gib": 5.29,
+    "swap_used_gib": 10.07
+  },
+  "load_s": 45.12,
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m ~/mf-bench/models/ista/Qwen3.8-27B-UD-IQ3_XXS.gguf -c 8704 -np 1 -fa on --port 8090 --no-webui",
+  "req_8k_cold": {
+    "wall_s": 170.95,
+    "prompt_n": 8000,
+    "cached_n": 8255,
+    "prompt_tps": 59.49,
+    "prompt_s": 134.49,
+    "gen_n": 256,
+    "gen_tps": 7.01,
+    "sample": "(true)\n   .expect(\"expected output\")\n   .run();\n```\n\n### Test Coverage\n\n- **`tests/test-chat-auto-parser.cpp`**: Unit tests for the auto-parser analysis and parser generation\n- **`tests/test-chat.cpp`**: Integration tests for PEG parsing with real templates\n- **`tests/test-chat-analysis.cpp`**: Temp"
+  },
+  "req_8k_cached": {
+    "wall_s": 36.56,
+    "prompt_n": 4,
+    "cached_n": 8255,
+    "prompt_tps": 16.59,
+    "prompt_s": 0.24,
+    "gen_n": 256,
+    "gen_tps": 7.07,
+    "sample": "(true)\n   .expect(\"expected output\")\n   .run();\n```\n\n### Test Coverage\n\n- **`tests/test-chat-auto-parser.cpp`**: Unit tests for the auto-parser analysis and parser generation\n- **`tests/test-chat.cpp`**: Integration tests for PEG parsing with real templates\n- **`tests/test-chat-analysis.cpp`**: Temp"
+  },
+  "req_short": {
+    "wall_s": 18.92,
+    "prompt_n": 64,
+    "cached_n": 191,
+    "prompt_tps": 47.32,
+    "prompt_s": 1.35,
+    "gen_n": 128,
+    "gen_tps": 7.31,
+    "sample": "erated inference using OpenCL.\n\n## Build GUI binding using CMake\n\n```bash\ncd examples/llama.android\nmkdir build\ncd build\ncmake ..\ncmake --build .\n```\n\n## Build GUI binding using Docker\n\n```bash\ncd examples/llama.android\ndocker build -t llama.android .\ndocker run -it --rm llama.android\n```\n\n## Run GU"
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.72,
+      "compressor": 2.61,
+      "free": 5.3,
+      "swap_used": 10.07,
+      "anonymous": 4.7,
+      "file_backed": 1.15
+    },
+    "peak_proc_rss_gib": 6.24,
+    "peak_wired_gib": 12.13,
+    "peak_compressor_gib": 4.06,
+    "min_free_gib": 0.03,
+    "peak_swap_used_gib": 13.56,
+    "swapouts_gib": 5.45,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 22.7,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 275.0,
+      "critical_s": 0.5,
+      "critical_share": 0.002,
+      "critical_longest_s": 0.5,
+      "warning_s": 234.9
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 543,
+      "p50": 1.6,
+      "p99": 6.3,
+      "max": 9.1,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 11188,
+      "p50": 4.0,
+      "p99": 10.0,
+      "max": 15.4,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 273,
+      "p50": 3.6,
+      "p99": 18.0,
+      "max": 51.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.73,
+      "mean": 0.32
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 7.04,
+  "usable": true,
+  "log_excerpt": [
+    "0.45.021.476 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

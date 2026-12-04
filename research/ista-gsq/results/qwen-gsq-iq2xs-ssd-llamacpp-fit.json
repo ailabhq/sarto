@@ -1,0 +1,141 @@
+{
+  "config": "qwen-gsq-iq2xs-ssd-llamacpp-fit",
+  "runtime": "llama.cpp",
+  "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+  "model": {
+    "repo": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "file": "Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf"
+  },
+  "model_bytes": 8422841472,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "args": []
+  },
+  "started": "2026-12-03T23:16:52+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 3.7,
+    "available_gib": 9.62,
+    "compressor_gib": 1.51,
+    "free_gib": 6.98,
+    "swap_used_gib": 11.01
+  },
+  "load_s": 24.56,
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m ~/mf-bench/models/ista/Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf -c 8704 -np 1 -fa on --port 8090 --no-webui",
+  "req_8k_cold": {
+    "wall_s": 169.19,
+    "prompt_n": 8000,
+    "cached_n": 8255,
+    "prompt_tps": 58.8,
+    "prompt_s": 136.05,
+    "gen_n": 256,
+    "gen_tps": 7.7,
+    "sample": "(true)\n   .expected(\"expected output\");\n```\n\n### Test Coverage\n\nThe auto-parser test suite covers:\n\n- **Reasoning**: `NONE`, `TAG_BASED`, `TOOLS_ONLY` modes\n- **Content**: `PLAIN`, `ALWAYS_WRAPPED`, `WRAPPED_WITH_REASONING` modes\n- **Tools**: `NONE`, `JSON_NATIVE`, `TAG_WITH_JSON`, `TAG_WITH_TAGGED`"
+  },
+  "req_8k_cached": {
+    "wall_s": 32.95,
+    "prompt_n": 4,
+    "cached_n": 8255,
+    "prompt_tps": 16.08,
+    "prompt_s": 0.25,
+    "gen_n": 256,
+    "gen_tps": 7.81,
+    "sample": "(true)\n   .expected(\"expected output\");\n```\n\n### Test Coverage\n\nThe auto-parser test suite covers:\n\n- **Reasoning**: `NONE`, `TAG_BASED`, `TOOLS_ONLY` modes\n- **Content**: `PLAIN`, `ALWAYS_WRAPPED`, `WRAPPED_WITH_REASONING` modes\n- **Tools**: `NONE`, `JSON_NATIVE`, `TAG_WITH_JSON`, `TAG_WITH_TAGGED`"
+  },
+  "req_short": {
+    "wall_s": 17.07,
+    "prompt_n": 64,
+    "cached_n": 191,
+    "prompt_tps": 50.21,
+    "prompt_s": 1.27,
+    "gen_n": 128,
+    "gen_tps": 8.13,
+    "sample": "learation via OpenCL.\n\n## Build GUI binding using Android NDK\n\nThe Android NDK is a set of tools for building native Android applications.\n\n### Prerequisites\n\n- Install the Android NDK.\n- Install the Android SDK.\n- Install the Android SDK Manager.\n- Install the Android SDK Build Tools.\n- Install the"
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.7,
+      "compressor": 1.5,
+      "free": 6.97,
+      "swap_used": 11.01,
+      "anonymous": 4.06,
+      "file_backed": 1.24
+    },
+    "peak_proc_rss_gib": 7.63,
+    "peak_wired_gib": 10.26,
+    "peak_compressor_gib": 3.4,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 11.84,
+    "swapouts_gib": 0.88,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 11.81,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 246.6,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 182.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 488,
+      "p50": 1.6,
+      "p99": 5.2,
+      "max": 8.5,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 10128,
+      "p50": 3.7,
+      "p99": 10.0,
+      "max": 16.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 246,
+      "p50": 2.9,
+      "p99": 11.1,
+      "max": 32.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.66,
+      "mean": 0.28
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 7.75,
+  "usable": true,
+  "log_excerpt": [
+    "0.24.282.346 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

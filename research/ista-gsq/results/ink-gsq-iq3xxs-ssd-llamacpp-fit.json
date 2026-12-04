@@ -1,0 +1,141 @@
+{
+  "config": "ink-gsq-iq3xxs-ssd-llamacpp-fit",
+  "runtime": "llama.cpp",
+  "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+  "model": {
+    "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "file": "Inkling-2-Mini-GSQ-RCO-IQ3_XXS.gguf"
+  },
+  "model_bytes": 10608205952,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "args": []
+  },
+  "started": "2026-12-04T01:38:37+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 3.9,
+    "available_gib": 10.45,
+    "compressor_gib": 0.89,
+    "free_gib": 8.01,
+    "swap_used_gib": 11.73
+  },
+  "load_s": 38.39,
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m ~/mf-bench/models/ista/Inkling-2-Mini-GSQ-RCO-IQ3_XXS.gguf -c 8704 -np 1 -fa on --port 8090 --no-webui",
+  "req_8k_cold": {
+    "wall_s": 90.59,
+    "prompt_n": 8000,
+    "cached_n": 8255,
+    "prompt_tps": 104.81,
+    "prompt_s": 76.33,
+    "gen_n": 256,
+    "gen_tps": 18.0,
+    "sample": ".g. `<think></think>`) is discarded.\n\n#### Content Parser (`analyze_content::build_parser`)\n\n| Mode                                          | Parser                                                                    |\n|-----------------------------------------------|--------------------------------"
+  },
+  "req_8k_cached": {
+    "wall_s": 14.51,
+    "prompt_n": 4,
+    "cached_n": 8255,
+    "prompt_tps": 21.93,
+    "prompt_s": 0.18,
+    "gen_n": 256,
+    "gen_tps": 18.15,
+    "sample": ".g. `<think></think>`) is discarded.\n\n#### Content Parser (`analyze_content::build_parser`)\n\n| Mode                                          | Parser                                                                    |\n|-----------------------------------------------|--------------------------------"
+  },
+  "req_short": {
+    "wall_s": 7.15,
+    "prompt_n": 69,
+    "cached_n": 196,
+    "prompt_tps": 71.71,
+    "prompt_s": 0.96,
+    "gen_n": 128,
+    "gen_tps": 20.91,
+    "sample": "laration on Android devices.\n\n## Build GUI binding using Gradle\n\nThe Android binding can also be built using Gradle.\n\n```bash\ncd examples/llama.android\n./gradlew build\n```\n\n## Build CLI binding using Gradle\n\nThe CLI binding can be built using Gradle.\n\n```bash\ncd examples/llama.android\n./gradlew buil"
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.68,
+      "compressor": 0.89,
+      "free": 8.0,
+      "swap_used": 11.73,
+      "anonymous": 3.83,
+      "file_backed": 1.07
+    },
+    "peak_proc_rss_gib": 8.34,
+    "peak_wired_gib": 12.35,
+    "peak_compressor_gib": 2.42,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 13.09,
+    "swapouts_gib": 2.63,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 19.47,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 154.0,
+      "critical_s": 2.1,
+      "critical_share": 0.013,
+      "critical_longest_s": 1.5,
+      "warning_s": 111.5
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 305,
+      "p50": 1.6,
+      "p99": 5.6,
+      "max": 8.7,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 6328,
+      "p50": 3.8,
+      "p99": 10.0,
+      "max": 14.6,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 153,
+      "p50": 3.4,
+      "p99": 13.3,
+      "max": 17.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.66,
+      "mean": 0.33
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 18.07,
+  "usable": true,
+  "log_excerpt": [
+    "0.38.008.315 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

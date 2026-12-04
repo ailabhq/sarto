@@ -1,0 +1,597 @@
+{
+ "config": "qwen-gsq-iq2xs-llamacpp-fit-b128",
+ "runtime": "llamacpp",
+ "pack": {
+  "source": {
+   "repo": "Qwen/Qwen3.8-27B",
+   "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  },
+  "prompt_set": {
+   "version": "v0-draft",
+   "sha256": "ec0e2dfcebfdf0a131bbd0f1a9060822d6e16bc19bbe3ea5b5fae217d430f3b1"
+  },
+  "k": 20,
+  "positions": 20983
+ },
+ "args": [
+  "-m",
+  "~/mf-bench/models/ista/Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf",
+  "-c",
+  "8704",
+  "-np",
+  "1",
+  "-fa",
+  "on",
+  "-b",
+  "512",
+  "-b",
+  "128",
+  "-ub",
+  "128"
+ ],
+ "started": "2026-12-03T23:08:47+0100",
+ "quiet_criteria": {
+  "cpu_percent_max": 20,
+  "available_gib_min": 6.0,
+  "hold_s": 60,
+  "foreign_cores_max": 1.5,
+  "busy_checks": 3,
+  "retries": 3
+ },
+ "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+ "start_gate": {
+  "waited_s": 65.2,
+  "cpu_percent": 3.8,
+  "available_gib": 6.78,
+  "compressor_gib": 0.39,
+  "free_gib": 0.27,
+  "swap_used_gib": 10.8
+ },
+ "wall_s": 419.1,
+ "returncode": 0,
+ "memory": {
+  "baseline": {
+   "wired": 1.79,
+   "compressor": 0.39,
+   "free": 0.26,
+   "swap_used": 10.8,
+   "anonymous": 9.76,
+   "file_backed": 3.27
+  },
+  "peak_proc_rss_gib": 6.08,
+  "peak_wired_gib": 10.36,
+  "peak_compressor_gib": 3.17,
+  "min_free_gib": 0.05,
+  "peak_swap_used_gib": 11.02,
+  "swapouts_gib": 0.21,
+  "pageouts_gib": 0.01,
+  "pageins_gib": 14.59,
+  "max_pressure_level": 2,
+  "pressure": {
+   "benchmark_s": 418.9,
+   "critical_s": 0.0,
+   "critical_share": 0.0,
+   "critical_longest_s": 0.0,
+   "warning_s": 388.6
+  },
+  "window_checked": true,
+  "window_ms": {
+   "n": 828,
+   "p50": 1.5,
+   "p99": 3.4,
+   "max": 10.1,
+   "microhangs": 0
+  },
+  "timer_late_ms": {
+   "n": 17175,
+   "p50": 3.8,
+   "p99": 10.0,
+   "max": 17.3,
+   "microhangs": 0
+  },
+  "spawn_ms": {
+   "n": 416,
+   "p50": 2.7,
+   "p99": 10.6,
+   "max": 18.9,
+   "microhangs": 0
+  },
+  "foreign_procs_over_1gib": {
+   "com.apple.Virtualization.VirtualMachine": 1.04
+  },
+  "foreign_procs_over_quarter_core": {},
+  "foreign_cores": {
+   "max": 0.44,
+   "mean": 0.25
+  }
+ },
+ "contaminated": null,
+ "aborted": null,
+ "responsive": true,
+ "worker": {
+  "ready": {
+   "ready": true,
+   "load_s": 30.43,
+   "n_vocab": 248320,
+   "n_ctx": 8704,
+   "n_batch": 128,
+   "n_ubatch": 128,
+   "items": 17
+  },
+  "done": {
+   "done": true,
+   "positions": 21000,
+   "score_s": 388.2,
+   "tok_s": 54.1
+  },
+  "items": [
+   {
+    "item": 0,
+    "tokens": 1114,
+    "s": 19.52,
+    "tok_s": 57.1
+   },
+   {
+    "item": 1,
+    "tokens": 1107,
+    "s": 19.37,
+    "tok_s": 57.2
+   },
+   {
+    "item": 2,
+    "tokens": 716,
+    "s": 12.68,
+    "tok_s": 56.5
+   },
+   {
+    "item": 3,
+    "tokens": 1116,
+    "s": 19.36,
+    "tok_s": 57.6
+   },
+   {
+    "item": 4,
+    "tokens": 1128,
+    "s": 20.26,
+    "tok_s": 55.7
+   },
+   {
+    "item": 5,
+    "tokens": 790,
+    "s": 14.44,
+    "tok_s": 54.7
+   },
+   {
+    "item": 6,
+    "tokens": 1130,
+    "s": 21.06,
+    "tok_s": 53.7
+   },
+   {
+    "item": 7,
+    "tokens": 894,
+    "s": 16.42,
+    "tok_s": 54.5
+   },
+   {
+    "item": 8,
+    "tokens": 395,
+    "s": 7.61,
+    "tok_s": 51.9
+   },
+   {
+    "item": 9,
+    "tokens": 435,
+    "s": 8.25,
+    "tok_s": 52.7
+   },
+   {
+    "item": 10,
+    "tokens": 1106,
+    "s": 20.67,
+    "tok_s": 53.5
+   },
+   {
+    "item": 11,
+    "tokens": 1120,
+    "s": 20.69,
+    "tok_s": 54.1
+   },
+   {
+    "item": 12,
+    "tokens": 502,
+    "s": 9.37,
+    "tok_s": 53.6
+   },
+   {
+    "item": 13,
+    "tokens": 706,
+    "s": 13.49,
+    "tok_s": 52.4
+   },
+   {
+    "item": 14,
+    "tokens": 804,
+    "s": 15.18,
+    "tok_s": 52.9
+   },
+   {
+    "item": 15,
+    "tokens": 687,
+    "s": 12.85,
+    "tok_s": 53.4
+   },
+   {
+    "item": 16,
+    "tokens": 7250,
+    "s": 136.95,
+    "tok_s": 52.9
+   }
+  ]
+ },
+ "quality": {
+  "whole": {
+   "positions": 20983,
+   "mean_kld": 1.0857344257428112,
+   "p99_kld": 21.037897160007912,
+   "median_kld": 0.05305716864682479,
+   "top1": 0.7976933708240004
+  },
+  "domains": {
+   "chat": {
+    "positions": 4049,
+    "mean_kld": 0.25097711864975214,
+    "p99_kld": 2.6053192817304636,
+    "median_kld": 0.06518582725527122,
+    "top1": 0.827364781427513
+   },
+   "code": {
+    "positions": 3938,
+    "mean_kld": 0.15483467482692057,
+    "p99_kld": 2.4502206390274255,
+    "median_kld": 0.012956138633460014,
+    "top1": 0.8763331640426613
+   },
+   "multilingual": {
+    "positions": 3052,
+    "mean_kld": 0.24548195994692928,
+    "p99_kld": 2.485351351202654,
+    "median_kld": 0.06051035275892411,
+    "top1": 0.8335517693315858
+   },
+   "tool_calls": {
+    "positions": 2695,
+    "mean_kld": 1.3208876943762167,
+    "p99_kld": 17.95422127677381,
+    "median_kld": 0.010185564290276226,
+    "top1": 0.7862708719851577
+   },
+   "long_8k": {
+    "positions": 7249,
+    "mean_kld": 2.324047023641635,
+    "p99_kld": 25.160521468510595,
+    "median_kld": 0.10262403751070708,
+    "top1": 0.7275486273968823
+   }
+  },
+  "band_whole": "Rejected",
+  "band_8k": "Rejected",
+  "band": "Rejected",
+  "items": {
+   "chat-1": {
+    "mean_kld": 0.2768700718950728,
+    "top1": 0.7646001796945193
+   },
+   "chat-2": {
+    "mean_kld": 0.2980572919955592,
+    "top1": 0.8273056057866185
+   },
+   "chat-3": {
+    "mean_kld": 0.13806962699171438,
+    "top1": 0.9258741258741259
+   },
+   "chat-4": {
+    "mean_kld": 0.25083301806947655,
+    "top1": 0.8269058295964126
+   },
+   "code-1": {
+    "mean_kld": 0.11833887060586222,
+    "top1": 0.8935226264418811
+   },
+   "code-2": {
+    "mean_kld": 0.1580038681318808,
+    "top1": 0.8821292775665399
+   },
+   "code-3": {
+    "mean_kld": 0.17923619824275036,
+    "top1": 0.8591674047829938
+   },
+   "code-4": {
+    "mean_kld": 0.16724336228833964,
+    "top1": 0.8712206047032475
+   },
+   "multi-fr": {
+    "mean_kld": 0.21592080698732377,
+    "top1": 0.8375634517766497
+   },
+   "multi-zh": {
+    "mean_kld": 0.1959484305779133,
+    "top1": 0.9009216589861752
+   },
+   "multi-es": {
+    "mean_kld": 0.31680012399091556,
+    "top1": 0.7855203619909502
+   },
+   "multi-ja": {
+    "mean_kld": 0.2046759498876197,
+    "top1": 0.8534405719392315
+   },
+   "tool-1": {
+    "mean_kld": 1.1251956935348397,
+    "top1": 0.8163672654690619
+   },
+   "tool-2": {
+    "mean_kld": 1.7304621505210818,
+    "top1": 0.7219858156028369
+   },
+   "tool-3": {
+    "mean_kld": 1.141239266109116,
+    "top1": 0.825653798256538
+   },
+   "tool-4": {
+    "mean_kld": 1.2531754330611762,
+    "top1": 0.7842565597667639
+   },
+   "long-8k": {
+    "mean_kld": 2.324047023641635,
+    "top1": 0.7275486273968823
+   }
+  }
+ },
+ "quality_response_only": {
+  "whole": {
+   "positions": 11273,
+   "mean_kld": 0.16805116225649255,
+   "p99_kld": 1.673856362242404,
+   "median_kld": 0.026689321345938894,
+   "top1": 0.862592034063692
+  },
+  "domains": {
+   "chat": {
+    "positions": 3705,
+    "mean_kld": 0.2251137240844231,
+    "p99_kld": 2.0837107671321093,
+    "median_kld": 0.06546530027157173,
+    "top1": 0.8286099865047234
+   },
+   "code": {
+    "positions": 3472,
+    "mean_kld": 0.11437837810591736,
+    "p99_kld": 1.1135787582938135,
+    "median_kld": 0.00968862943214166,
+    "top1": 0.8836405529953917
+   },
+   "multilingual": {
+    "positions": 2707,
+    "mean_kld": 0.21664930697653184,
+    "p99_kld": 1.804721652383185,
+    "median_kld": 0.06205705916650058,
+    "top1": 0.8363502031769486
+   },
+   "tool_calls": {
+    "positions": 877,
+    "mean_kld": 0.06835067983647461,
+    "p99_kld": 1.0429679832335303,
+    "median_kld": 2.563660757588871e-05,
+    "top1": 0.95096921322691
+   },
+   "long_8k": {
+    "positions": 512,
+    "mean_kld": 0.032928623825874706,
+    "p99_kld": 0.4159711107806869,
+    "median_kld": 5.671475953484135e-05,
+    "top1": 0.953125
+   }
+  },
+  "band_whole": "Rejected",
+  "band_8k": "Lossy",
+  "band": "Rejected",
+  "items": {
+   "chat-1": {
+    "mean_kld": 0.2514633782135989,
+    "top1": 0.7587890625
+   },
+   "chat-2": {
+    "mean_kld": 0.27083579858099005,
+    "top1": 0.83203125
+   },
+   "chat-3": {
+    "mean_kld": 0.09775343053056314,
+    "top1": 0.9368088467614534
+   },
+   "chat-4": {
+    "mean_kld": 0.23177155192312698,
+    "top1": 0.828125
+   },
+   "code-1": {
+    "mean_kld": 0.08890693301117739,
+    "top1": 0.90234375
+   },
+   "code-2": {
+    "mean_kld": 0.09671521719938182,
+    "top1": 0.8924731182795699
+   },
+   "code-3": {
+    "mean_kld": 0.14913276100434342,
+    "top1": 0.86328125
+   },
+   "code-4": {
+    "mean_kld": 0.11695663093797436,
+    "top1": 0.8783958602846055
+   },
+   "multi-fr": {
+    "mean_kld": 0.16400466050279844,
+    "top1": 0.8371335504885994
+   },
+   "multi-zh": {
+    "mean_kld": 0.14334686711405553,
+    "top1": 0.9090909090909091
+   },
+   "multi-es": {
+    "mean_kld": 0.3049493818422945,
+    "top1": 0.78515625
+   },
+   "multi-ja": {
+    "mean_kld": 0.1693300575981011,
+    "top1": 0.8623046875
+   },
+   "tool-1": {
+    "mean_kld": 0.025074092819741742,
+    "top1": 0.984251968503937
+   },
+   "tool-2": {
+    "mean_kld": 0.1568731200399196,
+    "top1": 0.93
+   },
+   "tool-3": {
+    "mean_kld": 0.03852278984809316,
+    "top1": 0.9523809523809523
+   },
+   "tool-4": {
+    "mean_kld": 0.054917235176397364,
+    "top1": 0.94921875
+   },
+   "long-8k": {
+    "mean_kld": 0.032928623825874706,
+    "top1": 0.953125
+   }
+  }
+ },
+ "quality_prompt_only": {
+  "whole": {
+   "positions": 9710,
+   "mean_kld": 2.15113539683254,
+   "p99_kld": 24.10662044429018,
+   "median_kld": 0.10929672028874779,
+   "top1": 0.7223480947476828
+  },
+  "domains": {
+   "chat": {
+    "positions": 344,
+    "mean_kld": 0.52953490023273,
+    "p99_kld": 7.573019360825281,
+    "median_kld": 0.05736816551374098,
+    "top1": 0.813953488372093
+   },
+   "code": {
+    "positions": 466,
+    "mean_kld": 0.45626013022460965,
+    "p99_kld": 7.261620929376357,
+    "median_kld": 0.04404729975041365,
+    "top1": 0.8218884120171673
+   },
+   "multilingual": {
+    "positions": 345,
+    "mean_kld": 0.47171381963059833,
+    "p99_kld": 6.102992109828116,
+    "median_kld": 0.0430299173774711,
+    "top1": 0.8115942028985508
+   },
+   "tool_calls": {
+    "positions": 1818,
+    "mean_kld": 1.9251093455045742,
+    "p99_kld": 20.259856900894732,
+    "median_kld": 0.08151162635426082,
+    "top1": 0.7068206820682068
+   },
+   "long_8k": {
+    "positions": 6737,
+    "mean_kld": 2.498167941068631,
+    "p99_kld": 25.38416029840828,
+    "median_kld": 0.12872060312926392,
+    "top1": 0.710405224877542
+   }
+  },
+  "band_whole": "Rejected",
+  "band_8k": "Rejected",
+  "band": "Rejected",
+  "items": {
+   "chat-1": {
+    "mean_kld": 0.5691897834661891,
+    "top1": 0.8314606741573034
+   },
+   "chat-2": {
+    "mean_kld": 0.6379939902457882,
+    "top1": 0.7682926829268293
+   },
+   "chat-3": {
+    "mean_kld": 0.4492909972345037,
+    "top1": 0.8414634146341463
+   },
+   "chat-4": {
+    "mean_kld": 0.4653268788811462,
+    "top1": 0.8131868131868132
+   },
+   "code-1": {
+    "mean_kld": 0.4109437647510787,
+    "top1": 0.8058252427184466
+   },
+   "code-2": {
+    "mean_kld": 0.4471264170960607,
+    "top1": 0.8333333333333334
+   },
+   "code-3": {
+    "mean_kld": 0.47281638616778543,
+    "top1": 0.819047619047619
+   },
+   "code-4": {
+    "mean_kld": 0.4911737234036096,
+    "top1": 0.825
+   },
+   "multi-fr": {
+    "mean_kld": 0.39911916297294775,
+    "top1": 0.8390804597701149
+   },
+   "multi-zh": {
+    "mean_kld": 0.42175026398374177,
+    "top1": 0.8658536585365854
+   },
+   "multi-es": {
+    "mean_kld": 0.46661691362286645,
+    "top1": 0.7901234567901234
+   },
+   "multi-ja": {
+    "mean_kld": 0.5856674625662206,
+    "top1": 0.7578947368421053
+   },
+   "tool-1": {
+    "mean_kld": 1.4987663975209828,
+    "top1": 0.7593582887700535
+   },
+   "tool-2": {
+    "mean_kld": 2.3536657269492647,
+    "top1": 0.6396039603960396
+   },
+   "tool-3": {
+    "mean_kld": 1.7781717690968184,
+    "top1": 0.7524557956777996
+   },
+   "tool-4": {
+    "mean_kld": 1.9665570578483935,
+    "top1": 0.686046511627907
+   },
+   "long-8k": {
+    "mean_kld": 2.498167941068631,
+    "top1": 0.710405224877542
+   }
+  }
+ },
+ "tokenizer_check": {
+  "pass": true,
+  "mismatched_items": []
+ },
+ "machine": {
+  "chip": "Apple M4",
+  "mem_gib": 16
+ }
+}

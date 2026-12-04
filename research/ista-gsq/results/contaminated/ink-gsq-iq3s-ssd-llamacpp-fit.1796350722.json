@@ -1,0 +1,118 @@
+{
+  "config": "ink-gsq-iq3s-ssd-llamacpp-fit",
+  "runtime": "llama.cpp",
+  "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+  "model": {
+    "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "file": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
+  },
+  "model_bytes": 11425259648,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "args": []
+  },
+  "started": "2026-12-04T03:15:24+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 3.0,
+    "available_gib": 10.95,
+    "compressor_gib": 0.37,
+    "free_gib": 8.52,
+    "swap_used_gib": 12.21
+  },
+  "load_s": 45.85,
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m ~/mf-bench/models/ista/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf -c 8704 -np 1 -fa on --port 8090 --no-webui",
+  "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "memory": {
+    "baseline": {
+      "wired": 1.7,
+      "compressor": 0.36,
+      "free": 8.5,
+      "swap_used": 12.21,
+      "anonymous": 3.82,
+      "file_backed": 1.09
+    },
+    "peak_proc_rss_gib": 9.1,
+    "peak_wired_gib": 12.64,
+    "peak_compressor_gib": 2.19,
+    "min_free_gib": 0.05,
+    "peak_swap_used_gib": 13.04,
+    "swapouts_gib": 5.16,
+    "pageouts_gib": 0.15,
+    "pageins_gib": 29.08,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 132.3,
+      "critical_s": 1.0,
+      "critical_share": 0.008,
+      "critical_longest_s": 1.0,
+      "warning_s": 83.7
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 262,
+      "p50": 1.7,
+      "p99": 5.6,
+      "max": 10.3,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 5463,
+      "p50": 3.5,
+      "p99": 10.0,
+      "max": 72.8,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 131,
+      "p50": 3.5,
+      "p99": 62.5,
+      "max": 129.1,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "duetexpertd": 0.72,
+      "corespotlightd": 0.34,
+      "siriactionsd": 0.48,
+      "BackgroundShortcutRunner": 0.47,
+      "mediaanalysisd": 2.0
+    },
+    "foreign_cores": {
+      "max": 2.94,
+      "mean": 0.95
+    }
+  },
+  "contaminated": "other processes used 2.8 cores at t=129s in phase gen@8k",
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": null,
+  "usable": false,
+  "log_excerpt": [
+    "0.45.734.946 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

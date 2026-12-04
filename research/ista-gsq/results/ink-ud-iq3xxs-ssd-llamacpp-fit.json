@@ -1,0 +1,141 @@
+{
+  "config": "ink-ud-iq3xxs-ssd-llamacpp-fit",
+  "runtime": "llama.cpp",
+  "runtime_version": "version: 1.0.0-dev (build 12719, commit 22b99122e)",
+  "model": {
+    "repo": "unsloth/Inkling-2-Mini-GGUF",
+    "file": "Inkling-2-Mini-UD-IQ3_XXS.gguf"
+  },
+  "model_bytes": 11663310784,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "args": []
+  },
+  "started": "2026-12-04T03:24:31+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 2.7,
+    "available_gib": 10.46,
+    "compressor_gib": 0.47,
+    "free_gib": 7.73,
+    "swap_used_gib": 12.54
+  },
+  "load_s": 46.94,
+  "cmdline": "~/mf-bench/llama.cpp/build/bin/llama-server -m ~/mf-bench/models/ista/Inkling-2-Mini-UD-IQ3_XXS.gguf -c 8704 -np 1 -fa on --port 8090 --no-webui",
+  "req_8k_cold": {
+    "wall_s": 136.79,
+    "prompt_n": 8000,
+    "cached_n": 8255,
+    "prompt_tps": 67.19,
+    "prompt_s": 119.06,
+    "gen_n": 256,
+    "gen_tps": 14.5,
+    "sample": ".g. `<think></think>`) is discarded by the parser.\n\n#### Content Parser (`analyze_content::build_parser`)\n\n| Mode                    | Parser                                                                                                                                                               "
+  },
+  "req_8k_cached": {
+    "wall_s": 20.1,
+    "prompt_n": 4,
+    "cached_n": 8255,
+    "prompt_tps": 2.18,
+    "prompt_s": 1.84,
+    "gen_n": 256,
+    "gen_tps": 14.35,
+    "sample": ".g. `<think></think>`) is discarded by the parser.\n\n#### Content Parser (`analyze_content::build_parser`)\n\n| Mode                    | Parser                                                                                                                                                               "
+  },
+  "req_short": {
+    "wall_s": 18.14,
+    "prompt_n": 69,
+    "cached_n": 196,
+    "prompt_tps": 12.47,
+    "prompt_s": 5.53,
+    "gen_n": 128,
+    "gen_tps": 10.37,
+    "sample": "laration using Vulkan.\nTo enable it, you need to install the Vulkan SDK and set the `ANDROID_VULKAN_SDK` environment variable to the SDK path.\n![Vulkan SDK path set](./android/vulkan-sdk-path.jpg)\n\n## Build GUI binding using Gradle\n\nYou can also build the GUI binding using Gradle.\n```bash\ncd example"
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.77,
+      "compressor": 0.47,
+      "free": 7.7,
+      "swap_used": 12.53,
+      "anonymous": 4.27,
+      "file_backed": 1.25
+    },
+    "peak_proc_rss_gib": 7.96,
+    "peak_wired_gib": 12.61,
+    "peak_compressor_gib": 2.64,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 14.36,
+    "swapouts_gib": 13.97,
+    "pageouts_gib": 0.02,
+    "pageins_gib": 44.49,
+    "max_pressure_level": 4,
+    "pressure": {
+      "benchmark_s": 226.1,
+      "critical_s": 3.1,
+      "critical_share": 0.014,
+      "critical_longest_s": 3.1,
+      "warning_s": 174.3
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 447,
+      "p50": 1.6,
+      "p99": 7.7,
+      "max": 115.8,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 9373,
+      "p50": 3.4,
+      "p99": 10.0,
+      "max": 39.7,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 225,
+      "p50": 3.3,
+      "p99": 32.6,
+      "max": 51.9,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.66,
+      "mean": 0.4
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 14.43,
+  "usable": true,
+  "log_excerpt": [
+    "0.46.703.699 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8704, kv_unified = 'false'"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}
