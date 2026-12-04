@@ -1,0 +1,16 @@
+0.00.003.236 I srv  llama_server: initializing ...
+0.00.207.096 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.209.230 I srv  init_listene: The UI is disabled
+0.00.209.231 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.209.599 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.211.787 I srv    load_model: loading model '~/mf-bench/models/ista/Inkling-2-Mini-NVFP4.gguf'
+0.00.354.470 E llama_model_load: error loading model: check_tensor_dims: tensor 'blk.24.attn_q.weight' not found
+0.00.354.544 E llama_model_load_from_file_impl: failed to load model
+0.00.354.842 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.00.448.961 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.478.304 E llama_model_load: error loading model: check_tensor_dims: tensor 'blk.24.attn_q.weight' not found
+0.00.478.306 E llama_model_load_from_file_impl: failed to load model
+0.00.478.307 E cmn  common_init_: failed to load model '~/mf-bench/models/ista/Inkling-2-Mini-NVFP4.gguf'
+0.00.478.308 E srv    load_model: failed to load model, '~/mf-bench/models/ista/Inkling-2-Mini-NVFP4.gguf'
+0.00.478.317 I srv    operator(): operator(): cleaning up before exit...
+0.00.478.799 E srv  server_run_i: exiting due to model loading error

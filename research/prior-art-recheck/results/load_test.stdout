@@ -1,0 +1,1 @@
+{"config": "ink-magnitude-nvfp4-llamacpp-fit", "load_s": null, "gen_tps_at_8k": null, "responsive": true, "usable": false, "aborted": null, "error": "RuntimeError: runtime exited with 1", "peak_proc_rss_gib": 0.17, "peak_wired_gib": 1.81, "swapouts_gib": 0.0}

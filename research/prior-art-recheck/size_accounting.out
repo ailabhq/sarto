@@ -1,0 +1,22 @@
+class                                                  Source  Magnitude GGUF  exact GGUF (#26)
+everything else                                 3,218,893,824   3,218,893,824     3,292,170,240
+routed experts, layers 0-19 (NVFP4)            11,466,199,200  11,466,199,040    11,466,199,040
+routed experts, layers 20-23 (MXFP8)            4,204,265,472   4,204,265,472     8,153,726,976
+vision tower (in mmproj)                          636,512,256               0                 0
+total                                          19,525,870,752  18,889,358,336    22,912,096,256
+
+tensors: Magnitude 742, exact GGUF 744, Source 1244
+types, Magnitude: {'F32': 114, 'BF16': 572, 'NVFP4': 40, 'F8_E4M3': 8, 'I8': 8}
+types, exact GGUF: {'F32': 518, 'BF16': 186, 'NVFP4': 40}
+
+only in the exact GGUF: {'blk.N.loop_k_ctrl_gain.weight': 12, 'blk.N.loop_ffn_ctrl_down.weight': 12, 'blk.N.loop_q_ctrl_forget.weight': 12, 'blk.N.loop_ffn_ctrl_forget.weight': 12, 'blk.N.loop_k_ctrl_down.weight': 12, 'blk.N.loop_ffn_ctrl_gain.weight': 12, 'blk.N.loop_q_ctrl_gain.weight': 12, 'blk.N.loop_v_ctrl_forget.weight': 12, 'blk.N.loop_v_ctrl_down.weight': 12, 'blk.N.loop_v_ctrl_gain.weight': 12, 'blk.N.loop_k_ctrl_forget.weight': 12, 'blk.N.loop_msg_query.weight': 12, 'blk.N.loop_q_ctrl_down.weight': 12}
+only in Magnitude's: {'blk.N.loop_mlp_down.weight': 12, 'blk.N.loop_attn_forget.weight': 12, 'blk.N.loop_k_gain.weight': 12, 'blk.N.loop_v_down.weight': 12, 'blk.N.loop_mlp_forget.weight': 12, 'blk.N.ffn_gate_up_exps.scale': 4, 'blk.N.loop_v_forget.weight': 12, 'blk.N.loop_attn_down.weight': 12, 'blk.N.loop_k_forget.weight': 12, 'blk.N.loop_attn_gain.weight': 12, 'blk.N.loop_v_gain.weight': 12, 'blk.N.loop_k_down.weight': 12, 'blk.N.loop_mlp_gain.weight': 12, 'blk.N.ffn_down_exps.scale': 4, 'loop_kv_res_query.weight': 1, 'loop_res_query.weight': 1}
+
+same name, different type (role, exact GGUF type, Magnitude type): bytes saved by Magnitude
+  ('blk.N.ffn_gate_up_exps.weight', 'BF16', 'F8_E4M3') 2,717,908,992
+  ('blk.N.ffn_down_exps.weight', 'BF16', 'F8_E4M3') 1,358,954,496
+  ('blk.N.ffn_gate_inp.weight', 'F32', 'BF16') 14,155,776
+  ('blk.N.attn_rel_bias.weight', 'F32', 'BF16') 786,432
+  ('blk.N.attn_post_conv.weight', 'F32', 'BF16') 442,368
+  ('blk.N.ffn_post_conv.weight', 'F32', 'BF16') 442,368
+  ... 4,093,516,800 in all

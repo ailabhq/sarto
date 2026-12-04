@@ -1,0 +1,146 @@
+[
+ {
+  "check": "NVFP4",
+  "layer": 0,
+  "tensor": "w2",
+  "expert": 0,
+  "ggml_type": "NVFP4",
+  "bytes_compared": 1492992,
+  "weight_bytes_equal": true,
+  "scale_equal": true,
+  "scale_dtype": "F32"
+ },
+ {
+  "check": "NVFP4",
+  "layer": 0,
+  "tensor": "w13",
+  "expert": 77,
+  "ggml_type": "NVFP4",
+  "bytes_compared": 2985984,
+  "weight_bytes_equal": true,
+  "scale_equal": true,
+  "scale_dtype": "F32"
+ },
+ {
+  "check": "NVFP4",
+  "layer": 19,
+  "tensor": "w2",
+  "expert": 5,
+  "ggml_type": "NVFP4",
+  "bytes_compared": 1492992,
+  "weight_bytes_equal": true,
+  "scale_equal": true,
+  "scale_dtype": "F32"
+ },
+ {
+  "check": "NVFP4",
+  "layer": 19,
+  "tensor": "w13",
+  "expert": 127,
+  "ggml_type": "NVFP4",
+  "bytes_compared": 2985984,
+  "weight_bytes_equal": true,
+  "scale_equal": true,
+  "scale_dtype": "F32"
+ },
+ {
+  "check": "MXFP8",
+  "layer": 20,
+  "tensor": "w2",
+  "expert": 3,
+  "ggml_type": "F8_E4M3",
+  "scale_dtype": "I8",
+  "bytes_compared": 2737152,
+  "weights_equal": true,
+  "scales_equal": true
+ },
+ {
+  "check": "MXFP8",
+  "layer": 20,
+  "tensor": "w13",
+  "expert": 100,
+  "ggml_type": "F8_E4M3",
+  "scale_dtype": "I8",
+  "bytes_compared": 5474304,
+  "weights_equal_source_order": false,
+  "weights_equal_gate_then_up": true,
+  "scales_equal_source_order": false,
+  "scales_equal_gate_then_up": true
+ },
+ {
+  "check": "MXFP8",
+  "layer": 23,
+  "tensor": "w2",
+  "expert": 64,
+  "ggml_type": "F8_E4M3",
+  "scale_dtype": "I8",
+  "bytes_compared": 2737152,
+  "weights_equal": true,
+  "scales_equal": true
+ },
+ {
+  "check": "MXFP8",
+  "layer": 23,
+  "tensor": "w13",
+  "expert": 0,
+  "ggml_type": "F8_E4M3",
+  "scale_dtype": "I8",
+  "bytes_compared": 5474304,
+  "weights_equal_source_order": false,
+  "weights_equal_gate_then_up": true,
+  "scales_equal_source_order": false,
+  "scales_equal_gate_then_up": true
+ },
+ {
+  "check": "BF16",
+  "source": "model.llm.embed.weight",
+  "gguf": "token_embd.weight",
+  "ggml_type": "BF16",
+  "bytes_compared": 4194304,
+  "equal": true
+ },
+ {
+  "check": "BF16",
+  "source": "model.llm.unembed.weight",
+  "gguf": "output.weight",
+  "ggml_type": "BF16",
+  "bytes_compared": 4194304,
+  "equal": true
+ },
+ {
+  "check": "BF16",
+  "source": "model.llm.layers.7.attn.wq_du.weight",
+  "gguf": "blk.7.attn_q.weight",
+  "ggml_type": "BF16",
+  "bytes_compared": 4194304,
+  "equal": true
+ },
+ {
+  "check": "BF16",
+  "source": "model.llm.layers.21.attn.wo_ud.weight",
+  "gguf": "blk.21.attn_output.weight",
+  "ggml_type": "BF16",
+  "bytes_compared": 4194304,
+  "equal": true
+ },
+ {
+  "check": "BF16",
+  "source": "model.llm.layers.3.mlp.gate.weight",
+  "gguf": "blk.3.ffn_gate_inp.weight",
+  "ggml_type": "BF16",
+  "bytes_compared": 589824,
+  "equal": true
+ },
+ {
+  "check": "NVFP4 .scale, all tensors",
+  "layers": "0-19",
+  "tensors": 40,
+  "equal": 40
+ },
+ {
+  "check": "MXFP8 UE8M0 scale tensors, whole",
+  "layers": "20-23",
+  "tensors": 8,
+  "equal": 8
+ }
+]
