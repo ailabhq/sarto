@@ -1,0 +1,527 @@
+{
+  "revision": 112,
+  "models": [
+    {
+      "modelId": "hf:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
+        "drafterWithheld": true,
+        "profiles": [
+          {
+            "_tag": "DoesNotFit",
+            "profile": {
+              "contextLength": 262144
+            },
+            "shortfall": {
+              "contextLength": 32768
+            },
+            "assessmentId": "assessment_0b3f6b952221958171accf5c1c0b50b5e028e196186884a4ac5b84b128547765",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 12433291536,
+                "remainingBytes": -318339344
+              }
+            ],
+            "limitingResource": "system",
+            "deficitBytes": 318339344,
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
+        "drafterWithheld": true,
+        "profiles": [
+          {
+            "_tag": "DoesNotFit",
+            "profile": {
+              "contextLength": 262144
+            },
+            "shortfall": {
+              "contextLength": 32768
+            },
+            "assessmentId": "assessment_dedf800a6fd5b986cdecb7b8c2807434b209c9493a7af84d9df38d0a709e21a8",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 14947188368,
+                "remainingBytes": -2832236176
+              }
+            ],
+            "limitingResource": "system",
+            "deficitBytes": 2832236176,
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
+        "drafterWithheld": true,
+        "profiles": [
+          {
+            "_tag": "DoesNotFit",
+            "profile": {
+              "contextLength": 262144
+            },
+            "shortfall": {
+              "contextLength": 32768
+            },
+            "assessmentId": "assessment_ba11f7164bae7ed856a3e182f149e085a07dda4650d0dcd0d450828c6c5cce53",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 19997105936,
+                "remainingBytes": -7882153744
+              }
+            ],
+            "limitingResource": "system",
+            "deficitBytes": 7882153744,
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K_XL.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
+        "drafterWithheld": true,
+        "profiles": [
+          {
+            "_tag": "DoesNotFit",
+            "profile": {
+              "contextLength": 262144
+            },
+            "shortfall": {
+              "contextLength": 32768
+            },
+            "assessmentId": "assessment_b1634c77a5db99cf3aa77e1d59821d459674cd7cca7408060881c6acb5e0d4cd",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 27458759312,
+                "remainingBytes": -15343807120
+              }
+            ],
+            "limitingResource": "system",
+            "deficitBytes": 15343807120,
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "None"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultEffort": "high"
+          }
+        },
+        "drafterWithheld": false,
+        "profiles": [
+          {
+            "_tag": "Fits",
+            "profile": {
+              "contextLength": 1048576
+            },
+            "served": {
+              "contextLength": 65536
+            },
+            "assessmentId": "assessment_50edfee58cff5d416d3fcec7ff53be4a78e968cb05f867f6e3e42f57caa97ae7",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 12110255064,
+                "remainingBytes": 4697128
+              }
+            ],
+            "memoryBreakdown": {
+              "weightsBytes": 7901358336,
+              "contextBytes": 2855654224,
+              "overheadBytes": 1353242504
+            },
+            "placement": {
+              "deviceBytes": 6765247712,
+              "hostBytes": 0,
+              "diskBytes": 3794688000,
+              "lookupDiskBytes": 850821120
+            },
+            "residency": {
+              "_tag": "Streamed",
+              "bank": {
+                "experts": 128,
+                "slots": 67,
+                "floorSlots": 25,
+                "coldExperts": {
+                  "_tag": "Disk"
+                }
+              },
+              "performance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 7.917909128103119
+                  },
+                  {
+                    "contextTokens": 50000,
+                    "estimatedTokensPerSecond": 6.0770124440756055
+                  },
+                  {
+                    "contextTokens": 65536,
+                    "estimatedTokensPerSecond": 5.78966061056522
+                  }
+                ]
+              },
+              "floorPerformance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 3.2128193428511116
+                  },
+                  {
+                    "contextTokens": 50000,
+                    "estimatedTokensPerSecond": 3.120960664304566
+                  },
+                  {
+                    "contextTokens": 65536,
+                    "estimatedTokensPerSecond": 3.0776791295055808
+                  }
+                ]
+              }
+            },
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "Bound",
+              "method": {
+                "_tag": "DFlash2"
+              },
+              "memoryBytes": 2193966329
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultEffort": "high"
+          }
+        },
+        "drafterWithheld": false,
+        "profiles": [
+          {
+            "_tag": "Fits",
+            "profile": {
+              "contextLength": 1048576
+            },
+            "served": {
+              "contextLength": 65536
+            },
+            "assessmentId": "assessment_c8eb7c56a4a9fe313d348aa82bcc233ed3bf314b0a7860cef3a9e7e4df6eb385",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 12100431608,
+                "remainingBytes": 14520584
+              }
+            ],
+            "memoryBreakdown": {
+              "weightsBytes": 7891534880,
+              "contextBytes": 2855654224,
+              "overheadBytes": 1353242504
+            },
+            "placement": {
+              "deviceBytes": 6389419232,
+              "hostBytes": 0,
+              "diskBytes": 5803259904,
+              "lookupDiskBytes": 850821120
+            },
+            "residency": {
+              "_tag": "Streamed",
+              "bank": {
+                "experts": 128,
+                "slots": 50,
+                "floorSlots": 25,
+                "coldExperts": {
+                  "_tag": "Disk"
+                }
+              },
+              "performance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 5.555851291328502
+                  },
+                  {
+                    "contextTokens": 50000,
+                    "estimatedTokensPerSecond": 4.265019789185705
+                  },
+                  {
+                    "contextTokens": 65536,
+                    "estimatedTokensPerSecond": 4.076757396077351
+                  }
+                ]
+              },
+              "floorPerformance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 2.833195218912417
+                  },
+                  {
+                    "contextTokens": 50000,
+                    "estimatedTokensPerSecond": 2.7615197976687043
+                  },
+                  {
+                    "contextTokens": 65536,
+                    "estimatedTokensPerSecond": 2.716226962618961
+                  }
+                ]
+              }
+            },
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "Bound",
+              "method": {
+                "_tag": "DFlash2"
+              },
+              "memoryBytes": 2193966329
+            }
+          }
+        ]
+      }
+    },
+    {
+      "modelId": "hf:magnitudedev/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf",
+      "state": {
+        "_tag": "Assessed",
+        "capabilities": {
+          "vision": true,
+          "tools": true,
+          "structuredOutput": true,
+          "reasoning": {
+            "supported": true,
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultEffort": "high"
+          }
+        },
+        "drafterWithheld": false,
+        "profiles": [
+          {
+            "_tag": "Fits",
+            "profile": {
+              "contextLength": 1048576
+            },
+            "served": {
+              "contextLength": 32768
+            },
+            "assessmentId": "assessment_0430d27daa60548bf3f47732d782c2f4a1d0d11f23e1411720f8d00abc49f276",
+            "memory": [
+              {
+                "memoryDomainId": "system",
+                "capacityBytes": 12114952192,
+                "requiredBytes": 12077830848,
+                "remainingBytes": 37121344
+              }
+            ],
+            "memoryBreakdown": {
+              "weightsBytes": 8246396776,
+              "contextBytes": 2478191568,
+              "overheadBytes": 1353242504
+            },
+            "placement": {
+              "deviceBytes": 5948905984,
+              "hostBytes": 0,
+              "diskBytes": 13711638528,
+              "lookupDiskBytes": 850821120
+            },
+            "residency": {
+              "_tag": "Streamed",
+              "bank": {
+                "experts": 128,
+                "slots": 16,
+                "floorSlots": 11,
+                "coldExperts": {
+                  "_tag": "Disk"
+                }
+              },
+              "performance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 1.9414868180082328
+                  },
+                  {
+                    "contextTokens": 32768,
+                    "estimatedTokensPerSecond": 1.6262821290617808
+                  }
+                ]
+              },
+              "floorPerformance": {
+                "_tag": "Estimated",
+                "samples": [
+                  {
+                    "contextTokens": 25000,
+                    "estimatedTokensPerSecond": 1.426069943780984
+                  },
+                  {
+                    "contextTokens": 32768,
+                    "estimatedTokensPerSecond": 1.4210773778861032
+                  }
+                ]
+              }
+            },
+            "projector": {
+              "_tag": "Bound"
+            },
+            "drafter": {
+              "_tag": "Bound",
+              "method": {
+                "_tag": "DFlash2"
+              },
+              "memoryBytes": 2210295329
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

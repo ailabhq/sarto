@@ -1,0 +1,235 @@
+{
+  "config": "ink-gsq-q2kxl-internal-mag-plain",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf"
+  },
+  "model_bytes": 9792516224,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-gsq-q2kxl-internal-mag-plain",
+    "source": "inkling",
+    "context": 8704,
+    "method": "plain"
+  },
+  "started": "2026-12-04T07:22:31+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.2,
+    "cpu_percent": 4.7,
+    "available_gib": 8.25,
+    "compressor_gib": 2.0,
+    "free_gib": 4.89,
+    "swap_used_gib": 9.62
+  },
+  "load_s": 237.57,
+  "cmdline": "~/mf-bench/magnitude/bin/magnitude-engine --model ~/mf-bench/models/internal/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf --no-projector --port 8090 --cache-dir ~/mf-bench/magnitude/cache/ink-gsq-q2kxl-internal-mag-plain/kernels --tuning-trace ~/checkouts/magnitude-bench/research/magnitude/results/ink-gsq-q2kxl-internal-mag-plain.tuning.json --telemetry http://127.0.0.1:9/v1/traces --method plain --context-tokens 8704",
+  "req_8k_cold": {
+    "wall_s": 106.4,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 104.99,
+    "prompt_s": 76.34,
+    "ttft_s": 76.36,
+    "gen_n": 256,
+    "gen_tps": 8.49,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user pasted a large document with two sections: Android build instructions and Auto-Parser Architecture. There's no explicit question. Likely they want a summary? The prompt is just the content. We need infer intent. Could be they want us to summarize or explain. Since no question, best to provi"
+  },
+  "req_8k_cached": {
+    "wall_s": 108.96,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 98.96,
+    "prompt_s": 80.99,
+    "ttft_s": 81.0,
+    "gen_n": 256,
+    "gen_tps": 9.16,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user pasted a large document with two sections: Android build instructions and Auto-Parser Architecture. There's no explicit question. Likely they want a summary? The prompt is just the content. We need infer intent. Could be they want us to summarize or explain. Since no question, best to provi"
+  },
+  "req_short": {
+    "wall_s": 17.98,
+    "prompt_n": 84,
+    "cached_n": 0,
+    "prompt_tps": 17.24,
+    "prompt_s": 4.87,
+    "ttft_s": 4.87,
+    "gen_n": 128,
+    "gen_tps": 9.69,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user pasted a fragment of documentation about Android binding using Android Studio. They likely want help with building the GUI binding. Need infer intent. The text is cut off: \"This Android binding supports hardware acce\". They may want continuation/explanation. We need answer helpfully. Since "
+  },
+  "engine_health": {
+    "model": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL",
+    "context_tokens": 8704,
+    "vocabulary": 201024,
+    "drafting": {
+      "method": "plain",
+      "proposals": 0,
+      "policy": null
+    },
+    "ready": true
+  },
+  "engine_memory": {
+    "census": {
+      "stores": [
+        {
+          "store": "HostRam",
+          "model_bytes": 4278308884,
+          "context_bytes": 798932992,
+          "compute_bytes": 558634232,
+          "auxiliary_bytes": 0
+        }
+      ],
+      "serving": {
+        "group_places": 1,
+        "group_capacity": 17,
+        "experts": {
+          "experts": 128,
+          "slots": 25,
+          "floor": 25,
+          "ceiling": 128,
+          "stores": [
+            [
+              "HostRam",
+              3092670208
+            ]
+          ],
+          "host": null,
+          "cover": {
+            "begun": 1,
+            "reading": false
+          },
+          "disk_bytes": 5069288448,
+          "tables": [],
+          "last_resize": {
+            "Shrank": {
+              "to": 25,
+              "by": 2,
+              "at_unix_ms": 1796365712235
+            }
+          }
+        }
+      }
+    },
+    "stores": [
+      {
+        "store": "HostRam",
+        "headroom_bytes": 1521074176
+      }
+    ]
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.78,
+      "compressor": 1.99,
+      "free": 4.8,
+      "swap_used": 9.62,
+      "anonymous": 5.69,
+      "file_backed": 1.2
+    },
+    "peak_proc_rss_gib": 6.58,
+    "peak_wired_gib": 8.06,
+    "peak_compressor_gib": 4.21,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 9.62,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 1.64,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 473.8,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 21.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 937,
+      "p50": 1.5,
+      "p99": 2.3,
+      "max": 7.8,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 19470,
+      "p50": 3.6,
+      "p99": 10.0,
+      "max": 45.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 471,
+      "p50": 2.7,
+      "p99": 9.6,
+      "max": 16.9,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "com.apple.Virtualization.VirtualMachine": 1.41
+    },
+    "foreign_procs_over_quarter_core": {
+      "tern": 0.34,
+      "MTLCompilerService": 0.56
+    },
+    "foreign_cores": {
+      "max": 1.04,
+      "mean": 0.18
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 8.82,
+  "usable": true,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 0.65 s",
+    "2026-12-04T06:24:12.008646Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4918853632) whole_bank_bytes=Some(10472040584) whole_bank_short=Some(5553186952) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 9357553152 (8728914404 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10893843556 resident_bytes=Some(10305606908) resident_short=Some(5386753276) resident_limiting=Some(Allocation) resident_terms=weights 9230688888 (9229737080 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10727409880 graph_pricing=Measured(None) form=None",
+    "2026-12-04T06:24:17.993321Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4801904640) whole_bank_bytes=Some(10472040584) whole_bank_short=Some(5670135944) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 9357553152 (8728914404 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10893843556 resident_bytes=Some(10305606908) resident_short=Some(5503702268) resident_limiting=Some(Allocation) resident_terms=weights 9230688888 (9229737080 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10727409880 graph_pricing=Measured(None) form=None",
+    "2026-12-04T06:26:05.317487Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4515102720) whole_bank_bytes=Some(10472040584) whole_bank_short=Some(5956937864) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 9357553152 (8728914404 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10893843556 resident_bytes=Some(10305606908) resident_short=Some(5790504188) resident_limiting=Some(Allocation) resident_terms=weights 9230688888 (9229737080 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10727409880 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T06:26:05.892071Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4421566464) whole_bank_bytes=Some(10472040584) whole_bank_short=Some(6050474120) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 9357553152 (8728914404 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10893843556 resident_bytes=Some(10305606908) resident_short=Some(5884040444) resident_limiting=Some(Allocation) resident_terms=weights 9230688888 (9229737080 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10727409880 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Compiling { completed: 0, total: 116 }",
+    "magnitude-engine: load Tuning { completed: 3332, total: 60000, work: None, measured_configurations: 0, formed_programs: 0 }",
+    "magnitude-engine: load Compiling { completed: 0, total: 1 }",
+    "magnitude-engine: load Tuning { completed: 60000, total: 60000, work: None, measured_configurations: 202, formed_programs: 1007 }",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T06:27:18.647669Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(7415431167) whole_bank_bytes=Some(10472040584) whole_bank_short=Some(3056609417) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 9357553152 (8728914404 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10893843556 resident_bytes=Some(10305606908) resident_short=Some(2890175741) resident_limiting=Some(Allocation) resident_terms=weights 9230688888 (9229737080 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 518398976, target import 316891872, head import 0, component import 0, host 421802972, allocation 10727409880 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Initializing",
+    "magnitude-engine: load ImportingWeights { completed_bytes: 0, total_bytes: 2619915168 }",
+    "magnitude-engine: load Finalizing",
+    "magnitude-engine: worker readiness in 236.80 s",
+    "magnitude-engine: model=Inkling-2-Mini-GSQ-RCO-Q2_K_XL path=native backend=metal context=8704 vocabulary=201024",
+    "magnitude-engine: serving http://127.0.0.1:8090/v1/chat/completions",
+    "magnitude-engine: load to serving in 237.46 s"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

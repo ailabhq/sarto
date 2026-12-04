@@ -1,0 +1,120 @@
+{
+  "config": "ink-gsq-iq3s-mag-plain",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
+  },
+  "model_bytes": 11425259648,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-gsq-iq3s-mag-plain",
+    "source": "inkling",
+    "context": 8704,
+    "method": "plain"
+  },
+  "started": "2026-12-04T05:42:18+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 4.0,
+    "available_gib": 9.25,
+    "compressor_gib": 1.68,
+    "free_gib": 6.5,
+    "swap_used_gib": 10.92
+  },
+  "error": "RuntimeError: runtime exited with -9",
+  "memory": {
+    "baseline": {
+      "wired": 1.76,
+      "compressor": 1.67,
+      "free": 6.47,
+      "swap_used": 10.92,
+      "anonymous": 4.31,
+      "file_backed": 1.26
+    },
+    "peak_proc_rss_gib": 3.88,
+    "peak_wired_gib": 4.19,
+    "peak_compressor_gib": 1.67,
+    "min_free_gib": 0.05,
+    "peak_swap_used_gib": 10.92,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 0.56,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 187.7,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 371,
+      "p50": 1.5,
+      "p99": 3.5,
+      "max": 8.5,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 7832,
+      "p50": 2.8,
+      "p99": 10.0,
+      "max": 17.3,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 187,
+      "p50": 2.5,
+      "p99": 13.6,
+      "max": 13.8,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "MTLCompilerService": 4.62
+    },
+    "foreign_cores": {
+      "max": 9.14,
+      "mean": 0.82
+    }
+  },
+  "contaminated": "other processes used 6.7 cores at t=185s in phase load",
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": null,
+  "usable": false,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 1.07 s",
+    "2026-12-04T04:43:59.426566Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(6531072000) whole_bank_bytes=Some(12183454632) whole_bank_short=Some(5652382632) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 11068967200 (10457867524 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12605257604 resident_bytes=Some(12009525276) resident_short=Some(5478453276) resident_limiting=Some(Allocation) resident_terms=weights 10934607256 (10933655448 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12431328248 graph_pricing=Measured(None) form=None",
+    "2026-12-04T04:44:05.734132Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(6485245952) whole_bank_bytes=Some(12183454632) whole_bank_short=Some(5698208680) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 11068967200 (10457867524 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12605257604 resident_bytes=Some(12009525276) resident_short=Some(5524279324) resident_limiting=Some(Allocation) resident_terms=weights 10934607256 (10933655448 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12431328248 graph_pricing=Measured(None) form=None",
+    "2026-12-04T04:46:07.166033Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5934170112) whole_bank_bytes=Some(12183454632) whole_bank_short=Some(6249284520) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 11068967200 (10457867524 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12605257604 resident_bytes=Some(12009525276) resident_short=Some(6075355164) resident_limiting=Some(Allocation) resident_terms=weights 10934607256 (10933655448 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12431328248 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T04:46:08.333341Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5948801024) whole_bank_bytes=Some(12183454632) whole_bank_short=Some(6234653608) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 11068967200 (10457867524 in device storage), state 673076992 (startup 253646592), graph pools 441410436 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 441410440, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12605257604 resident_bytes=Some(12009525276) resident_short=Some(6060724252) resident_limiting=Some(Allocation) resident_terms=weights 10934607256 (10933655448 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 541058048, target import 316891872, head import 0, component import 0, host 421802972, allocation 12431328248 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Compiling { completed: 0, total: 117 }"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "config": "qwen-gsq-iq3xxs-mag-dflash2",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf"
+  },
+  "model_bytes": 10094357632,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "qwen-gsq-iq3xxs-mag-dflash2",
+    "source": "qwen",
+    "context": 8704,
+    "method": "dflash2",
+    "draft": "ista/Qwen3.8-27B-DFlash2-Q8_0.gguf"
+  },
+  "started": "2026-12-04T12:53:24+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 2.8,
+    "available_gib": 11.21,
+    "compressor_gib": 0.58,
+    "free_gib": 9.12,
+    "swap_used_gib": 8.62
+  },
+  "error": "RuntimeError: runtime exited with 1",
+  "memory": {
+    "baseline": {
+      "wired": 1.73,
+      "compressor": 0.58,
+      "free": 9.13,
+      "swap_used": 8.62,
+      "anonymous": 3.08,
+      "file_backed": 0.95
+    },
+    "peak_proc_rss_gib": 2.37,
+    "peak_wired_gib": 3.12,
+    "peak_compressor_gib": 0.58,
+    "min_free_gib": 6.2,
+    "peak_swap_used_gib": 8.62,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 0.42,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 37.5,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 75,
+      "p50": 1.4,
+      "p99": 2.8,
+      "max": 2.8,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 1557,
+      "p50": 3.3,
+      "p99": 10.0,
+      "max": 16.2,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 38,
+      "p50": 2.4,
+      "p99": 8.0,
+      "max": 8.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {},
+    "foreign_cores": {
+      "max": 0.2,
+      "mean": 0.11
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": null,
+  "usable": false,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 0.71 s",
+    "2026-12-04T11:55:04.833369Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(11046731776) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(15616301246) resident_short=Some(4569569470) resident_limiting=Some(Allocation) resident_terms=weights 12337223600 (12336177584 in device storage), state 1542481072 (startup 568550576), graph pools 320092884 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 320092888, process 0, qualification 696190976, target import 675430400, head import 357580800, component import 0, host 1416503686, allocation 15616301246 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: execution planning in host-ram: 15616301246 bytes are required but 11046731776 are available"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

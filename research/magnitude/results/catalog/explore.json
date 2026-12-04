@@ -1,0 +1,474 @@
+[
+  {
+    "id": "hf:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+    "groupId": "qwen3.8-27b",
+    "displayName": "Qwen3.8 27B",
+    "variantLabel": "IQ2",
+    "description": "Large dense multimodal model with frontier-class agentic coding capability for its size.",
+    "releaseDate": "2026-08-13",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "https://huggingface.co/magnitudedev/Qwen3.8-27B-DFlash2-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "dense",
+      "totalParameters": 27000000000
+    },
+    "developer": {
+      "lab": "alibaba",
+      "name": "Alibaba",
+      "country": "CN"
+    },
+    "intelligence": 48,
+    "quant": {
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "path": "Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+      "revision": "d562806dbafae37109975e970aae91b43e73b440",
+      "name": "IQ2_S",
+      "projector": {
+        "path": "mmproj-Qwen3.8-27B-BF16.gguf",
+        "sizeBytes": 931146528
+      },
+      "downloadBytes": 10190657440
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "qwen35",
+        "quantization": "IQ3_XXS",
+        "quantizationName": "3-bit",
+        "storageBytes": 12247072288,
+        "maximumContextLength": 262144
+      },
+      "profile": {
+        "contextLength": 262144
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+        "commit": "ead2a051a43bf91e8982e00d2c060efb3b984cb5",
+        "path": "Qwen3.8-27B-DFlash2-Q8_0.gguf"
+      },
+      "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "sizeBytes": 2056414848
+    },
+    "legacyAliases": [
+      "qwen3.8-27b:gguf:iq2"
+    ]
+  },
+  {
+    "id": "hf:ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+    "groupId": "qwen3.8-27b",
+    "displayName": "Qwen3.8 27B",
+    "variantLabel": "IQ3",
+    "description": "Large dense multimodal model with frontier-class agentic coding capability for its size.",
+    "releaseDate": "2026-08-13",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "https://huggingface.co/magnitudedev/Qwen3.8-27B-DFlash2-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "dense",
+      "totalParameters": 27000000000
+    },
+    "developer": {
+      "lab": "alibaba",
+      "name": "Alibaba",
+      "country": "CN"
+    },
+    "intelligence": 48,
+    "quant": {
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "path": "Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+      "revision": "d562806dbafae37109975e970aae91b43e73b440",
+      "name": "IQ3_S",
+      "projector": {
+        "path": "mmproj-Qwen3.8-27B-BF16.gguf",
+        "sizeBytes": 931146528
+      },
+      "downloadBytes": 12702693312
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "qwen35",
+        "quantization": "IQ3_S - 3.4375 bpw",
+        "quantizationName": "3-bit",
+        "storageBytes": 14759108160,
+        "maximumContextLength": 262144
+      },
+      "profile": {
+        "contextLength": 262144
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+        "commit": "ead2a051a43bf91e8982e00d2c060efb3b984cb5",
+        "path": "Qwen3.8-27B-DFlash2-Q8_0.gguf"
+      },
+      "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "sizeBytes": 2056414848
+    },
+    "legacyAliases": [
+      "qwen3.8-27b:gguf:iq3"
+    ]
+  },
+  {
+    "id": "hf:unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+    "groupId": "qwen3.8-27b",
+    "displayName": "Qwen3.8 27B",
+    "variantLabel": "Q4",
+    "description": "Large dense multimodal model with frontier-class agentic coding capability for its size.",
+    "releaseDate": "2026-08-13",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "dense",
+      "totalParameters": 27000000000
+    },
+    "developer": {
+      "lab": "alibaba",
+      "name": "Alibaba",
+      "country": "CN"
+    },
+    "intelligence": 48,
+    "quant": {
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "path": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "revision": "4ca720788d1e01f1bff70c033e0d0028fd02e502",
+      "name": "UD-Q4_K_XL",
+      "projector": {
+        "path": "mmproj-BF16.gguf",
+        "sizeBytes": 931146432
+      },
+      "downloadBytes": 18490324576
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "qwen35",
+        "quantization": "Q5_K",
+        "quantizationName": "5-bit",
+        "storageBytes": 20546739424,
+        "maximumContextLength": 262144
+      },
+      "profile": {
+        "contextLength": 262144
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+        "commit": "ead2a051a43bf91e8982e00d2c060efb3b984cb5",
+        "path": "Qwen3.8-27B-DFlash2-Q8_0.gguf"
+      },
+      "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "sizeBytes": 2056414848
+    },
+    "legacyAliases": [
+      "qwen3.8-27b:gguf:q4"
+    ]
+  },
+  {
+    "id": "hf:unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K_XL.gguf",
+    "groupId": "qwen3.8-27b",
+    "displayName": "Qwen3.8 27B",
+    "variantLabel": "Q6",
+    "description": "Large dense multimodal model with frontier-class agentic coding capability for its size.",
+    "releaseDate": "2026-08-13",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "dense",
+      "totalParameters": 27000000000
+    },
+    "developer": {
+      "lab": "alibaba",
+      "name": "Alibaba",
+      "country": "CN"
+    },
+    "intelligence": 48,
+    "quant": {
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "path": "Qwen3.8-27B-UD-Q6_K_XL.gguf",
+      "revision": "4ca720788d1e01f1bff70c033e0d0028fd02e502",
+      "name": "UD-Q6_K_XL",
+      "projector": {
+        "path": "mmproj-BF16.gguf",
+        "sizeBytes": 931146432
+      },
+      "downloadBytes": 26230208096
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "qwen35",
+        "quantization": "Q6_K",
+        "quantizationName": "6-bit",
+        "storageBytes": 28286622944,
+        "maximumContextLength": 262144
+      },
+      "profile": {
+        "contextLength": 262144
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+        "commit": "ead2a051a43bf91e8982e00d2c060efb3b984cb5",
+        "path": "Qwen3.8-27B-DFlash2-Q8_0.gguf"
+      },
+      "repository": "magnitudedev/Qwen3.8-27B-DFlash2-GGUF",
+      "sizeBytes": 2056414848
+    },
+    "legacyAliases": [
+      "qwen3.8-27b:gguf:q6"
+    ]
+  },
+  {
+    "id": "hf:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+    "groupId": "inkling-2-mini",
+    "displayName": "Inkling 2 Mini",
+    "variantLabel": "Q2",
+    "description": "Compact multimodal MoE model with looped core layers, block attention residuals, and low active compute.",
+    "releaseDate": "2026-11-20",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "https://huggingface.co/magnitudedev/Inkling-2-Mini-DFlash2-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "mixtureOfExperts",
+      "totalParameters": 26400000000,
+      "activeParameters": 5400000000
+    },
+    "developer": {
+      "lab": "thinkingmachines",
+      "name": "Thinking Machines Lab",
+      "country": "US"
+    },
+    "intelligence": 33,
+    "quant": {
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "path": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+      "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+      "name": "Q2_K_XL",
+      "projector": {
+        "path": "mmproj-Inkling-2-Mini-BF16.gguf",
+        "sizeBytes": 641806176
+      },
+      "downloadBytes": 10434322400
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "inkling2_loop",
+        "quantization": "IQ4_NL",
+        "quantizationName": "4-bit",
+        "storageBytes": 11424399328,
+        "maximumContextLength": 1048576
+      },
+      "profile": {
+        "contextLength": 1048576
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+        "commit": "4f46d7792b40671c19cb464f9f0aa34606371823",
+        "path": "Inkling-2-Mini-DFlash2-BF16.gguf"
+      },
+      "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+      "sizeBytes": 990076928
+    },
+    "legacyAliases": [
+      "inkling-2-mini:gguf:q2"
+    ]
+  },
+  {
+    "id": "hf:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+    "groupId": "inkling-2-mini",
+    "displayName": "Inkling 2 Mini",
+    "variantLabel": "IQ3",
+    "description": "Compact multimodal MoE model with looped core layers, block attention residuals, and low active compute.",
+    "releaseDate": "2026-11-20",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "https://huggingface.co/magnitudedev/Inkling-2-Mini-DFlash2-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "mixtureOfExperts",
+      "totalParameters": 26400000000,
+      "activeParameters": 5400000000
+    },
+    "developer": {
+      "lab": "thinkingmachines",
+      "name": "Thinking Machines Lab",
+      "country": "US"
+    },
+    "intelligence": 33,
+    "quant": {
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "path": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+      "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+      "name": "IQ3_S",
+      "projector": {
+        "path": "mmproj-Inkling-2-Mini-BF16.gguf",
+        "sizeBytes": 641806176
+      },
+      "downloadBytes": 12067065824
+    },
+    "quantizationAware": false,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "inkling2_loop",
+        "quantization": "IQ4_NL",
+        "quantizationName": "4-bit",
+        "storageBytes": 13057142752,
+        "maximumContextLength": 1048576
+      },
+      "profile": {
+        "contextLength": 1048576
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+        "commit": "4f46d7792b40671c19cb464f9f0aa34606371823",
+        "path": "Inkling-2-Mini-DFlash2-BF16.gguf"
+      },
+      "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+      "sizeBytes": 990076928
+    },
+    "legacyAliases": [
+      "inkling-2-mini:gguf:iq3"
+    ]
+  },
+  {
+    "id": "hf:magnitudedev/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf",
+    "groupId": "inkling-2-mini",
+    "displayName": "Inkling 2 Mini",
+    "variantLabel": "NVFP4 QAT",
+    "description": "Compact multimodal MoE model with looped core layers, block attention residuals, and low active compute.",
+    "releaseDate": "2026-11-20",
+    "license": "apache-2.0",
+    "sourceUrls": [
+      "https://huggingface.co/magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+      "https://huggingface.co/magnitudedev/Inkling-2-Mini-GGUF"
+    ],
+    "parameterization": {
+      "architecture": "mixtureOfExperts",
+      "totalParameters": 26400000000,
+      "activeParameters": 5400000000
+    },
+    "developer": {
+      "lab": "thinkingmachines",
+      "name": "Thinking Machines Lab",
+      "country": "US"
+    },
+    "intelligence": 33,
+    "quant": {
+      "repository": "magnitudedev/Inkling-2-Mini-GGUF",
+      "path": "Inkling-2-Mini-NVFP4.gguf",
+      "revision": "8cba23b1a0854924e711de3192001c9cf1976f6a",
+      "name": "NVFP4",
+      "projector": {
+        "path": "mmproj-Inkling-2-Mini-BF16.gguf",
+        "sizeBytes": 637063168
+      },
+      "downloadBytes": 19539206144
+    },
+    "quantizationAware": true,
+    "desired": {
+      "metadata": {
+        "format": "gguf",
+        "architecture": "inkling2",
+        "quantization": "NVFP4",
+        "quantizationName": "4-bit",
+        "storageBytes": 20529283072,
+        "maximumContextLength": 1048576
+      },
+      "profile": {
+        "contextLength": 1048576
+      },
+      "speculativeMethod": {
+        "_tag": "DFlash2"
+      }
+    },
+    "drafter": {
+      "method": {
+        "_tag": "DFlash2"
+      },
+      "reference": {
+        "_tag": "HuggingFace",
+        "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+        "commit": "4f46d7792b40671c19cb464f9f0aa34606371823",
+        "path": "Inkling-2-Mini-DFlash2-BF16.gguf"
+      },
+      "repository": "magnitudedev/Inkling-2-Mini-DFlash2-GGUF",
+      "sizeBytes": 990076928
+    },
+    "legacyAliases": [
+      "inkling-2-mini:gguf:nvfp4"
+    ]
+  }
+]

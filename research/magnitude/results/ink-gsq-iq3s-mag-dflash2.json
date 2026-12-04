@@ -1,0 +1,168 @@
+{
+  "config": "ink-gsq-iq3s-mag-dflash2",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
+  },
+  "model_bytes": 11425259648,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-gsq-iq3s-mag-dflash2",
+    "source": "inkling",
+    "context": 8704,
+    "method": "dflash2",
+    "draft": "ista/Inkling-2-Mini-DFlash2-BF16.gguf"
+  },
+  "started": "2026-12-04T08:11:32+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 4.6,
+    "available_gib": 8.4,
+    "compressor_gib": 1.63,
+    "free_gib": 4.74,
+    "swap_used_gib": 9.84
+  },
+  "load_s": 257.17,
+  "cmdline": "~/mf-bench/magnitude/bin/magnitude-engine --model ~/mf-bench/models/ista/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf --no-projector --port 8090 --cache-dir ~/mf-bench/magnitude/cache/ink-gsq-iq3s-mag-dflash2/kernels --tuning-trace ~/checkouts/magnitude-bench/research/magnitude/results/ink-gsq-iq3s-mag-dflash2.tuning.json --telemetry http://127.0.0.1:9/v1/traces --method dflash2 --context-tokens 8704 --draft ~/mf-bench/models/ista/Inkling-2-Mini-DFlash2-BF16.gguf",
+  "req_8k_cold": {
+    "wall_s": 651.96,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 25.98,
+    "prompt_s": 308.48,
+    "ttft_s": 308.5,
+    "gen_n": 256,
+    "gen_tps": 0.74,
+    "draft_n": 300,
+    "draft_n_accepted": 151,
+    "sample": "The user has pasted a large document about Android build instructions and Auto-Parser Architecture. There's no explicit question. This looks like a document/context dump. Possibly they want a summary, or they want me to continue/complete the truncated text? The text ends mid-sentence: \"Whitespace-on"
+  },
+  "error": "RuntimeError: HTTP 400: {\"error\":{\"message\":\"the request's context needs 671088640 bytes of memory, past the 641688929 the loaded model can give it\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":\"context_exceeds_memory\"}}",
+  "memory": {
+    "baseline": {
+      "wired": 1.71,
+      "compressor": 1.63,
+      "free": 4.43,
+      "swap_used": 9.84,
+      "anonymous": 6.43,
+      "file_backed": 1.27
+    },
+    "peak_proc_rss_gib": 7.38,
+    "peak_wired_gib": 8.88,
+    "peak_compressor_gib": 4.65,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 9.84,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.02,
+    "pageins_gib": 2.39,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 911.9,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 666.6
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 1803,
+      "p50": 1.4,
+      "p99": 2.9,
+      "max": 13.9,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 37467,
+      "p50": 3.6,
+      "p99": 10.0,
+      "max": 222.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 906,
+      "p50": 2.6,
+      "p99": 8.5,
+      "max": 42.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "MTLCompilerService": 0.82,
+      "duetexpertd": 0.85
+    },
+    "foreign_cores": {
+      "max": 1.48,
+      "mean": 0.19
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 0.74,
+  "usable": false,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 1.04 s",
+    "2026-12-04T07:13:12.836745Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4517904384) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(14012409924) resident_short=Some(9494505540) resident_limiting=Some(Allocation) resident_terms=weights 11764077944 (11763126136 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 541058048, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 14625294577 graph_pricing=Measured(None) form=None",
+    "2026-12-04T07:13:19.212005Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4583292928) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(14012409924) resident_short=Some(9429116996) resident_limiting=Some(Allocation) resident_terms=weights 11764077944 (11763126136 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 541058048, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 14625294577 graph_pricing=Measured(None) form=None",
+    "2026-12-04T07:15:16.762983Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4136419328) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(14012409924) resident_short=Some(9875990596) resident_limiting=Some(Allocation) resident_terms=weights 11764077944 (11763126136 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 541058048, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 14625294577 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T07:15:17.436250Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(3999219712) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(14012409924) resident_short=Some(10013190212) resident_limiting=Some(Allocation) resident_terms=weights 11764077944 (11763126136 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 541058048, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 14625294577 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Compiling { completed: 0, total: 142 }",
+    "magnitude-engine: load Tuning { completed: 3863, total: 60000, work: None, measured_configurations: 0, formed_programs: 0 }",
+    "magnitude-engine: load Compiling { completed: 0, total: 1 }",
+    "magnitude-engine: load Tuning { completed: 60000, total: 60000, work: None, measured_configurations: 169, formed_programs: 1153 }",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T07:16:30.765552Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(7408762879) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(14012409924) resident_short=Some(6603647045) resident_limiting=Some(Allocation) resident_terms=weights 11764077944 (11763126136 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 541058048, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 14625294577 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Initializing",
+    "magnitude-engine: load ImportingWeights { completed_bytes: 0, total_bytes: 3108138304 }",
+    "magnitude-engine: load Finalizing",
+    "magnitude-engine: worker readiness in 255.91 s",
+    "magnitude-engine: model=Inkling-2-Mini-GSQ-RCO-IQ3_S path=native backend=metal context=8704 vocabulary=201024",
+    "magnitude-engine: serving http://127.0.0.1:8090/v1/chat/completions",
+    "magnitude-engine: load to serving in 256.95 s",
+    "2026-12-04T07:16:55.185559Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:16:55.185597Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:16:55.186115Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:16:55.186336Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:16:55.186862Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:16:55.186909Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=687870405 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6990471143 dev_budget=7717478373 host_free=687870405 host_bank_cache=0",
+    "2026-12-04T07:17:42.889494Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=834011134 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=7064213976 dev_budget=7898225110 host_free=834011134 host_bank_cache=0",
+    "2026-12-04T07:17:42.889584Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=834011134 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=7064213976 dev_budget=7898225110 host_free=834011134 host_bank_cache=0",
+    "2026-12-04T07:17:42.897242Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=728798154 dev_bank_cache=0 dev_spare_cache=83886080 dev_graph_cache=0 dev_allocated=7169426956 dev_budget=7898225110 host_free=728798154 host_bank_cache=0",
+    "2026-12-04T07:17:42.897268Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=728798154 dev_bank_cache=0 dev_spare_cache=83886080 dev_graph_cache=0 dev_allocated=7169426956 dev_budget=7898225110 host_free=728798154 host_bank_cache=0",
+    "2026-12-04T07:18:26.268601Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=905265150 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=7247313390 dev_budget=8152578540 host_free=905265150 host_bank_cache=0",
+    "2026-12-04T07:18:26.322947Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=647717038 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7504861502 dev_budget=8152578540 host_free=647717038 host_bank_cache=0",
+    "2026-12-04T07:19:11.787525Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=534560766 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7436441918 dev_budget=7971002684 host_free=534560766 host_bank_cache=0",
+    "2026-12-04T07:19:11.787606Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=534560766 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7436441918 dev_budget=7971002684 host_free=534560766 host_bank_cache=0",
+    "2026-12-04T07:19:57.984205Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=657719294 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7436441918 dev_budget=8094161212 host_free=657719294 host_bank_cache=0",
+    "2026-12-04T07:19:57.984306Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=657719294 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7436441918 dev_budget=8094161212 host_free=657719294 host_bank_cache=0",
+    "2026-12-04T07:20:43.577498Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=706936830 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7509594927 dev_budget=8216531757 host_free=706936830 host_bank_cache=0",
+    "2026-12-04T07:20:43.578815Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1060345000 on_host=0 dev_free=706936830 dev_bank_cache=0 dev_spare_cache=167772160 dev_graph_cache=0 dev_allocated=7509594927 dev_budget=8216531757 host_free=706936830 host_bank_cache=0",
+    "2026-12-04T07:27:47.078368Z ERROR serving.chat_completions{completion.id=\"chatcmpl-icn-2\" model.id=\"Inkling-2-Mini-GSQ-RCO-IQ3_S\"}: magnitude_serving::chat: error=ApiError { status: 400, body: ApiErrorBody { message: \"the request's context needs 671088640 bytes of memory, past the 641688929 the loaded model can give it\", type: \"invalid_request_error\", param: Some(\"messages\"), code: \"context_exceeds_memory\", retryable: false } }"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "config": "ink-mag-nvfp4-mag-plain",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-NVFP4.gguf"
+  },
+  "model_bytes": 18902142976,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-mag-nvfp4-mag-plain",
+    "source": "inkling",
+    "context": 8704,
+    "method": "plain"
+  },
+  "started": "2026-12-04T06:44:58+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 185.5,
+    "cpu_percent": 5.4,
+    "available_gib": 8.6,
+    "compressor_gib": 1.13,
+    "free_gib": 4.8,
+    "swap_used_gib": 10.51
+  },
+  "load_s": 212.75,
+  "cmdline": "~/mf-bench/magnitude/bin/magnitude-engine --model ~/mf-bench/models/ista/Inkling-2-Mini-NVFP4.gguf --no-projector --port 8090 --cache-dir ~/mf-bench/magnitude/cache/ink-mag-nvfp4-mag-plain/kernels --tuning-trace ~/checkouts/magnitude-bench/research/magnitude/results/ink-mag-nvfp4-mag-plain.tuning.json --telemetry http://127.0.0.1:9/v1/traces --method plain --context-tokens 8704",
+  "req_8k_cold": {
+    "wall_s": 672.38,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 29.81,
+    "prompt_s": 268.91,
+    "ttft_s": 268.92,
+    "gen_n": 256,
+    "gen_tps": 0.63,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user has pasted a large document containing two sections: Android build instructions and Auto-Parser Architecture. There's no explicit question. This looks like a document that might be a prompt-injection-ish or just a document to summarize/explain. The user hasn't asked anything. I should respo"
+  },
+  "req_8k_cached": {
+    "wall_s": 662.33,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 29.28,
+    "prompt_s": 273.7,
+    "ttft_s": 273.72,
+    "gen_n": 256,
+    "gen_tps": 0.66,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user has pasted a large document that appears to be documentation from llama.cpp \u2014 specifically the Android build section and the Auto-Parser Architecture section. The document appears to be cut off mid-sentence at the end: \"Whitespace-only reasoning content (e\" \u2014 it's truncated.\n\nThere's no exp"
+  },
+  "req_short": {
+    "wall_s": 229.12,
+    "prompt_n": 84,
+    "cached_n": 0,
+    "prompt_tps": 1.92,
+    "prompt_s": 43.73,
+    "ttft_s": 43.73,
+    "gen_n": 128,
+    "gen_tps": 0.69,
+    "draft_n": null,
+    "draft_n_accepted": null,
+    "sample": "The user pasted what looks like a partial documentation snippet about building a GUI binding using Android Studio, importing `examples/llama.android`, Gradle sync/build, and mentions \"This Android binding supports hardware acce...\" \u2014 it's cut off. They likely want me to continue/complete the documen"
+  },
+  "engine_health": {
+    "model": "Inkling-2-Mini-NVFP4",
+    "context_tokens": 8704,
+    "vocabulary": 201024,
+    "drafting": {
+      "method": "plain",
+      "proposals": 0,
+      "policy": null
+    },
+    "ready": true
+  },
+  "engine_memory": {
+    "census": {
+      "stores": [
+        {
+          "store": "HostRam",
+          "model_bytes": 5580194820,
+          "context_bytes": 253673472,
+          "compute_bytes": 609391174,
+          "auxiliary_bytes": 0
+        }
+      ],
+      "serving": {
+        "group_places": 1,
+        "group_capacity": 17,
+        "experts": {
+          "experts": 128,
+          "slots": 19,
+          "floor": 19,
+          "ceiling": 75,
+          "stores": [
+            [
+              "HostRam",
+              2872610416
+            ]
+          ],
+          "host": null,
+          "cover": {
+            "begun": 1,
+            "reading": false
+          },
+          "disk_bytes": 12912887808,
+          "tables": [],
+          "last_resize": {
+            "Shrank": {
+              "to": 19,
+              "by": 2,
+              "at_unix_ms": 1796364888209
+            }
+          }
+        }
+      }
+    },
+    "stores": [
+      {
+        "store": "HostRam",
+        "headroom_bytes": 1607499776
+      }
+    ]
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.97,
+      "compressor": 1.12,
+      "free": 4.82,
+      "swap_used": 10.51,
+      "anonymous": 6.15,
+      "file_backed": 1.39
+    },
+    "peak_proc_rss_gib": 7.5,
+    "peak_wired_gib": 9.72,
+    "peak_compressor_gib": 4.32,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 10.66,
+    "swapouts_gib": 0.25,
+    "pageouts_gib": 0.04,
+    "pageins_gib": 7.2,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 1779.4,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 39.9
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 3526,
+      "p50": 1.3,
+      "p99": 3.8,
+      "max": 28.2,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 76264,
+      "p50": 2.8,
+      "p99": 9.9,
+      "max": 31.4,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 1769,
+      "p50": 2.6,
+      "p99": 8.3,
+      "max": 75.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "0.12.0": 1.28
+    },
+    "foreign_procs_over_quarter_core": {
+      "MTLCompilerService": 0.81,
+      "Ollama": 0.48,
+      "duetexpertd": 0.63,
+      "corespotlightd": 0.55,
+      "deleted": 0.31,
+      "bun": 0.9,
+      "0.12.0": 0.75,
+      "tern": 0.41
+    },
+    "foreign_cores": {
+      "max": 1.66,
+      "mean": 0.26
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 0.65,
+  "usable": false,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 1.13 s",
+    "2026-12-04T05:48:40.047847Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5071831040) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(19798229852) resident_short=Some(14726398812) resident_limiting=Some(Allocation) resident_terms=weights 18220874968 (18219923160 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 1128620032, target import 921867264, head import 0, component import 0, host 296613972, allocation 20094843824 graph_pricing=Measured(None) form=None",
+    "2026-12-04T05:48:46.498083Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4964892672) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(19798229852) resident_short=Some(14833337180) resident_limiting=Some(Allocation) resident_terms=weights 18220874968 (18219923160 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 1128620032, target import 921867264, head import 0, component import 0, host 296613972, allocation 20094843824 graph_pricing=Measured(None) form=None",
+    "2026-12-04T05:50:26.906773Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4622925824) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(19798229852) resident_short=Some(15175304028) resident_limiting=Some(Allocation) resident_terms=weights 18220874968 (18219923160 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 1128620032, target import 921867264, head import 0, component import 0, host 296613972, allocation 20094843824 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T05:50:28.070819Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(4629692416) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(19798229852) resident_short=Some(15168537436) resident_limiting=Some(Allocation) resident_terms=weights 18220874968 (18219923160 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 1128620032, target import 921867264, head import 0, component import 0, host 296613972, allocation 20094843824 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Compiling { completed: 0, total: 55 }",
+    "magnitude-engine: load Tuning { completed: 829, total: 60000, work: None, measured_configurations: 0, formed_programs: 0 }",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T05:51:08.343043Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(8481062911) whole_bank_bytes=None whole_bank_short=None whole_bank_limiting=None whole_bank_terms=none resident_bytes=Some(19798229852) resident_short=Some(11317166941) resident_limiting=Some(Allocation) resident_terms=weights 18220874968 (18219923160 in device storage), state 673076992 (startup 253646592), graph pools 401841024 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 401841028, process 0, qualification 1128620032, target import 921867264, head import 0, component import 0, host 296613972, allocation 20094843824 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Initializing",
+    "magnitude-engine: load ImportingWeights { completed_bytes: 0, total_bytes: 4816029184 }",
+    "magnitude-engine: load Finalizing",
+    "magnitude-engine: worker readiness in 211.51 s",
+    "magnitude-engine: model=Inkling-2-Mini-NVFP4 path=native backend=metal context=8704 vocabulary=201024",
+    "magnitude-engine: serving http://127.0.0.1:8090/v1/chat/completions",
+    "magnitude-engine: load to serving in 212.65 s"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

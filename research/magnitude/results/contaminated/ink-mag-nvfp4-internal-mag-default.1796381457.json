@@ -1,0 +1,117 @@
+{
+  "config": "ink-mag-nvfp4-internal-mag-default",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-NVFP4.gguf"
+  },
+  "model_bytes": 18902142976,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-mag-nvfp4-internal-mag-default",
+    "source": "inkling",
+    "context": null,
+    "method": "auto",
+    "draft": "ista/Inkling-2-Mini-DFlash2-BF16.gguf"
+  },
+  "started": "2026-12-04T11:06:13+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 2653.9,
+    "cpu_percent": 6.0,
+    "available_gib": 9.25,
+    "compressor_gib": 0.45,
+    "free_gib": 5.3,
+    "swap_used_gib": 8.82
+  },
+  "error": "RuntimeError: runtime exited with -9",
+  "memory": {
+    "baseline": {
+      "wired": 1.75,
+      "compressor": 0.45,
+      "free": 5.2,
+      "swap_used": 8.82,
+      "anonymous": 5.33,
+      "file_backed": 2.74
+    },
+    "peak_proc_rss_gib": 2.12,
+    "peak_wired_gib": 2.99,
+    "peak_compressor_gib": 0.48,
+    "min_free_gib": 0.32,
+    "peak_swap_used_gib": 8.81,
+    "swapouts_gib": 0.0,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 0.33,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 28.8,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 58,
+      "p50": 0.9,
+      "p99": 9.3,
+      "max": 9.3,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 1181,
+      "p50": 3.9,
+      "p99": 10.1,
+      "max": 21.7,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 29,
+      "p50": 3.3,
+      "p99": 14.3,
+      "max": 14.3,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {
+      "python3.13": 1.51
+    },
+    "foreign_procs_over_quarter_core": {
+      "python3.13": 1.46
+    },
+    "foreign_cores": {
+      "max": 3.99,
+      "mean": 2.73
+    }
+  },
+  "contaminated": "other processes used 4.0 cores at t=26s in phase load",
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": null,
+  "usable": false,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 0.79 s"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

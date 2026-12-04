@@ -1,0 +1,289 @@
+{
+  "config": "ink-gsq-q2kxl-internal-mag-dflash2",
+  "runtime": "magnitude",
+  "runtime_version": "magnitude-engine 0.3.15 @910072b1 (source build; harness + mf-score.patch)",
+  "model": {
+    "file": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf"
+  },
+  "model_bytes": 9792516224,
+  "ctx": 8704,
+  "prompt_tokens_target": 8000,
+  "gen_tokens": 256,
+  "iogpu_wired_limit_mb": 0,
+  "settings": {
+    "label": "ink-gsq-q2kxl-internal-mag-dflash2",
+    "source": "inkling",
+    "context": 8704,
+    "method": "dflash2",
+    "draft": "ista/Inkling-2-Mini-DFlash2-BF16.gguf"
+  },
+  "started": "2026-12-04T07:31:31+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 300
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 20,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 3,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 3.7,
+    "available_gib": 8.13,
+    "compressor_gib": 2.53,
+    "free_gib": 4.98,
+    "swap_used_gib": 9.54
+  },
+  "load_s": 243.53,
+  "cmdline": "~/mf-bench/magnitude/bin/magnitude-engine --model ~/mf-bench/models/internal/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf --no-projector --port 8090 --cache-dir ~/mf-bench/magnitude/cache/ink-gsq-q2kxl-internal-mag-dflash2/kernels --tuning-trace ~/checkouts/magnitude-bench/research/magnitude/results/ink-gsq-q2kxl-internal-mag-dflash2.tuning.json --telemetry http://127.0.0.1:9/v1/traces --method dflash2 --context-tokens 8704 --draft ~/mf-bench/models/ista/Inkling-2-Mini-DFlash2-BF16.gguf",
+  "req_8k_cold": {
+    "wall_s": 125.35,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 90.32,
+    "prompt_s": 88.74,
+    "ttft_s": 88.77,
+    "gen_n": 256,
+    "gen_tps": 6.97,
+    "draft_n": 305,
+    "draft_n_accepted": 146,
+    "sample": "The user pasted a large document with two sections: Android build instructions and Auto-Parser Architecture. There's no explicit question. Likely they want a summary, or maybe they want me to explain/analyze. The prompt is just the content. I should respond helpfully \u2014 perhaps summarize the document"
+  },
+  "req_8k_cached": {
+    "wall_s": 112.18,
+    "prompt_n": 8015,
+    "cached_n": 0,
+    "prompt_tps": 96.56,
+    "prompt_s": 83.01,
+    "ttft_s": 83.02,
+    "gen_n": 256,
+    "gen_tps": 8.8,
+    "draft_n": 265,
+    "draft_n_accepted": 138,
+    "sample": "The user pasted a large document that appears to be a README/documentation for llama.cpp, including Android build instructions and Auto-Parser Architecture. There's no explicit question. The user likely wants me to summarize, explain, or analyze this content. Since there's no explicit request, I sho"
+  },
+  "req_short": {
+    "wall_s": 20.51,
+    "prompt_n": 84,
+    "cached_n": 0,
+    "prompt_tps": 17.03,
+    "prompt_s": 4.93,
+    "ttft_s": 4.93,
+    "gen_n": 128,
+    "gen_tps": 8.16,
+    "draft_n": 146,
+    "draft_n_accepted": 74,
+    "sample": "The user pasted a fragment of documentation: \"# Android ## Build GUI binding using Android Studio Import the examples/llama.android directory into Android Studio, then perform a Gradle sync and build the project. ![Project imported into Android Studio](./android/imported-into-android-studio.jpg) Thi"
+  },
+  "engine_health": {
+    "model": "Inkling-2-Mini-GSQ-RCO-Q2_K_XL",
+    "context_tokens": 8704,
+    "vocabulary": 201024,
+    "drafting": {
+      "method": "dflash2",
+      "proposals": 7,
+      "policy": "Adaptive"
+    },
+    "ready": true
+  },
+  "engine_memory": {
+    "census": {
+      "stores": [
+        {
+          "store": "HostRam",
+          "model_bytes": 4875288500,
+          "context_bytes": 337772544,
+          "compute_bytes": 636889619,
+          "auxiliary_bytes": 600679779
+        }
+      ],
+      "serving": {
+        "group_places": 1,
+        "group_capacity": 17,
+        "experts": {
+          "experts": 128,
+          "slots": 25,
+          "floor": 25,
+          "ceiling": 128,
+          "stores": [
+            [
+              "HostRam",
+              3340750040
+            ]
+          ],
+          "host": null,
+          "cover": {
+            "begun": 1,
+            "reading": false
+          },
+          "disk_bytes": 4848947712,
+          "tables": [],
+          "last_resize": null
+        }
+      }
+    },
+    "stores": [
+      {
+        "store": "HostRam",
+        "headroom_bytes": 1181417472
+      }
+    ]
+  },
+  "memory": {
+    "baseline": {
+      "wired": 1.73,
+      "compressor": 2.53,
+      "free": 4.97,
+      "swap_used": 9.54,
+      "anonymous": 4.48,
+      "file_backed": 1.76
+    },
+    "peak_proc_rss_gib": 7.14,
+    "peak_wired_gib": 8.63,
+    "peak_compressor_gib": 5.06,
+    "min_free_gib": 0.01,
+    "peak_swap_used_gib": 9.69,
+    "swapouts_gib": 0.15,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 2.56,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 504.5,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 271.6
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 998,
+      "p50": 1.5,
+      "p99": 2.7,
+      "max": 17.7,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 20808,
+      "p50": 3.4,
+      "p99": 10.0,
+      "max": 39.0,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 501,
+      "p50": 2.7,
+      "p99": 19.5,
+      "max": 119.0,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "MTLCompilerService": 0.42,
+      "deleted": 0.33
+    },
+    "foreign_cores": {
+      "max": 0.68,
+      "mean": 0.21
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "gen_tps_at_8k": 7.88,
+  "usable": true,
+  "log_excerpt": [
+    "magnitude-engine: host resolution in 0.64 s",
+    "2026-12-04T06:33:12.521851Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5625610240) whole_bank_bytes=Some(12916772936) whole_bank_short=Some(7291162696) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 10628871544 (8893161564 in device storage), state 968217424 (startup 339071824), graph pools 1319683964 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 1319683968, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 13529657589 resident_bytes=Some(12308491556) resident_short=Some(6682881316) resident_limiting=Some(Allocation) resident_terms=weights 10060159576 (10059207768 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 12921376209 graph_pricing=Measured(None) form=None",
+    "2026-12-04T06:33:18.793179Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5486231552) whole_bank_bytes=Some(12916772936) whole_bank_short=Some(7430541384) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 10628871544 (8893161564 in device storage), state 968217424 (startup 339071824), graph pools 1319683964 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 1319683968, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 13529657589 resident_bytes=Some(12308491556) resident_short=Some(6822260004) resident_limiting=Some(Allocation) resident_terms=weights 10060159576 (10059207768 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 12921376209 graph_pricing=Measured(None) form=None",
+    "2026-12-04T06:35:09.195210Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5224513536) whole_bank_bytes=Some(12916772936) whole_bank_short=Some(7692259400) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 10628871544 (8893161564 in device storage), state 968217424 (startup 339071824), graph pools 1319683964 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 1319683968, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 13529657589 resident_bytes=Some(12308491556) resident_short=Some(7083978020) resident_limiting=Some(Allocation) resident_terms=weights 10060159576 (10059207768 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 12921376209 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T06:35:09.856193Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(5159469056) whole_bank_bytes=Some(12916772936) whole_bank_short=Some(7757303880) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 10628871544 (8893161564 in device storage), state 968217424 (startup 339071824), graph pools 1319683964 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 1319683968, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 13529657589 resident_bytes=Some(12308491556) resident_short=Some(7149022500) resident_limiting=Some(Allocation) resident_terms=weights 10060159576 (10059207768 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 12921376209 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Compiling { completed: 0, total: 141 }",
+    "magnitude-engine: load Tuning { completed: 3758, total: 60000, work: None, measured_configurations: 0, formed_programs: 0 }",
+    "magnitude-engine: load Preparing",
+    "2026-12-04T06:36:22.177988Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(7790231551) whole_bank_bytes=Some(12916772936) whole_bank_short=Some(5126541385) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 10628871544 (8893161564 in device storage), state 968217424 (startup 339071824), graph pools 1319683964 at 17 chain places, recorded graphs 0 device and 0 upload, prepared 1319683968, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 13529657589 resident_bytes=Some(12308491556) resident_short=Some(4518260005) resident_limiting=Some(Allocation) resident_terms=weights 10060159576 (10059207768 in device storage), state 968217424 (startup 339071824), graph pools 1280114552 at 1 chain places, recorded graphs 0 device and 0 upload, prepared 1280114556, process 0, qualification 518398976, target import 316891872, head import 129637584, component import 0, host 612884653, allocation 12921376209 graph_pricing=Measured(None) form=None",
+    "magnitude-engine: load Initializing",
+    "magnitude-engine: load ImportingWeights { completed_bytes: 0, total_bytes: 2717979168 }",
+    "magnitude-engine: load Finalizing",
+    "magnitude-engine: worker readiness in 242.75 s",
+    "magnitude-engine: model=Inkling-2-Mini-GSQ-RCO-Q2_K_XL path=native backend=metal context=8704 vocabulary=201024",
+    "magnitude-engine: serving http://127.0.0.1:8090/v1/chat/completions",
+    "magnitude-engine: load to serving in 243.39 s",
+    "2026-12-04T06:36:41.057529Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:41.057565Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:41.057608Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:41.057772Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:41.057796Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:41.057814Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=635976755 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6784048949 dev_budget=7459151667 host_free=635976755 host_bank_cache=0",
+    "2026-12-04T06:36:50.428200Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:50.429199Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:50.429223Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:50.429306Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:50.429325Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:50.429341Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=520552446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6857791782 dev_budget=7378344228 host_free=520552446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227410Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227454Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227473Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227543Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227560Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:36:58.227575Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=2 on_device=761621556 on_host=0 dev_free=508264446 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6862525207 dev_budget=7370789653 host_free=508264446 host_bank_cache=0",
+    "2026-12-04T06:37:06.085846Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=762986494 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6867258632 dev_budget=7630245126 host_free=762986494 host_bank_cache=0",
+    "2026-12-04T06:37:06.086681Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=762986494 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6867258632 dev_budget=7630245126 host_free=762986494 host_bank_cache=0",
+    "2026-12-04T06:37:06.113188Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=615830474 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7630245126 host_free=615830474 host_bank_cache=0",
+    "2026-12-04T06:37:06.113277Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=615830474 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7630245126 host_free=615830474 host_bank_cache=0",
+    "2026-12-04T06:37:15.394372Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=636010494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7650425146 host_free=636010494 host_bank_cache=0",
+    "2026-12-04T06:37:15.395026Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=636010494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7650425146 host_free=636010494 host_bank_cache=0",
+    "2026-12-04T06:37:15.395141Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=636010494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7650425146 host_free=636010494 host_bank_cache=0",
+    "2026-12-04T06:37:15.395160Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=636010494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7650425146 host_free=636010494 host_bank_cache=0",
+    "2026-12-04T06:37:24.740652Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=808943614 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7823358266 host_free=808943614 host_bank_cache=0",
+    "2026-12-04T06:37:24.740698Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=808943614 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7823358266 host_free=808943614 host_bank_cache=0",
+    "2026-12-04T06:37:24.740766Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=808943614 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7823358266 host_free=808943614 host_bank_cache=0",
+    "2026-12-04T06:37:24.740783Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=808943614 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7823358266 host_free=808943614 host_bank_cache=0",
+    "2026-12-04T06:37:34.289075Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=775028734 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7789443386 host_free=775028734 host_bank_cache=0",
+    "2026-12-04T06:37:34.289565Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=775028734 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7789443386 host_free=775028734 host_bank_cache=0",
+    "2026-12-04T06:37:34.289630Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=775028734 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7789443386 host_free=775028734 host_bank_cache=0",
+    "2026-12-04T06:37:34.289648Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=775028734 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7789443386 host_free=775028734 host_bank_cache=0",
+    "2026-12-04T06:37:43.792138Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=861569022 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7875983674 host_free=861569022 host_bank_cache=0",
+    "2026-12-04T06:37:43.792183Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=861569022 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7875983674 host_free=861569022 host_bank_cache=0",
+    "2026-12-04T06:37:43.792252Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=861569022 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7875983674 host_free=861569022 host_bank_cache=0",
+    "2026-12-04T06:37:43.792271Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=861569022 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7014414652 dev_budget=7875983674 host_free=861569022 host_bank_cache=0",
+    "2026-12-04T06:37:53.370973Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=887160830 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7019148077 dev_budget=7906308907 host_free=887160830 host_bank_cache=0",
+    "2026-12-04T06:37:53.371624Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=887160830 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7019148077 dev_budget=7906308907 host_free=887160830 host_bank_cache=0",
+    "2026-12-04T06:38:48.596887Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1072204004 on_host=0 dev_free=817633948 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6881583638 dev_budget=7699217586 host_free=817633948 host_bank_cache=0",
+    "2026-12-04T06:38:48.596927Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=893319820 on_host=0 dev_free=817633948 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=6881583638 dev_budget=7699217586 host_free=817633948 host_bank_cache=0",
+    "2026-12-04T06:38:48.600871Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=712420968 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6944853578 dev_budget=7699217586 host_free=712420968 host_bank_cache=0",
+    "2026-12-04T06:38:48.600897Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=712420968 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=6944853578 dev_budget=7699217586 host_free=712420968 host_bank_cache=0",
+    "2026-12-04T06:38:57.847780Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=625688574 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=7030378058 dev_budget=7698009672 host_free=625688574 host_bank_cache=0",
+    "2026-12-04T06:38:57.848314Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=625688574 dev_bank_cache=0 dev_spare_cache=41943040 dev_graph_cache=0 dev_allocated=7030378058 dev_budget=7698009672 host_free=625688574 host_bank_cache=0",
+    "2026-12-04T06:38:57.854033Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=541802494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7114264138 dev_budget=7698009672 host_free=541802494 host_bank_cache=0",
+    "2026-12-04T06:38:57.854067Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=541802494 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7114264138 dev_budget=7698009672 host_free=541802494 host_bank_cache=0",
+    "2026-12-04T06:39:07.491423Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=565018622 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7652806216 host_free=565018622 host_bank_cache=0",
+    "2026-12-04T06:39:07.491465Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=565018622 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7652806216 host_free=565018622 host_bank_cache=0",
+    "2026-12-04T06:39:07.491529Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=565018622 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7652806216 host_free=565018622 host_bank_cache=0",
+    "2026-12-04T06:39:07.491546Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=565018622 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7652806216 host_free=565018622 host_bank_cache=0",
+    "2026-12-04T06:39:17.817325Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=667074558 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7754862152 host_free=667074558 host_bank_cache=0",
+    "2026-12-04T06:39:17.818903Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=667074558 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7754862152 host_free=667074558 host_bank_cache=0",
+    "2026-12-04T06:39:17.819045Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=667074558 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7754862152 host_free=667074558 host_bank_cache=0",
+    "2026-12-04T06:39:17.819064Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=667074558 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7754862152 host_free=667074558 host_bank_cache=0",
+    "2026-12-04T06:39:27.569608Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=697090046 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7784877640 host_free=697090046 host_bank_cache=0",
+    "2026-12-04T06:39:27.569653Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=697090046 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7784877640 host_free=697090046 host_bank_cache=0",
+    "2026-12-04T06:39:27.569711Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=697090046 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7784877640 host_free=697090046 host_bank_cache=0",
+    "2026-12-04T06:39:27.569734Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=697090046 dev_bank_cache=0 dev_spare_cache=125829120 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7784877640 host_free=697090046 host_bank_cache=0",
+    "2026-12-04T06:39:37.900749Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=731676671 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7819464265 host_free=731676671 host_bank_cache=0",
+    "2026-12-04T06:39:37.900787Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=3 on_device=888601228 on_host=0 dev_free=731676671 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7819464265 host_free=731676671 host_bank_cache=0",
+    "2026-12-04T06:39:37.900838Z  WARN magnitude_executor::domain::state: claim_group_class ledger admission refused places=4 on_device=1067485412 on_host=0 dev_free=731676671 dev_bank_cache=0 dev_spare_cache=0 dev_graph_cache=0 dev_allocated=7045844554 dev_budget=7819464265 host_free=731676671 host_bank_cache=0"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

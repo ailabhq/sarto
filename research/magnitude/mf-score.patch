@@ -1,0 +1,289 @@
+diff --git a/inference/evaluation/harness/src/logits.rs b/inference/evaluation/harness/src/logits.rs
+index 8272c13..32cec9b 100644
+--- a/inference/evaluation/harness/src/logits.rs
++++ b/inference/evaluation/harness/src/logits.rs
+@@ -45,13 +45,13 @@ pub struct Sample {
+ 
+ /// One lane's walk through its tokens: its sequence, its tokens, the
+ /// positions it scores and where its rows go in the output.
+-struct Walk {
+-    sequence: Sequence,
+-    tokens: Vec<TokenId>,
++pub(crate) struct Walk {
++    pub(crate) sequence: Sequence,
++    pub(crate) tokens: Vec<TokenId>,
+     /// The ascending, disjoint, nonempty runs of predicting positions scored.
+-    scored: Vec<Range<usize>>,
++    pub(crate) scored: Vec<Range<usize>>,
+     /// The first output row of this lane.
+-    base: usize,
++    pub(crate) base: usize,
+ }
+ 
+ /// The positions whose rows predict the tokens of `span`.
+@@ -210,7 +210,15 @@ pub fn run(
+                 &mut walks,
+                 logits.verify_width,
+                 vocabulary,
+-                &mut file,
++                &mut |row, logits: &[f32]| {
++                    let bytes = logits
++                        .iter()
++                        .flat_map(|value| value.to_le_bytes())
++                        .collect::<Vec<_>>();
++                    file.seek(SeekFrom::Start((row * vocabulary * 4) as u64))
++                        .and_then(|_| file.write_all(&bytes))
++                        .map_err(|error| error.to_string())
++                },
+             )?;
+             for walk in walks {
+                 engine.close(walk.sequence)?;
+@@ -286,12 +294,12 @@ fn scoring_record(rows: usize, seconds: f64) -> serde_json::Value {
+ /// Advance every walk through its predicting positions: a packed prefill
+ /// step while any walk has tokens to take before its next ones, otherwise
+ /// one teacher-forced step of every walk among them.
+-fn score(
++pub(crate) fn score(
+     engine: &mut Engine,
+     walks: &mut [Walk],
+     width: usize,
+     vocabulary: usize,
+-    file: &mut File,
++    emit: &mut dyn FnMut(usize, &[f32]) -> Result<(), String>,
+ ) -> Result<(), String> {
+     loop {
+         let prefilling = walks.iter().any(|walk| {
+@@ -371,14 +379,7 @@ fn score(
+                 if logits.len() != vocabulary {
+                     return Err("a logits row's width differs from the vocabulary".into());
+                 }
+-                let bytes = logits
+-                    .iter()
+-                    .flat_map(|value| value.to_le_bytes())
+-                    .collect::<Vec<_>>();
+-                let row = walk.row(start + offset);
+-                file.seek(SeekFrom::Start((row * vocabulary * 4) as u64))
+-                    .and_then(|_| file.write_all(&bytes))
+-                    .map_err(|error| error.to_string())?;
++                emit(walk.row(start + offset), &logits)?;
+             }
+         }
+     }
+diff --git a/inference/evaluation/harness/src/main.rs b/inference/evaluation/harness/src/main.rs
+index d219943..73fa8b2 100644
+--- a/inference/evaluation/harness/src/main.rs
++++ b/inference/evaluation/harness/src/main.rs
+@@ -39,6 +39,7 @@ mod draft;
+ mod engine;
+ mod logits;
+ mod machine;
++mod mf_score;
+ mod memory;
+ mod rest;
+ mod routes;
+@@ -221,6 +222,30 @@ enum Command {
+         #[arg(long, value_name = "WINDOWS,STEPS", value_parser = sample)]
+         sample: Option<logits::Sample>,
+     },
++    /// sarto's Quality loss scorer: teacher-forced over a Reference pack's
++    /// token ids, the log-probabilities at the pack's top-k ids and the argmax
++    /// of every response row ([`mf_score`]).
++    MfScore {
++        /// The target GGUF.
++        #[arg(long)]
++        model: PathBuf,
++        #[arg(long)]
++        mf_in: PathBuf,
++        #[arg(long)]
++        mf_out: PathBuf,
++        /// The engine's kernel cache (formed kernels and tuning results).
++        #[arg(long, value_name = "DIR")]
++        cache_dir: Option<PathBuf>,
++        /// The load's tuning trace.
++        #[arg(long)]
++        tuning_trace: PathBuf,
++        /// Scored rows per teacher-forced forward.
++        #[arg(long, default_value_t = 8, value_parser = positive)]
++        verify_width: usize,
++        /// Items already scored: score from this one on, appending to the output.
++        #[arg(long, default_value_t = 0)]
++        skip: usize,
++    },
+     /// The model's Prepare alone: its tuning search, nothing imported.
+     Prepare {
+         #[command(flatten)]
+@@ -582,6 +607,32 @@ fn run(command: Command) -> Result<(), String> {
+             let (measurements, traces, _) = tuned(&engine, &options)?;
+             inputs.finish(digest, Some(vec![device]), measurements, traces)
+         }
++        Command::MfScore {
++            model,
++            mf_in,
++            mf_out,
++            cache_dir,
++            tuning_trace,
++            verify_width,
++            skip,
++        } => mf_score::run(
++            &model,
++            &EngineOptions {
++                cache_dir,
++                device: magnitude_executor::platform::DeviceRequest::Automatic,
++                kv_codec: None,
++                numerical_profile: None,
++                weight_bound: None,
++                budget: STANDARD_TUNING_BUDGET,
++                fresh: Cell::new(false),
++                tuning_trace,
++                worker_arguments: Vec::new(),
++            },
++            verify_width,
++            &mf_in,
++            &mf_out,
++            skip,
++        ),
+         Command::Memory {
+             device,
+             context,
+diff --git a/inference/evaluation/harness/src/mf_score.rs b/inference/evaluation/harness/src/mf_score.rs
+new file mode 100644
+index 0000000..932e6e3
+--- /dev/null
++++ b/inference/evaluation/harness/src/mf_score.rs
+@@ -0,0 +1,136 @@
++//! `mf-score`: sarto's Quality loss scorer on this engine. Teacher-forced over
++//! a Reference pack's token ids (not re-rendered), it scores only the rows
++//! predicting each item's response tokens, through `logits`' own walk, and
++//! writes, per scored row, the log-probabilities at the pack's top-k ids and
++//! the argmax; then the engine tokenizer's ids for the item's text, for the
++//! pack's tokenizer check.
++//!
++//! IN (little-endian i32 unless noted): items; per item n, k, n_prompt, ids[n],
++//! the pack's top-k ids of rows n_prompt − 1 … n − 2 ([(n − n_prompt) × k]),
++//! the text's byte length, its UTF-8 bytes padded to 4.
++//! OUT per item: f32 log-probabilities [(n − n_prompt) × k], i32 argmax
++//! [n − n_prompt], the tokenizer's id count and ids.
++
++use crate::artifacts::Artifacts;
++use crate::engine::{self, Engine, EngineOptions, Load};
++use crate::logits::{Walk, score};
++use magnitude_chat::SpecialTokens;
++use magnitude_executor::TokenId;
++use serde_json::json;
++use std::io::{Read, Write};
++use std::path::Path;
++
++struct Item {
++    ids: Vec<u32>,
++    k: usize,
++    n_prompt: usize,
++    reference: Vec<i32>,
++    text: String,
++}
++
++fn read_i32s(input: &mut impl Read, n: usize) -> Result<Vec<i32>, String> {
++    let mut bytes = vec![0u8; 4 * n];
++    input.read_exact(&mut bytes).map_err(|error| error.to_string())?;
++    Ok(bytes.chunks_exact(4).map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect())
++}
++
++fn read_items(path: &Path) -> Result<Vec<Item>, String> {
++    let mut input = std::io::BufReader::new(std::fs::File::open(path).map_err(|error| format!("{}: {error}", path.display()))?);
++    let count = read_i32s(&mut input, 1)?[0] as usize;
++    let mut items = Vec::with_capacity(count);
++    for _ in 0..count {
++        let head = read_i32s(&mut input, 3)?;
++        let (n, k, n_prompt) = (head[0] as usize, head[1] as usize, head[2] as usize);
++        if n_prompt == 0 || n_prompt >= n {
++            return Err(format!("an item of {n} tokens cannot have {n_prompt} prompt tokens"));
++        }
++        let ids = read_i32s(&mut input, n)?.into_iter().map(|id| id as u32).collect();
++        let reference = read_i32s(&mut input, (n - n_prompt) * k)?;
++        let length = read_i32s(&mut input, 1)?[0] as usize;
++        let mut text = vec![0u8; length.div_ceil(4) * 4];
++        input.read_exact(&mut text).map_err(|error| error.to_string())?;
++        text.truncate(length);
++        items.push(Item { ids, k, n_prompt, reference, text: String::from_utf8(text).map_err(|error| error.to_string())? });
++    }
++    Ok(items)
++}
++
++/// Scores the items from `skip` on, appending to `output` when `skip` is past the first: a run the engine's state
++/// room ended mid-way resumes in a fresh load.
++pub fn run(model: &Path, options: &EngineOptions, width: usize, input: &Path, output: &Path, skip: usize) -> Result<(), String> {
++    let items = read_items(input)?;
++    let longest = items.iter().skip(skip).map(|item| item.ids.len()).max().ok_or("no items")?;
++    let artifacts = Artifacts {
++        model: "local".into(),
++        target: model.to_path_buf(),
++        target_files: Vec::new(),
++        target_sha256: String::new(),
++        drafter: None,
++    };
++    let load = Load {
++        method: magnitude_engine::options::ModelMethod::Plain,
++        proposals: None,
++        context_tokens: longest + width,
++        sequences: std::num::NonZeroUsize::MIN,
++        decode_rows: width,
++        // Only the scored forwards export logits (prefill demands none): a buffer of `width` rows, not
++        // PREFILL_ROWS, which a load of an 18.9 GB build has no room for on a 16 GB Mac.
++        exported_logits_rows: width,
++        lookahead: false,
++        record_routes: false,
++    };
++    let tokenizer = engine::configuration(&artifacts, options, &load)?.host.shared_tokenizer();
++    let opened = std::time::Instant::now();
++    let mut engine = Engine::open(&artifacts, options, &load)?;
++    let vocabulary = engine.vocabulary;
++    println!("{}", json!({ "ready": true, "load_s": opened.elapsed().as_secs_f64(), "vocabulary": vocabulary,
++                           "prefill_rows": engine.prefill_rows(), "verify_width": width, "device": engine.device().info().name() }));
++    let file = std::fs::OpenOptions::new().create(true).write(true).append(skip > 0).truncate(skip == 0).open(output);
++    let mut out = std::io::BufWriter::new(file.map_err(|error| format!("{}: {error}", output.display()))?);
++    let (mut total_rows, mut total_seconds) = (0usize, 0f64);
++    for (index, item) in items.iter().enumerate().skip(skip) {
++        let started = std::time::Instant::now();
++        let rows = item.ids.len() - item.n_prompt;
++        let (mut lq, mut argmax) = (vec![f32::NAN; rows * item.k], vec![-1i32; rows]);
++        let sequence = engine.open_sequence()?;
++        let tokens = engine::tokens(&item.ids);
++        engine.prefetch(&sequence, &tokens)?;
++        // Rows n_prompt − 1 … n − 2 predict the response tokens n_prompt … n − 1.
++        let mut walks = [Walk { sequence, tokens, scored: vec![item.n_prompt - 1..item.ids.len() - 1], base: 0 }];
++        score(&mut engine, &mut walks, width, vocabulary, &mut |row, logits: &[f32]| {
++            let max = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
++            let sum: f64 = logits.iter().map(|&v| f64::from(v - max).exp()).sum();
++            let lse = f64::from(max) + sum.ln();
++            for j in 0..item.k {
++                let id = item.reference[row * item.k + j] as usize;
++                lq[row * item.k + j] = (f64::from(logits[id]) - lse) as f32;
++            }
++            argmax[row] = logits.iter().enumerate().fold((0, f32::NEG_INFINITY), |b, (i, &v)| if v > b.1 { (i, v) } else { b }).0 as i32;
++            Ok(())
++        })?;
++        let [walk] = walks;
++        engine.close(walk.sequence)?;
++        if argmax.contains(&-1) {
++            return Err(format!("item {index}: a response row was not scored"));
++        }
++        let text_ids: Vec<TokenId> = tokenizer.encode(&item.text, SpecialTokens::Recognize)?;
++        for v in &lq {
++            out.write_all(&v.to_le_bytes()).map_err(|error| error.to_string())?;
++        }
++        for v in &argmax {
++            out.write_all(&v.to_le_bytes()).map_err(|error| error.to_string())?;
++        }
++        out.write_all(&(text_ids.len() as i32).to_le_bytes()).map_err(|error| error.to_string())?;
++        for id in &text_ids {
++            out.write_all(&(id.0 as i32).to_le_bytes()).map_err(|error| error.to_string())?;
++        }
++        out.flush().map_err(|error| error.to_string())?;
++        let seconds = started.elapsed().as_secs_f64();
++        total_rows += item.ids.len();
++        total_seconds += seconds;
++        println!("{}", json!({ "item": index, "tokens": item.ids.len(), "scored_rows": rows, "s": seconds,
++                               "tok_s": item.ids.len() as f64 / seconds }));
++    }
++    println!("{}", json!({ "done": true, "positions": total_rows, "score_s": total_seconds, "tok_s": total_rows as f64 / total_seconds }));
++    Ok(())
++}
