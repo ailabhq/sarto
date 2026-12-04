@@ -26,7 +26,7 @@
 
 **Batch throughput**: Tokens generated per hour across several sequences decoded together. This is the speed that matters for unattended work such as overnight batches, where single-sequence tokens per second does not.
 
-**Quality loss**: The measured difference in output quality between a Fit and its Source model, taken against the Source's Reference pack on the Source's own responses, never on the prompts it was given. Every Fit reports it; a Fit whose Quality loss cannot be measured is not produced.
+**Quality loss**: The measured difference in output quality between a Fit and its Source model, taken against the Source's Reference pack on the Source's own outputs. For a text model, it is taken on the Source's own responses, never on the prompts it was given. For an image model, it is taken at each denoising step of the Source's own generations, and on the Source's own final image as decoded by the Fit. Every Fit reports it; a Fit whose Quality loss cannot be measured is not produced.
 
 **Reference pack**: The Source model's top-k next-token distributions over its own responses to the Prompt set, with the prompts as context, together with how much each of its weights matters on the Calibration set, how much error each quantized type would add to each of them, and how much that error moves the Source's own output, computed off the device once per Source model revision, Prompt set version and Calibration set version. For a Source model published already quantized, the reference is its published weights, dequantized and computed at full precision; quantizing activations is a runtime choice and counts as Quality loss.
 
