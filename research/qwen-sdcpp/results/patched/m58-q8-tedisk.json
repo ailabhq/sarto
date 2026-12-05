@@ -1,0 +1,353 @@
+{
+  "config": "m58-q8-tedisk",
+  "runtime": "stable-diffusion.cpp",
+  "runtime_version": {
+    "commit": "5fdf590e4aa44598bdaeec3fbfa956aaed98b609",
+    "ggml_commit": "a30080c041b263044264b4dac3d043b3cdf6653b",
+    "local_patch": "diff --git a/src/core/backend_fit.cpp b/src/core/backend_fit.cpp\nindex 1401030..153c681 100644\n--- a/src/core/backend_fit.cpp\n+++ b/src/core/backend_fit.cpp\n@@ -17,6 +17,7 @@\n #include <windows.h>\n #elif defined(__APPLE__)\n #include <mach/mach.h>\n+#include <sys/sysctl.h>\n #endif\n \n #include \"core/ggml_extend_backend.h\"\n@@ -98,6 +99,16 @@ namespace sd::backend_fit {\n             }\n         }\n #elif defined(__APPLE__)\n+        // What macOS itself counts as available (kern.memorystatus_level, the basis of its memory pressure levels).\n+        // free + inactive alone drops below the 1 GiB headroom as soon as the Mac compresses instead of freeing.\n+        int level        = 0;\n+        size_t level_len = sizeof(level);\n+        uint64_t memsize = 0;\n+        size_t mem_len   = sizeof(memsize);\n+        if (sysctlbyname(\"kern.memorystatus_level\", &level, &level_len, nullptr, 0) == 0 &&\n+            sysctlbyname(\"hw.memsize\", &memsize, &mem_len, nullptr, 0) == 0 && level > 0) {\n+            return (int64_t)(memsize / 100 * (uint64_t)level);\n+        }\n         const mach_port_t host = mach_host_self();\n         vm_size_t page_size    = 0;\n         vm_statistics64_data_t stats{};\n",
+    "binary_sha256": "9f5b68d70649bcb60f45072626beba3cb644382d626de700aab03039502a17f0"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "text-to-image",
+  "build": {
+    "diffusion": {
+      "repo": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
+      "revision": "bd53e520a64472adaff780da0b2f2d7eb1605e30",
+      "file": "qwen-image-2.1-turbo-Q8_0.gguf",
+      "bytes": 7640860480,
+      "params_b": 7.115,
+      "bytes_by_type_gb": {
+        "Q8_0": 7.51,
+        "BF16": 0.07,
+        "F32": 0.07
+      },
+      "architecture": "qwen_image"
+    },
+    "te": {
+      "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+      "revision": "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+      "file": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "bytes": 5027784800,
+      "params_b": 8.191,
+      "bytes_by_type_gb": {
+        "Q4_K": 3.7,
+        "Q6_K": 1.32,
+        "F32": 0.0
+      },
+      "architecture": "qwen3vl"
+    },
+    "vae": {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "file": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "bytes": 675509688,
+      "tensors": 238,
+      "bytes_by_dtype_gb": {
+        "BF16": 0.68
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-04T15:48:03+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 2.8,
+    "available_gib": 10.19,
+    "compressor_gib": 1.17,
+    "free_gib": 7.44,
+    "swap_used_gib": 9.33
+  },
+  "load_s": 0.28,
+  "cmdline": "--listen-port 8091 -v --diffusion-model $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --llm $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --vae $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --mmap --params-backend te=disk --vae-tiling",
+  "error": "RuntimeError: job failed: {'code': 'generation_failed', 'message': 'line 48, column 21: prompt encoding failed'}",
+  "images": [
+    {
+      "i": 1,
+      "seconds": 334.69,
+      "since_start_s": 334.99,
+      "size": [
+        1024,
+        1024
+      ],
+      "pixel_sha256": "de259ee15674ac30ae74f196bc378b92469c9353858ab3d58a785976f36c484c",
+      "server_ms": 334672
+    }
+  ],
+  "memory": {
+    "baseline": {
+      "wired": 1.66,
+      "compressor": 1.17,
+      "free": 7.46,
+      "swap_used": 9.33,
+      "anonymous": 4.2,
+      "file_backed": 0.98
+    },
+    "peak_proc_rss_gib": 8.68,
+    "peak_wired_gib": 12.83,
+    "peak_compressor_gib": 3.3,
+    "min_free_gib": 0.05,
+    "peak_swap_used_gib": 10.67,
+    "swapouts_gib": 1.38,
+    "pageouts_gib": 0.01,
+    "pageins_gib": 16.9,
+    "max_pressure_level": 2,
+    "pressure": {
+      "benchmark_s": 349.9,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 10.8
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 690,
+      "p50": 1.5,
+      "p99": 5.5,
+      "max": 10.4,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 14045,
+      "p50": 4.6,
+      "p99": 10.0,
+      "max": 20.8,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 347,
+      "p50": 3.8,
+      "p99": 12.1,
+      "max": 24.2,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "replayd": 0.35
+    },
+    "foreign_cores": {
+      "max": 0.83,
+      "mean": 0.17
+    },
+    "peak_footprint_gib": 4.9,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 4.9,
+      "req2": 4.1,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 4.9
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 9.33,
+      "compressor_gib": 1.17,
+      "wired_gib": 1.66,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 9.33,
+      "compressor_gib": 2.43,
+      "wired_gib": 9.93,
+      "max_pressure": 1
+    },
+    "req2": {
+      "swap_used_gib": 10.67,
+      "compressor_gib": 3.3,
+      "wired_gib": 12.83,
+      "max_pressure": 2
+    },
+    "unload": {
+      "swap_used_gib": 10.67,
+      "compressor_gib": 1.5,
+      "wired_gib": 1.64,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": null,
+  "responsive": true,
+  "cold_s": 334.97,
+  "log_excerpt": [
+    "ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.076 sec (max single = 0.076 sec)",
+    "ggml_metal_device_init: has unified memory    = true",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_cpy_f32_f32                            0xadba88700 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f32_f32_bci=0_bco=0_ne12=4_ne13=1_r2=1_r3=1      0xadba88a80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=10_cnt=0            0xadba88e00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_soft_max_f32_4                         0xadba89180 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_cpy_f32_f16                            0xadba88380 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk64_dv64_mask=0_sinks=0_bias=0_scap=0_kvpad=0_bcm=0_ns10=64_ns20=64_nsg=4      0xadba89c00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=0_sinks=0_bias=0_scap=0_kvpad=0_bcm=0_ns10=128_ns20=128_nsg=4      0xadba89f80 | th_max = 1024 | th_width =   32",
+    "[V] auto-fit plan: 3 models, 3 phases, 12247.04 MiB RAM for weights --- run_plan.cpp:77",
+    "[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79",
+    "[V]   load_dit: 7286.88 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V]   load_text_encoder: 4302.33 MiB params, compute MTL0, params disk --- run_plan.cpp:85",
+    "[V]   load_vae: 644.38 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 5 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_get_rows_q4_K                          0xadba89500 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_rms_norm_mul_f32_4                     0xadba8a680 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q4_K_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xadba8aa00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q6_K_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xadba8ad80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_rope_multi_f32_imrope=1_is_back=0      0xadba8b100 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_pad_mask=1_ncpsg=64      0xadba8b480 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_blk_nqptg=8_ncpsg=64      0xadba8b800 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=1_sinks=0_bias=0_scap=0_kvpad=1_bcm=1_ns10=128_ns20=128_nsg=4      0xadba8bb80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_4_op=0_nf=1_rb=0_cb=0      0xada7b4000 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_swiglu_f32                             0xada7b4380 | th_max = 1024 | th_width =   32",
+    "[V] qwen3vl compute buffer size: 19.92 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] qwen3vl compute buffer size: 0.01 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] free compute buffer: 19.92 MB(VRAM) on MTL0 --- compute_workspace.cpp:317",
+    "[V] memory-mapping tensors... --- model_loader.cpp:1000",
+    "[I] memory-mapped 264 tensors in 1 files (7286.86 MB), taking 17.88s --- model_loader.cpp:1115",
+    "[V] model manager prepared params backend buffers (  0.02 MB, 1 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_op=10_cnt=1              0xada7b4e00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_repeat_f32                             0xada7b5180 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_concat_f32                             0xada7b5500 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_rms_norm_f32_4                         0xada7b5880 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=10_cnt=1            0xada7b5c00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_timestep_embedding_f32                 0xada7b5f80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_4_op=2_nf=1_rb=0_cb=0      0xada7b6300 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mv_mma_q8_0_f32_nt4_rt1_nsg=8_ne12=1_r2=1_r3=1_ne00=256_add=0      0xada7b6680 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_bf16_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xada7b6a00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_bf16_f32_bci=0_bco=0_ne12=1_ne13=1_r2=1_r3=1      0xada7b6d80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=106_cnt=1           0xada7b7100 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=103_cnt=0           0xada7b7480 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mv_mma_q8_0_f32_nt4_rt1_nsg=16_ne12=1_r2=1_r3=1_ne00=4096_add=0      0xada7b7800 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mv_mma_q8_0_f32_nt4_rt1_nsg=8_ne12=1_r2=1_r3=1_ne00=4096_add=0      0xada7b7b80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_norm_f32_4                             0xadba8a300 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q8_0_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xadba89880 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=100_cnt=1           0xad9c90000 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_op=2_nf=1_rb=0_cb=0      0xad9c90380 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_op=0_nf=1_rb=0_cb=0      0xad9c90700 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_pad_mask=0_ncpsg=64      0xad9c90a80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=0_sinks=0_bias=0_scap=0_kvpad=1_bcm=0_ns10=128_ns20=128_nsg=4      0xad9c90e00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mv_f32_f32_4_nsg=4_ne12=1_r2=1_r3=1_split=0      0xad9c91500 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_norm_mul_f32_4                         0xad9c91880 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q8_0_f32_bci=0_bco=0_ne12=1_ne13=1_r2=1_r3=1      0xad9c91c00 | th_max = 1024 | th_width =   32",
+    "[V] qwen_image_2_1 compute buffer size: 969.77 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] qwen_image_2_1 compute buffer size: 5.55 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] free compute buffer: 969.77 MB(VRAM) on MTL0 --- compute_workspace.cpp:317",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_cpy_f16_f32                            0xad9c91180 | th_max = 1024 | th_width =   32",
+    "[V] qwen_image_2_1 compute buffer size: 1005.71 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] free compute buffer: 1005.71 MB(VRAM) on MTL0 --- compute_workspace.cpp:317",
+    "[V] memory-mapping tensors... --- model_loader.cpp:1000",
+    "[I] memory-mapped 0 tensors in 0 files (0.00 MB), taking 0.00s --- model_loader.cpp:1115",
+    "[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_im2col_f16                             0xad9c91f80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f16_f16_bci=0_bco=0_ne12=1_ne13=1_r2=1_r3=1      0xad9c92a00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_op=0_nf=1_rb=0_cb=1      0xad9c92d80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_pad_f32_circular=0                     0xad9c93100 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=106_cnt=0           0xad9c93480 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_op=10_cnt=0              0xad9c93800 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f32_f32_bci=0_bco=0_ne12=1_ne13=1_r2=1_r3=1      0xad9c92300 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_upscale_nearest_f32_aa=0               0xada7b4a80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f16_f16_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xada7b4700 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f16_f16_bci=1_bco=1_ne12=1_ne13=1_r2=1_r3=1      0xad9cdc000 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mv_f16_f16_4_nsg=4_ne12=1_r2=1_r3=1_split=0      0xad9cdc380 | th_max = 1024 | th_width =   32",
+    "[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317",
+    "[V] auto-fit plan: 3 models, 3 phases, 3072.00 MiB RAM for weights --- run_plan.cpp:77",
+    "[V]   MTL0: available weight/compute budget 4324.56 MiB --- run_plan.cpp:79",
+    "[V]   load_dit: 7286.88 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V]   load_text_encoder: 4302.33 MiB params, compute MTL0, params disk --- run_plan.cpp:85",
+    "[V]   load_vae: 644.38 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V] qwen3vl using 37 segments --- execution_engine.cpp:606",
+    "[V] model manager prepared params backend buffers (333.84 MB, 1 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] free compute buffer: 0.75 MB(VRAM) on MTL0 --- compute_workspace.cpp:317",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=1_sinks=0_bias=0_scap=0_kvpad=1_bcm=0_ns10=128_ns20=128_nsg=4      0xad9cdc700 | th_max = 1024 | th_width =   32",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (116.94 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] model manager prepared params backend buffers (103.53 MB, 11 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[E] qwen3vl segment 31/37 (llm.text.layers.29) failed during weight preparation --- execution_engine.cpp:629",
+    "[V] free compute buffer: 19.24 MB(VRAM) on MTL0 --- compute_workspace.cpp:317"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

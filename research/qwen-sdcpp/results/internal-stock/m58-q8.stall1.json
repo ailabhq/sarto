@@ -1,0 +1,241 @@
+{
+  "config": "m58-q8",
+  "runtime": "stable-diffusion.cpp",
+  "runtime_version": {
+    "commit": "5fdf590e4aa44598bdaeec3fbfa956aaed98b609",
+    "ggml_commit": "a30080c041b263044264b4dac3d043b3cdf6653b",
+    "local_patch": null,
+    "binary_sha256": "1a7820ff2edb6a534a3acc55678fd7ab6fa9cf437def318a881ebc6ca21a7f80"
+  },
+  "source_model": "Qwen/Qwen-Image-2.1-Turbo@fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "task": "text-to-image",
+  "build": {
+    "diffusion": {
+      "repo": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
+      "revision": "bd53e520a64472adaff780da0b2f2d7eb1605e30",
+      "file": "qwen-image-2.1-turbo-Q8_0.gguf",
+      "bytes": 7640860480,
+      "params_b": 7.115,
+      "bytes_by_type_gb": {
+        "Q8_0": 7.51,
+        "BF16": 0.07,
+        "F32": 0.07
+      },
+      "architecture": "qwen_image"
+    },
+    "te": {
+      "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+      "revision": "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+      "file": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "bytes": 5027784800,
+      "params_b": 8.191,
+      "bytes_by_type_gb": {
+        "Q4_K": 3.7,
+        "Q6_K": 1.32,
+        "F32": 0.0
+      },
+      "architecture": "qwen3vl"
+    },
+    "vae": {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "file": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "bytes": 675509688,
+      "tensors": 238,
+      "bytes_by_dtype_gb": {
+        "BF16": 0.68
+      }
+    }
+  },
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1.0,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568,
+      0.0
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    },
+    {
+      "prompt": "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style",
+      "seed": 43
+    },
+    {
+      "prompt": "A neon sign reading \"OPEN LATE\" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt",
+      "seed": 44
+    },
+    {
+      "prompt": "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors",
+      "seed": 45
+    },
+    {
+      "prompt": "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail",
+      "seed": 42
+    }
+  ],
+  "edit_input": null,
+  "iogpu_wired_limit_mb": 0,
+  "started": "2026-12-04T22:55:01+0100",
+  "responsive_criteria": {
+    "hang_ms": 500,
+    "microhang_ms": 250,
+    "p99_ms_max": 100,
+    "critical_share_max": 0.05,
+    "critical_stretch_s_max": 10,
+    "planned_s": 1800
+  },
+  "quiet_criteria": {
+    "cpu_percent_max": 100,
+    "available_gib_min": 6.0,
+    "hold_s": 60,
+    "foreign_cores_max": 1.5,
+    "busy_checks": 1000000000,
+    "retries": 3
+  },
+  "start_gate": {
+    "waited_s": 65.3,
+    "cpu_percent": 13.4,
+    "available_gib": 9.34,
+    "compressor_gib": 0.98,
+    "free_gib": 5.95,
+    "swap_used_gib": 9.89
+  },
+  "load_s": 0.27,
+  "cmdline": "--listen-port 8091 -v --diffusion-model $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --llm $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --vae $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors",
+  "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8091): Max retries exceeded with url: /sdcpp/v1/jobs/job_1a2430eb5cd_00000000 (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8091): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+  "images": [],
+  "memory": {
+    "baseline": {
+      "wired": 2.0,
+      "compressor": 0.97,
+      "free": 5.93,
+      "swap_used": 9.89,
+      "anonymous": 4.59,
+      "file_backed": 1.97
+    },
+    "peak_proc_rss_gib": 4.91,
+    "peak_wired_gib": 8.55,
+    "peak_compressor_gib": 2.41,
+    "min_free_gib": 0.02,
+    "peak_swap_used_gib": 10.66,
+    "swapouts_gib": 0.77,
+    "pageouts_gib": 0.0,
+    "pageins_gib": 0.91,
+    "max_pressure_level": 1,
+    "pressure": {
+      "benchmark_s": 16.6,
+      "critical_s": 0.0,
+      "critical_share": 0.0,
+      "critical_longest_s": 0.0,
+      "warning_s": 0.0
+    },
+    "window_checked": true,
+    "window_ms": {
+      "n": 32,
+      "p50": 1.5,
+      "p99": 580.6,
+      "max": 580.6,
+      "microhangs": 0
+    },
+    "timer_late_ms": {
+      "n": 635,
+      "p50": 5.9,
+      "p99": 22.3,
+      "max": 96.4,
+      "microhangs": 0
+    },
+    "spawn_ms": {
+      "n": 17,
+      "p50": 3.8,
+      "p99": 650.7,
+      "max": 650.7,
+      "microhangs": 0
+    },
+    "foreign_procs_over_1gib": {},
+    "foreign_procs_over_quarter_core": {
+      "mediaanalysisd": 0.34
+    },
+    "foreign_cores": {
+      "max": 0.73,
+      "mean": 0.3
+    },
+    "peak_footprint_gib": 4.76,
+    "peak_footprint_by_phase_gib": {
+      "idle": 0.0,
+      "req1": 4.76,
+      "unload": 0.0
+    },
+    "max_lifetime_footprint_one_process_gib": 5.37
+  },
+  "memory_by_phase": {
+    "load": {
+      "swap_used_gib": 9.89,
+      "compressor_gib": 0.97,
+      "wired_gib": 2.0,
+      "max_pressure": 1
+    },
+    "req1": {
+      "swap_used_gib": 9.89,
+      "compressor_gib": 2.41,
+      "wired_gib": 8.55,
+      "max_pressure": 1
+    },
+    "unload": {
+      "swap_used_gib": 10.66,
+      "compressor_gib": 2.07,
+      "wired_gib": 8.47,
+      "max_pressure": 1
+    }
+  },
+  "contaminated": null,
+  "aborted": "window check took 581 ms at t=14s in phase req1",
+  "responsive": false,
+  "log_excerpt": [
+    "ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.075 sec (max single = 0.074 sec)",
+    "ggml_metal_device_init: has unified memory    = true",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_cpy_f32_f32                            0x97ade4700 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_f32_f32_bci=0_bco=0_ne12=4_ne13=1_r2=1_r3=1      0x97ade4a80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_unary_f32_f32_4_op=10_cnt=0            0x97ade4e00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_soft_max_f32_4                         0x97ade5180 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_cpy_f32_f16                            0x97ade4380 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk64_dv64_mask=0_sinks=0_bias=0_scap=0_kvpad=0_bcm=0_ns10=64_ns20=64_nsg=4      0x97ade5c00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=0_sinks=0_bias=0_scap=0_kvpad=0_bcm=0_ns10=128_ns20=128_nsg=4      0x97ade5f80 | th_max = 1024 | th_width =   32",
+    "[V] auto-fit plan: 3 models, 3 phases, 8261.88 MiB RAM for weights --- run_plan.cpp:77",
+    "[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79",
+    "[V]   load_dit: 7286.88 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V]   load_text_encoder: 4302.33 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V]   load_vae: 644.38 MiB params, compute MTL0, params MTL0 --- run_plan.cpp:85",
+    "[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 5 blocks, VRAM) on MTL0 --- model_manager.cpp:760",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_get_rows_q4_K                          0x97ade5500 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_rms_norm_mul_f32_4                     0x97ade6680 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q4_K_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0x97ade6a00 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_mul_mm_q6_K_f32_bci=0_bco=1_ne12=1_ne13=1_r2=1_r3=1      0x97ade6d80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_rope_multi_f32_imrope=1_is_back=0      0x97ade7100 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_pad_mask=1_ncpsg=64      0x97ade7480 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_blk_nqptg=8_ncpsg=64      0x97ade7800 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_f16_dk128_dv128_mask=1_sinks=0_bias=0_scap=0_kvpad=1_bcm=1_ns10=128_ns20=128_nsg=4      0x97ade7b80 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_bin_fuse_f32_f32_f32_4_op=0_nf=1_rb=0_cb=0      0x97c244000 | th_max = 1024 | th_width =   32",
+    "[V] ggml: ggml_metal_library_compile_pipeline: loaded kernel_swiglu_f32                             0x97c244380 | th_max = 1024 | th_width =   32",
+    "[V] qwen3vl compute buffer size: 0.01 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] qwen3vl compute buffer size: 19.92 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795",
+    "[V] free compute buffer: 19.92 MB(VRAM) on MTL0 --- compute_workspace.cpp:317"
+  ],
+  "machine": {
+    "chip": "Apple M4",
+    "mem_gib": 16,
+    "macos": "26.6.2"
+  }
+}

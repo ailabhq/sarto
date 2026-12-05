@@ -1,0 +1,1227 @@
+[V] version: stable-diffusion.cpp version master-1187-5fdf590, commit 5fdf590 --- main.cpp:87
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.060 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.019 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.040 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.074 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.062 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.055 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.005 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.072 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.079 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.079 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.038 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.066 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.030 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.046 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.017 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.054 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.024 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.058 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.055 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.030 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.005 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.047 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.031 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.061 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.055 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.056 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 0.080 sec (max single = 0.079 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple9  (1009)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB
+[V] System Info: 
+   NEON = 1 |    ARM_FMA = 1 |    FP16_VA = 1 |    MATMUL_INT8 = 1 |    DOTPROD = 1 |    SME = 1 |    SME2 = 1 |    ACCELERATE = 1 |    REPACK = 1 |  --- main.cpp:88
+[I] listening on: http://127.0.0.1:8091 --- main.cpp:164
+[V] parse '$MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=265, metadata_kv_count=2 --- gguf_reader_ext.h:225
+[I] Detected model family: Qwen Image 2.1 (qwen-image-2.1-turbo-Q8_0.gguf) --- generation.cpp:126
+[V] parse '$MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=265, metadata_kv_count=2 --- gguf_reader_ext.h:225
+[V] Initializing backend: MTL0 --- ggml_extend_backend.cpp:461
+[I] ggml: ggml_metal_init: allocating
+[I] ggml: ggml_metal_init: found device: Apple M4
+[I] ggml: ggml_metal_init: picking default device: Apple M4
+[I] ggml: ggml_metal_init: use fusion         = true
+[I] ggml: ggml_metal_init: use concurrency    = true
+[I] ggml: ggml_metal_init: use graph optimize = true
+2026-12-04 21:55:29.874 sd-server-patched[51566:12589218] sd.cpp Metal INT8: using TensorOps INT8 x INT8 -> INT32
+[V] using mmap for I/O --- model_loader.cpp:960
+[I] using mmap for '$MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf' --- model_loader.cpp:966
+[V] qwen_image_2_1: layers = 32, hidden_size = 4096, context_dim = 4096 --- qwen_image_2_1.hpp:55
+[I] flash attention auto: MTL0 -> on (probe: normal 4.695 ms, flash 3.154 ms) --- flash_attn.cpp:99
+[I] conv2d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: MTL0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 7286.88 MiB --- model_runtime.cpp:485
+[V] parse '$MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=399, metadata_kv_count=30 --- gguf_reader_ext.h:225
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:461
+[V] using mmap for I/O --- model_loader.cpp:960
+[I] using mmap for '$MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf' --- model_loader.cpp:966
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 4096, intermediate_size = 12288 --- llm.hpp:464
+[W] no vision weights detected, vision disabled --- llm.hpp:466
+[I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:70
+[I] Conditioner model weights: 4302.33 MiB --- model_runtime.cpp:485
+[V] parse '$MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] using mmap for I/O --- model_loader.cpp:960
+[I] using mmap for '$MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors' --- model_loader.cpp:966
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] Wan VAE convolution type: 3D --- wan_vae.hpp:1328
+[I] VAE weights: 644.38 MiB --- model_runtime.cpp:485
+[V] auto-fit plan: 3 models, 3 phases, 12902.40 MiB RAM for weights --- run_plan.cpp:77
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79
+[V]   load_dit: 7286.88 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 4302.33 MiB params, compute CPU, params disk --- run_plan.cpp:85
+[V]   load_vae: 644.38 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n" to 14 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] parse '<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\nA red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n', 1], ['A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:345
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n" to 17 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A red fox sitting in a snowy pine forest at dawn, soft golden light through the trees, photorealistic, high detail" to 25 tokens ["A", "Ġred", "Ġfox", "Ġsitting", "Ġin", "Ġa", "Ġsnowy", "Ġpine", "Ġforest", "Ġat", "Ġdawn", ",", "Ġsoft", "Ġgolden", "Ġlight", "Ġthrough", "Ġthe", "Ġtrees", ",", "Ġphot", "oreal", "istic", ",", "Ġhigh", "Ġdetail", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 397/399 tensors from $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   3/397 -   0.00MB/s[K
+  |###                                               |  23/397 - 692.13MB/s[K
+  |#####                                             |  34/397 - 624.86MB/s[K
+  |#######                                           |  49/397 - 648.95MB/s[K
+  |#########                                         |  67/397 - 721.53MB/s[K
+  |##########                                        |  78/397 - 677.38MB/s[K
+  |#############                                     |  97/397 - 725.65MB/s[K
+  |###############                                   | 116/397 - 943.10MB/s[K
+  |##################                                | 137/397 - 955.74MB/s[K
+  |####################                              | 155/397 - 944.50MB/s[K
+  |######################                            | 174/397 - 942.83MB/s[K
+  |#########################                         | 192/397 - 934.16MB/s[K
+  |############################                      | 215/397 - 942.97MB/s[K
+  |##############################                    | 236/397 - 948.64MB/s[K
+  |################################                  | 254/397 - 944.54MB/s[K
+  |####################################              | 280/397 - 962.05MB/s[K
+  |#####################################             | 287/397 - 923.40MB/s[K
+  |######################################            | 298/397 - 906.34MB/s[K
+  |#######################################           | 303/397 - 862.55MB/s[K
+  |########################################          | 314/397 - 844.13MB/s[K
+  |#########################################         | 324/397 - 828.51MB/s[K
+  |###########################################       | 336/397 - 814.33MB/s[K
+  |############################################      | 347/397 - 800.60MB/s[K
+  |#############################################     | 357/397 - 789.59MB/s[K
+  |###############################################   | 368/397 - 781.14MB/s[K
+  |################################################  | 375/397 - 765.10MB/s[K
+  |################################################# | 382/397 - 749.87MB/s[K
+  |################################################# | 386/397 - 729.68MB/s[K
+  |##################################################| 394/397 - 685.45MB/s[K
+  |##################################################| 397/397 - 672.45MB/s[K
+[I] loading tensors completed, taking 6.40s (read: 6.30s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:760
+[V] qwen3vl compute buffer size: 5.88 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[I] computing condition graph completed, taking 8725 ms --- llm_conditioner.cpp:1525
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 5.88 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image_2_1 build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[I] loading 265/265 tensors from $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --- model_loader.cpp:1212
+
+  |###                                               |  11/265 - 177.37MB/s[K
+  |###                                               |  14/265 - 214.39MB/s[K
+  |####                                              |  18/265 - 359.92MB/s[K
+  |#####                                             |  22/265 - 352.37MB/s[K
+  |#####                                             |  26/265 - 347.87MB/s[K
+  |######                                            |  30/265 - 441.95MB/s[K
+  |#######                                           |  34/265 - 401.56MB/s[K
+  |########                                          |  38/265 - 466.28MB/s[K
+  |########                                          |  42/265 - 432.83MB/s[K
+  |#########                                         |  45/265 - 473.01MB/s[K
+  |##########                                        |  49/265 - 444.22MB/s[K
+  |##########                                        |  51/265 - 456.52MB/s[K
+  |###########                                       |  57/265 - 460.20MB/s[K
+  |############                                      |  59/265 - 439.26MB/s[K
+  |#############                                     |  65/265 - 470.44MB/s[K
+  |#############                                     |  67/265 - 451.22MB/s[K
+  |##############                                    |  70/265 - 473.23MB/s[K
+  |##############                                    |  74/265 - 455.51MB/s[K
+  |###############                                   |  78/265 - 478.93MB/s[K
+  |################                                  |  82/265 - 463.75MB/s[K
+  |#################                                 |  89/265 - 489.50MB/s[K
+  |#################                                 |  90/265 - 470.59MB/s[K
+  |##################                                |  94/265 - 489.37MB/s[K
+  |###################                               |  98/265 - 475.42MB/s[K
+  |####################                              | 101/265 - 489.55MB/s[K
+  |####################                              | 105/265 - 477.48MB/s[K
+  |#####################                             | 108/265 - 484.19MB/s[K
+  |######################                            | 113/265 - 481.29MB/s[K
+  |######################                            | 115/265 - 470.12MB/s[K
+  |#######################                           | 121/265 - 484.89MB/s[K
+  |########################                          | 122/265 - 471.66MB/s[K
+  |#########################                         | 129/265 - 488.12MB/s[K
+  |#########################                         | 130/265 - 475.66MB/s[K
+  |##########################                        | 134/265 - 488.46MB/s[K
+  |###########################                       | 138/265 - 479.14MB/s[K
+  |###########################                       | 140/265 - 482.21MB/s[K
+  |############################                      | 145/265 - 480.38MB/s[K
+  |############################                      | 146/265 - 470.07MB/s[K
+  |#############################                     | 150/265 - 481.14MB/s[K
+  |##############################                    | 154/265 - 473.05MB/s[K
+  |##############################                    | 156/265 - 475.83MB/s[K
+  |###############################                   | 161/265 - 474.22MB/s[K
+  |###############################                   | 162/265 - 465.14MB/s[K
+  |################################                  | 169/265 - 476.94MB/s[K
+  |#################################                 | 170/265 - 468.01MB/s[K
+  |#################################                 | 174/265 - 477.58MB/s[K
+  |##################################                | 178/265 - 471.17MB/s[K
+  |##################################                | 180/265 - 473.34MB/s[K
+  |###################################               | 185/265 - 472.10MB/s[K
+  |####################################              | 188/265 - 475.73MB/s[K
+  |#####################################             | 193/265 - 474.49MB/s[K
+  |#####################################             | 194/265 - 467.16MB/s[K
+  |######################################            | 198/265 - 475.36MB/s[K
+  |#######################################           | 202/265 - 469.86MB/s[K
+  |#######################################           | 204/265 - 471.70MB/s[K
+  |########################################          | 209/265 - 470.81MB/s[K
+  |########################################          | 210/265 - 464.18MB/s[K
+  |#########################################         | 214/265 - 471.73MB/s[K
+  |##########################################        | 218/265 - 466.63MB/s[K
+  |##########################################        | 220/265 - 468.60MB/s[K
+  |###########################################       | 225/265 - 467.87MB/s[K
+  |###########################################       | 227/265 - 469.87MB/s[K
+  |############################################      | 233/265 - 470.12MB/s[K
+  |#############################################     | 234/265 - 463.94MB/s[K
+  |#############################################     | 238/265 - 470.79MB/s[K
+  |##############################################    | 242/265 - 466.04MB/s[K
+  |###############################################   | 244/265 - 467.88MB/s[K
+  |###############################################   | 249/265 - 466.93MB/s[K
+  |################################################  | 250/265 - 461.54MB/s[K
+  |################################################  | 254/265 - 467.84MB/s[K
+  |################################################# | 258/265 - 463.69MB/s[K
+  |##################################################| 260/265 - 465.34MB/s[K
+  |##################################################| 263/265 - 464.49MB/s[K
+  |##################################################| 264/265 - 460.21MB/s[K
+  |##################################################| 265/265 - 466.12MB/s[K
+[I] loading tensors completed, taking 15.63s (read: 15.25s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.12s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (7286.88 MB, 265 tensors, 8 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.55 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 969.77 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |======>                                           | 1/8 -  46.85s/it - ETA 05:27[K[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] free compute buffer: 969.77 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.55 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 1005.71 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |============>                                     | 2/8 -  29.10s/it - ETA 03:47[K
+  |==================>                               | 3/8 -  30.01s/it - ETA 02:56[K
+  |=========================>                        | 4/8 -  30.39s/it - ETA 02:16[K
+  |===============================>                  | 5/8 -  30.44s/it - ETA 01:40[K
+  |=====================================>            | 6/8 -  30.43s/it - ETA 01:05[K
+  |===========================================>      | 7/8 -  30.42s/it - ETA 00:32[K
+  |==================================================| 8/8 -  30.39s/it[K
+[I] sampling completed, taking 258.04s --- sampling.cpp:99
+[V] free compute buffer: 1005.71 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 949.58 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 370.27 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:191
+[V] processing 49 tiles --- tiling.cpp:192
+[V] wan_vae build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 128/238 tensors from $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --- model_loader.cpp:1212
+
+  |###################                               |  47/128 - 944.99MB/s[K
+  |##############################                    |  75/128 - 927.28MB/s[K
+  |##################################################| 128/128 - 784.87MB/s[K
+[I] loading tensors completed, taking 0.62s (read: 0.44s, memcpy: 0.00s, convert: 0.03s, copy_to_backend: 0.01s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |=>                                                |  1/49 -   1.82s/it - ETA 01:27[K
+  |==>                                               |  2/49 -   1.17s/it - ETA 01:10[K
+  |===>                                              |  3/49 -   1.17s/it - ETA 01:03[K
+  |====>                                             |  4/49 -   1.17s/it - ETA 01:00[K
+  |=====>                                            |  5/49 -   1.17s/it - ETA 00:57[K
+  |======>                                           |  6/49 -   1.17s/it - ETA 00:55[K
+  |=======>                                          |  7/49 -   1.17s/it - ETA 00:53[K
+  |========>                                         |  8/49 -   1.17s/it - ETA 00:51[K
+  |=========>                                        |  9/49 -   1.17s/it - ETA 00:49[K
+  |==========>                                       | 10/49 -   1.17s/it - ETA 00:48[K
+  |===========>                                      | 11/49 -   1.17s/it - ETA 00:46[K
+  |============>                                     | 12/49 -   1.17s/it - ETA 00:45[K
+  |=============>                                    | 13/49 -   1.17s/it - ETA 00:43[K
+  |==============>                                   | 14/49 -   1.17s/it - ETA 00:42[K
+  |===============>                                  | 15/49 -   1.17s/it - ETA 00:41[K
+  |================>                                 | 16/49 -   1.17s/it - ETA 00:40[K
+  |=================>                                | 17/49 -   1.17s/it - ETA 00:38[K
+  |==================>                               | 18/49 -   1.17s/it - ETA 00:37[K
+  |===================>                              | 19/49 -   1.17s/it - ETA 00:36[K
+  |====================>                             | 20/49 -   1.17s/it - ETA 00:34[K
+  |=====================>                            | 21/49 -   1.17s/it - ETA 00:33[K
+  |======================>                           | 22/49 -   1.17s/it - ETA 00:32[K
+  |=======================>                          | 23/49 -   1.17s/it - ETA 00:31[K
+  |========================>                         | 24/49 -   1.17s/it - ETA 00:29[K
+  |=========================>                        | 25/49 -   1.17s/it - ETA 00:28[K
+  |==========================>                       | 26/49 -   1.17s/it - ETA 00:27[K
+  |===========================>                      | 27/49 -   1.17s/it - ETA 00:26[K
+  |============================>                     | 28/49 -   1.17s/it - ETA 00:25[K
+  |=============================>                    | 29/49 -   1.17s/it - ETA 00:23[K
+  |==============================>                   | 30/49 -   1.17s/it - ETA 00:22[K
+  |===============================>                  | 31/49 -   1.17s/it - ETA 00:21[K
+  |================================>                 | 32/49 -   1.17s/it - ETA 00:20[K
+  |=================================>                | 33/49 -   1.17s/it - ETA 00:19[K
+  |==================================>               | 34/49 -   1.17s/it - ETA 00:17[K
+  |===================================>              | 35/49 -   1.17s/it - ETA 00:16[K
+  |====================================>             | 36/49 -   1.17s/it - ETA 00:15[K
+  |=====================================>            | 37/49 -   1.17s/it - ETA 00:14[K
+  |======================================>           | 38/49 -   1.17s/it - ETA 00:13[K
+  |=======================================>          | 39/49 -   1.17s/it - ETA 00:11[K
+  |========================================>         | 40/49 -   1.17s/it - ETA 00:10[K
+  |=========================================>        | 41/49 -   1.17s/it - ETA 00:09[K
+  |==========================================>       | 42/49 -   1.17s/it - ETA 00:08[K
+  |===========================================>      | 43/49 -   1.17s/it - ETA 00:07[K
+  |============================================>     | 44/49 -   1.17s/it - ETA 00:05[K
+  |=============================================>    | 45/49 -   1.17s/it - ETA 00:04[K
+  |==============================================>   | 46/49 -   1.17s/it - ETA 00:03[K
+  |===============================================>  | 47/49 -   1.17s/it - ETA 00:02[K
+  |================================================> | 48/49 -   1.17s/it - ETA 00:01[K
+  |==================================================| 49/49 -   1.17s/it[K
+[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.06 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 482.81 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[I] computing vae decode graph completed, taking 58.03s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases, 12247.04 MiB RAM for weights --- run_plan.cpp:77
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79
+[V]   load_dit: 7286.88 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 4302.33 MiB params, compute CPU, params disk --- run_plan.cpp:85
+[V]   load_vae: 644.38 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n" to 14 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] parse '<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\nA cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n', 1], ['A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:345
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n" to 17 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A cozy bookshop interior with tall wooden shelves and a cat asleep on a stack of books, warm lamp light, watercolor style" to 26 tokens ["A", "Ġcozy", "Ġbook", "shop", "Ġinterior", "Ġwith", "Ġtall", "Ġwooden", "Ġshelves", "Ġand", "Ġa", "Ġcat", "Ġasleep", "Ġon", "Ġa", "Ġstack", "Ġof", "Ġbooks", ",", "Ġwarm", "Ġlamp", "Ġlight", ",", "Ġwater", "color", "Ġstyle", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 397/399 tensors from $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   2/397 -   0.00MB/s[K
+  |###                                               |  23/397 - 672.26MB/s[K
+  |#####                                             |  34/397 - 615.89MB/s[K
+  |#######                                           |  50/397 - 695.71MB/s[K
+  |#########                                         |  67/397 - 717.17MB/s[K
+  |##########                                        |  78/397 - 672.81MB/s[K
+  |#############                                     |  97/397 - 721.00MB/s[K
+  |###############                                   | 116/397 - 941.80MB/s[K
+  |##################                                | 137/397 - 951.71MB/s[K
+  |####################                              | 155/397 - 941.46MB/s[K
+  |######################                            | 171/397 - 922.27MB/s[K
+  |#########################                         | 192/397 - 932.93MB/s[K
+  |############################                      | 215/397 - 941.45MB/s[K
+  |##############################                    | 236/397 - 947.58MB/s[K
+  |################################                  | 254/397 - 941.28MB/s[K
+  |###################################               | 277/397 - 957.30MB/s[K
+  |#####################################             | 291/397 - 932.90MB/s[K
+  |#######################################           | 303/397 - 911.06MB/s[K
+  |########################################          | 314/397 - 887.80MB/s[K
+  |#########################################         | 324/397 - 868.50MB/s[K
+  |###########################################       | 335/397 - 850.92MB/s[K
+  |###########################################       | 336/397 - 813.40MB/s[K
+  |###########################################       | 336/397 - 766.93MB/s[K
+  |############################################      | 347/397 - 736.68MB/s[K
+  |#############################################     | 357/397 - 727.73MB/s[K
+  |##############################################    | 365/397 - 721.68MB/s[K
+  |################################################  | 375/397 - 709.64MB/s[K
+  |################################################# | 384/397 - 703.99MB/s[K
+  |##################################################| 391/397 - 688.58MB/s[K
+  |##################################################| 397/397 - 679.24MB/s[K
+[I] loading tensors completed, taking 6.33s (read: 6.24s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:760
+[V] qwen3vl compute buffer size: 6.01 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[I] computing condition graph completed, taking 8283 ms --- llm_conditioner.cpp:1525
+[V] conditioning cache stored (2/4) --- conditioning_cache.h:131
+[V] free compute buffer: 6.01 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[I] loading 265/265 tensors from $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   2/265 -   0.00MB/s[K
+  |###                                               |  11/265 - 175.63MB/s[K
+  |###                                               |  14/265 - 209.73MB/s[K
+  |####                                              |  18/265 - 352.38MB/s[K
+  |#####                                             |  25/265 - 407.03MB/s[K
+  |######                                            |  27/265 - 360.30MB/s[K
+  |#######                                           |  33/265 - 452.13MB/s[K
+  |#######                                           |  34/265 - 398.50MB/s[K
+  |########                                          |  38/265 - 461.20MB/s[K
+  |########                                          |  42/265 - 429.33MB/s[K
+  |#########                                         |  46/265 - 478.29MB/s[K
+  |##########                                        |  51/265 - 495.06MB/s[K
+  |###########                                       |  57/265 - 494.27MB/s[K
+  |###########                                       |  58/265 - 462.77MB/s[K
+  |############                                      |  62/265 - 495.08MB/s[K
+  |#############                                     |  66/265 - 473.51MB/s[K
+  |##############                                    |  69/265 - 496.14MB/s[K
+  |##############                                    |  73/265 - 477.15MB/s[K
+  |###############                                   |  76/265 - 487.76MB/s[K
+  |################                                  |  81/265 - 483.29MB/s[K
+  |################                                  |  84/265 - 492.77MB/s[K
+  |#################                                 |  89/265 - 489.27MB/s[K
+  |#################                                 |  90/265 - 471.22MB/s[K
+  |###################                               |  97/265 - 493.92MB/s[K
+  |###################                               |  98/265 - 476.78MB/s[K
+  |####################                              | 101/265 - 490.51MB/s[K
+  |#####################                             | 106/265 - 481.21MB/s[K
+  |#####################                             | 108/265 - 484.45MB/s[K
+  |######################                            | 113/265 - 482.04MB/s[K
+  |######################                            | 114/265 - 468.13MB/s[K
+  |#######################                           | 118/265 - 482.53MB/s[K
+  |########################                          | 122/265 - 472.25MB/s[K
+  |########################                          | 126/265 - 485.61MB/s[K
+  |#########################                         | 130/265 - 475.94MB/s[K
+  |##########################                        | 133/265 - 485.96MB/s[K
+  |###########################                       | 138/265 - 478.94MB/s[K
+  |###########################                       | 140/265 - 482.01MB/s[K
+  |############################                      | 145/265 - 479.88MB/s[K
+  |############################                      | 146/265 - 469.23MB/s[K
+  |#############################                     | 150/265 - 480.42MB/s[K
+  |##############################                    | 154/265 - 472.36MB/s[K
+  |##############################                    | 156/265 - 474.93MB/s[K
+  |###############################                   | 161/265 - 473.39MB/s[K
+  |###############################                   | 162/265 - 464.56MB/s[K
+  |################################                  | 169/265 - 476.78MB/s[K
+  |#################################                 | 170/265 - 467.86MB/s[K
+  |#################################                 | 172/265 - 470.15MB/s[K
+  |##################################                | 177/265 - 469.07MB/s[K
+  |##################################                | 179/265 - 462.59MB/s[K
+  |###################################               | 185/265 - 471.49MB/s[K
+  |####################################              | 186/265 - 463.67MB/s[K
+  |####################################              | 189/265 - 470.40MB/s[K
+  |#####################################             | 194/265 - 466.07MB/s[K
+  |#####################################             | 196/265 - 468.22MB/s[K
+  |######################################            | 201/265 - 467.23MB/s[K
+  |#######################################           | 203/265 - 461.91MB/s[K
+  |########################################          | 209/265 - 469.91MB/s[K
+  |########################################          | 210/265 - 463.07MB/s[K
+  |#########################################         | 213/265 - 469.20MB/s[K
+  |#########################################         | 217/265 - 464.08MB/s[K
+  |##########################################        | 220/265 - 467.54MB/s[K
+  |###########################################       | 225/265 - 466.64MB/s[K
+  |############################################      | 228/265 - 469.76MB/s[K
+  |############################################      | 233/265 - 468.82MB/s[K
+  |#############################################     | 234/265 - 462.71MB/s[K
+  |##############################################    | 241/265 - 470.72MB/s[K
+  |##############################################    | 242/265 - 464.84MB/s[K
+  |###############################################   | 245/265 - 470.42MB/s[K
+  |###############################################   | 249/265 - 465.80MB/s[K
+  |################################################  | 252/265 - 468.65MB/s[K
+  |################################################# | 257/265 - 467.78MB/s[K
+  |################################################# | 258/265 - 462.49MB/s[K
+  |##################################################| 262/265 - 468.61MB/s[K
+  |##################################################| 263/265 - 463.23MB/s[K
+  |##################################################| 265/265 - 467.20MB/s[K
+[I] loading tensors completed, taking 15.60s (read: 15.19s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.12s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (7286.88 MB, 265 tensors, 8 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.57 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 970.04 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |======>                                           | 1/8 -  47.51s/it - ETA 05:32[K[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] free compute buffer: 970.04 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.57 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 1005.74 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |============>                                     | 2/8 -  30.39s/it - ETA 03:53[K
+  |==================>                               | 3/8 -  30.40s/it - ETA 03:00[K
+  |=========================>                        | 4/8 -  30.51s/it - ETA 02:18[K
+  |===============================>                  | 5/8 -  30.49s/it - ETA 01:41[K
+  |=====================================>            | 6/8 -  30.45s/it - ETA 01:06[K
+  |===========================================>      | 7/8 -  30.42s/it - ETA 00:32[K
+  |==================================================| 8/8 -  30.41s/it[K
+[I] sampling completed, taking 260.59s --- sampling.cpp:99
+[V] free compute buffer: 1005.74 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 949.58 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 370.27 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:191
+[V] processing 49 tiles --- tiling.cpp:192
+[I] loading 128/238 tensors from $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --- model_loader.cpp:1212
+
+  |################                                  |  39/128 - 620.63MB/s[K
+  |############################                      |  70/128 - 928.40MB/s[K
+  |##################################################| 128/128 - 788.72MB/s[K
+[I] loading tensors completed, taking 0.61s (read: 0.44s, memcpy: 0.00s, convert: 0.04s, copy_to_backend: 0.01s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |=>                                                |  1/49 -   1.82s/it - ETA 01:27[K
+  |==>                                               |  2/49 -   1.17s/it - ETA 01:10[K
+  |===>                                              |  3/49 -   1.17s/it - ETA 01:03[K
+  |====>                                             |  4/49 -   1.17s/it - ETA 01:00[K
+  |=====>                                            |  5/49 -   1.17s/it - ETA 00:57[K
+  |======>                                           |  6/49 -   1.17s/it - ETA 00:55[K
+  |=======>                                          |  7/49 -   1.17s/it - ETA 00:53[K
+  |========>                                         |  8/49 -   1.18s/it - ETA 00:51[K
+  |=========>                                        |  9/49 -   1.17s/it - ETA 00:49[K
+  |==========>                                       | 10/49 -   1.17s/it - ETA 00:48[K
+  |===========>                                      | 11/49 -   1.17s/it - ETA 00:46[K
+  |============>                                     | 12/49 -   1.17s/it - ETA 00:45[K
+  |=============>                                    | 13/49 -   1.18s/it - ETA 00:43[K
+  |==============>                                   | 14/49 -   1.17s/it - ETA 00:42[K
+  |===============>                                  | 15/49 -   1.17s/it - ETA 00:41[K
+  |================>                                 | 16/49 -   1.17s/it - ETA 00:40[K
+  |=================>                                | 17/49 -   1.17s/it - ETA 00:38[K
+  |==================>                               | 18/49 -   1.17s/it - ETA 00:37[K
+  |===================>                              | 19/49 -   1.17s/it - ETA 00:36[K
+  |====================>                             | 20/49 -   1.17s/it - ETA 00:34[K
+  |=====================>                            | 21/49 -   1.17s/it - ETA 00:33[K
+  |======================>                           | 22/49 -   1.17s/it - ETA 00:32[K
+  |=======================>                          | 23/49 -   1.17s/it - ETA 00:31[K
+  |========================>                         | 24/49 -   1.17s/it - ETA 00:29[K
+  |=========================>                        | 25/49 -   1.17s/it - ETA 00:28[K
+  |==========================>                       | 26/49 -   1.17s/it - ETA 00:27[K
+  |===========================>                      | 27/49 -   1.17s/it - ETA 00:26[K
+  |============================>                     | 28/49 -   1.17s/it - ETA 00:25[K
+  |=============================>                    | 29/49 -   1.17s/it - ETA 00:23[K
+  |==============================>                   | 30/49 -   1.17s/it - ETA 00:22[K
+  |===============================>                  | 31/49 -   1.17s/it - ETA 00:21[K
+  |================================>                 | 32/49 -   1.17s/it - ETA 00:20[K
+  |=================================>                | 33/49 -   1.17s/it - ETA 00:19[K
+  |==================================>               | 34/49 -   1.17s/it - ETA 00:17[K
+  |===================================>              | 35/49 -   1.17s/it - ETA 00:16[K
+  |====================================>             | 36/49 -   1.17s/it - ETA 00:15[K
+  |=====================================>            | 37/49 -   1.17s/it - ETA 00:14[K
+  |======================================>           | 38/49 -   1.17s/it - ETA 00:13[K
+  |=======================================>          | 39/49 -   1.17s/it - ETA 00:11[K
+  |========================================>         | 40/49 -   1.17s/it - ETA 00:10[K
+  |=========================================>        | 41/49 -   1.17s/it - ETA 00:09[K
+  |==========================================>       | 42/49 -   1.17s/it - ETA 00:08[K
+  |===========================================>      | 43/49 -   1.17s/it - ETA 00:07[K
+  |============================================>     | 44/49 -   1.17s/it - ETA 00:05[K
+  |=============================================>    | 45/49 -   1.17s/it - ETA 00:04[K
+  |==============================================>   | 46/49 -   1.17s/it - ETA 00:03[K
+  |===============================================>  | 47/49 -   1.17s/it - ETA 00:02[K
+  |================================================> | 48/49 -   1.17s/it - ETA 00:01[K
+  |==================================================| 49/49 -   1.17s/it[K
+[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.06 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 482.81 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[I] computing vae decode graph completed, taking 58.05s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases, 12083.20 MiB RAM for weights --- run_plan.cpp:77
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79
+[V]   load_dit: 7286.88 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 4302.33 MiB params, compute CPU, params disk --- run_plan.cpp:85
+[V]   load_vae: 644.38 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n" to 14 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] parse '<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\nA neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n', 1], ['A neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:345
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n" to 17 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A neon sign reading "OPEN LATE" above a small ramen shop on a rainy city street at night, reflections on the wet asphalt" to 28 tokens ["A", "Ġneon", "Ġsign", "Ġreading", "Ġ"", "OPEN", "ĠL", "ATE", """, "Ġabove", "Ġa", "Ġsmall", "Ġram", "en", "Ġshop", "Ġon", "Ġa", "Ġrainy", "Ġcity", "Ġstreet", "Ġat", "Ġnight", ",", "Ġreflections", "Ġon", "Ġthe", "Ġwet", "Ġasphalt", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 397/399 tensors from $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   3/397 -   0.00MB/s[K
+  |###                                               |  23/397 - 669.06MB/s[K
+  |#####                                             |  34/397 - 627.90MB/s[K
+  |#######                                           |  50/397 - 700.24MB/s[K
+  |#########                                         |  67/397 - 722.41MB/s[K
+  |##########                                        |  78/397 - 679.36MB/s[K
+  |#############                                     |  97/397 - 729.77MB/s[K
+  |###############                                   | 116/397 - 950.97MB/s[K
+  |##################                                | 137/397 - 957.48MB/s[K
+  |####################                              | 155/397 - 947.55MB/s[K
+  |######################                            | 171/397 - 930.35MB/s[K
+  |#########################                         | 192/397 - 940.37MB/s[K
+  |############################                      | 215/397 - 949.86MB/s[K
+  |##############################                    | 236/397 - 953.96MB/s[K
+  |################################                  | 254/397 - 949.14MB/s[K
+  |###################################               | 277/397 - 967.57MB/s[K
+  |#####################################             | 287/397 - 930.44MB/s[K
+  |######################################            | 298/397 - 913.09MB/s[K
+  |#######################################           | 309/397 - 893.00MB/s[K
+  |#########################################         | 320/397 - 867.17MB/s[K
+  |#########################################         | 324/397 - 834.17MB/s[K
+  |##########################################        | 327/397 - 802.42MB/s[K
+  |###########################################       | 336/397 - 745.08MB/s[K
+  |############################################      | 349/397 - 736.41MB/s[K
+  |#############################################     | 357/397 - 726.88MB/s[K
+  |###############################################   | 368/397 - 720.49MB/s[K
+  |################################################  | 379/397 - 715.48MB/s[K
+  |################################################# | 386/397 - 703.09MB/s[K
+  |##################################################| 397/397 - 683.56MB/s[K
+[I] loading tensors completed, taking 6.29s (read: 6.19s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:760
+[V] qwen3vl compute buffer size: 6.26 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[I] computing condition graph completed, taking 8656 ms --- llm_conditioner.cpp:1525
+[V] conditioning cache stored (3/4) --- conditioning_cache.h:131
+[V] free compute buffer: 6.26 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[I] loading 265/265 tensors from $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --- model_loader.cpp:1212
+
+  |###                                               |  11/265 - 178.25MB/s[K
+  |###                                               |  13/265 - 170.73MB/s[K
+  |####                                              |  18/265 - 356.98MB/s[K
+  |#####                                             |  22/265 - 348.52MB/s[K
+  |#####                                             |  26/265 - 343.83MB/s[K
+  |#######                                           |  33/265 - 452.13MB/s[K
+  |#######                                           |  34/265 - 398.22MB/s[K
+  |########                                          |  38/265 - 463.45MB/s[K
+  |########                                          |  42/265 - 430.49MB/s[K
+  |#########                                         |  45/265 - 471.17MB/s[K
+  |##########                                        |  49/265 - 443.83MB/s[K
+  |##########                                        |  52/265 - 462.88MB/s[K
+  |###########                                       |  57/265 - 459.86MB/s[K
+  |############                                      |  59/265 - 467.84MB/s[K
+  |#############                                     |  65/265 - 469.06MB/s[K
+  |#############                                     |  67/265 - 449.98MB/s[K
+  |##############                                    |  73/265 - 477.84MB/s[K
+  |##############                                    |  74/265 - 455.26MB/s[K
+  |###############                                   |  78/265 - 479.67MB/s[K
+  |################                                  |  82/265 - 464.09MB/s[K
+  |################                                  |  84/265 - 469.53MB/s[K
+  |#################                                 |  89/265 - 467.44MB/s[K
+  |#################                                 |  90/265 - 451.00MB/s[K
+  |##################                                |  94/265 - 470.44MB/s[K
+  |###################                               |  98/265 - 458.41MB/s[K
+  |###################                               |  99/265 - 443.52MB/s[K
+  |####################                              | 105/265 - 460.73MB/s[K
+  |#####################                             | 106/265 - 447.62MB/s[K
+  |#####################                             | 110/265 - 463.27MB/s[K
+  |######################                            | 114/265 - 453.50MB/s[K
+  |#######################                           | 117/265 - 465.78MB/s[K
+  |#######################                           | 121/265 - 456.67MB/s[K
+  |########################                          | 124/265 - 463.09MB/s[K
+  |#########################                         | 129/265 - 461.39MB/s[K
+  |#########################                         | 131/265 - 453.13MB/s[K
+  |##########################                        | 137/265 - 466.09MB/s[K
+  |###########################                       | 138/265 - 455.96MB/s[K
+  |###########################                       | 140/265 - 459.48MB/s[K
+  |############################                      | 145/265 - 458.50MB/s[K
+  |############################                      | 146/265 - 449.08MB/s[K
+  |#############################                     | 153/265 - 462.22MB/s[K
+  |##############################                    | 154/265 - 453.37MB/s[K
+  |##############################                    | 156/265 - 456.55MB/s[K
+  |###############################                   | 161/265 - 455.79MB/s[K
+  |###############################                   | 164/265 - 460.33MB/s[K
+  |################################                  | 169/265 - 459.13MB/s[K
+  |#################################                 | 170/265 - 450.87MB/s[K
+  |#################################                 | 173/265 - 458.68MB/s[K
+  |##################################                | 177/265 - 452.91MB/s[K
+  |##################################                | 178/265 - 445.54MB/s[K
+  |###################################               | 181/265 - 453.13MB/s[K
+  |####################################              | 186/265 - 449.10MB/s[K
+  |####################################              | 188/265 - 451.38MB/s[K
+  |#####################################             | 193/265 - 450.62MB/s[K
+  |#####################################             | 195/265 - 445.35MB/s[K
+  |######################################            | 201/265 - 453.54MB/s[K
+  |#######################################           | 202/265 - 446.84MB/s[K
+  |#######################################           | 203/265 - 440.75MB/s[K
+  |########################################          | 209/265 - 448.82MB/s[K
+  |########################################          | 210/265 - 442.89MB/s[K
+  |#########################################         | 213/265 - 449.06MB/s[K
+  |##########################################        | 218/265 - 445.68MB/s[K
+  |##########################################        | 220/265 - 447.65MB/s[K
+  |###########################################       | 225/265 - 446.97MB/s[K
+  |###########################################       | 227/265 - 448.89MB/s[K
+  |############################################      | 233/265 - 449.56MB/s[K
+  |#############################################     | 234/265 - 443.96MB/s[K
+  |#############################################     | 236/265 - 446.00MB/s[K
+  |##############################################    | 241/265 - 445.57MB/s[K
+  |##############################################    | 242/265 - 440.24MB/s[K
+  |###############################################   | 246/265 - 446.76MB/s[K
+  |################################################  | 250/265 - 442.92MB/s[K
+  |################################################  | 252/265 - 444.66MB/s[K
+  |################################################# | 258/265 - 445.31MB/s[K
+  |##################################################| 260/265 - 446.97MB/s[K
+  |##################################################| 263/265 - 446.60MB/s[K
+  |##################################################| 263/265 - 440.89MB/s[K
+  |##################################################| 265/265 - 446.64MB/s[K
+[I] loading tensors completed, taking 16.32s (read: 15.87s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.13s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (7286.88 MB, 265 tensors, 8 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.60 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 970.85 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |======>                                           | 1/8 -  48.18s/it - ETA 05:37[K[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] free compute buffer: 970.85 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.60 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 1005.78 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |============>                                     | 2/8 -  30.44s/it - ETA 03:55[K
+  |==================>                               | 3/8 -  30.43s/it - ETA 03:01[K
+  |=========================>                        | 4/8 -  30.44s/it - ETA 02:19[K
+  |===============================>                  | 5/8 -  30.42s/it - ETA 01:41[K
+  |=====================================>            | 6/8 -  30.41s/it - ETA 01:06[K
+  |===========================================>      | 7/8 -  30.37s/it - ETA 00:32[K
+  |==================================================| 8/8 -  30.29s/it[K
+[I] sampling completed, taking 260.98s --- sampling.cpp:99
+[V] free compute buffer: 1005.78 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 949.58 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 370.27 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:191
+[V] processing 49 tiles --- tiling.cpp:192
+[I] loading 128/238 tensors from $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --- model_loader.cpp:1212
+
+  |##                                                |   3/128 -   0.00MB/s[K
+  |#################                                 |  42/128 - 719.19MB/s[K
+  |############################                      |  70/128 - 923.84MB/s[K
+  |##################################################| 128/128 - 782.32MB/s[K
+[I] loading tensors completed, taking 0.62s (read: 0.45s, memcpy: 0.00s, convert: 0.03s, copy_to_backend: 0.01s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |=>                                                |  1/49 -   1.84s/it - ETA 01:28[K
+  |==>                                               |  2/49 -   1.17s/it - ETA 01:10[K
+  |===>                                              |  3/49 -   1.17s/it - ETA 01:04[K
+  |====>                                             |  4/49 -   1.17s/it - ETA 01:00[K
+  |=====>                                            |  5/49 -   1.17s/it - ETA 00:57[K
+  |======>                                           |  6/49 -   1.17s/it - ETA 00:55[K
+  |=======>                                          |  7/49 -   1.17s/it - ETA 00:53[K
+  |========>                                         |  8/49 -   1.17s/it - ETA 00:51[K
+  |=========>                                        |  9/49 -   1.17s/it - ETA 00:49[K
+  |==========>                                       | 10/49 -   1.17s/it - ETA 00:48[K
+  |===========>                                      | 11/49 -   1.17s/it - ETA 00:46[K
+  |============>                                     | 12/49 -   1.17s/it - ETA 00:45[K
+  |=============>                                    | 13/49 -   1.17s/it - ETA 00:44[K
+  |==============>                                   | 14/49 -   1.17s/it - ETA 00:42[K
+  |===============>                                  | 15/49 -   1.17s/it - ETA 00:41[K
+  |================>                                 | 16/49 -   1.17s/it - ETA 00:40[K
+  |=================>                                | 17/49 -   1.17s/it - ETA 00:38[K
+  |==================>                               | 18/49 -   1.17s/it - ETA 00:37[K
+  |===================>                              | 19/49 -   1.17s/it - ETA 00:36[K
+  |====================>                             | 20/49 -   1.17s/it - ETA 00:34[K
+  |=====================>                            | 21/49 -   1.17s/it - ETA 00:33[K
+  |======================>                           | 22/49 -   1.17s/it - ETA 00:32[K
+  |=======================>                          | 23/49 -   1.17s/it - ETA 00:31[K
+  |========================>                         | 24/49 -   1.17s/it - ETA 00:29[K
+  |=========================>                        | 25/49 -   1.17s/it - ETA 00:28[K
+  |==========================>                       | 26/49 -   1.17s/it - ETA 00:27[K
+  |===========================>                      | 27/49 -   1.17s/it - ETA 00:26[K
+  |============================>                     | 28/49 -   1.17s/it - ETA 00:25[K
+  |=============================>                    | 29/49 -   1.17s/it - ETA 00:23[K
+  |==============================>                   | 30/49 -   1.17s/it - ETA 00:22[K
+  |===============================>                  | 31/49 -   1.17s/it - ETA 00:21[K
+  |================================>                 | 32/49 -   1.17s/it - ETA 00:20[K
+  |=================================>                | 33/49 -   1.17s/it - ETA 00:19[K
+  |==================================>               | 34/49 -   1.17s/it - ETA 00:17[K
+  |===================================>              | 35/49 -   1.17s/it - ETA 00:16[K
+  |====================================>             | 36/49 -   1.17s/it - ETA 00:15[K
+  |=====================================>            | 37/49 -   1.17s/it - ETA 00:14[K
+  |======================================>           | 38/49 -   1.17s/it - ETA 00:13[K
+  |=======================================>          | 39/49 -   1.17s/it - ETA 00:11[K
+  |========================================>         | 40/49 -   1.17s/it - ETA 00:10[K
+  |=========================================>        | 41/49 -   1.17s/it - ETA 00:09[K
+  |==========================================>       | 42/49 -   1.17s/it - ETA 00:08[K
+  |===========================================>      | 43/49 -   1.17s/it - ETA 00:07[K
+  |============================================>     | 44/49 -   1.17s/it - ETA 00:05[K
+  |=============================================>    | 45/49 -   1.17s/it - ETA 00:04[K
+  |==============================================>   | 46/49 -   1.17s/it - ETA 00:03[K
+  |===============================================>  | 47/49 -   1.17s/it - ETA 00:02[K
+  |================================================> | 48/49 -   1.17s/it - ETA 00:01[K
+  |==================================================| 49/49 -   1.17s/it[K
+[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.06 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 482.81 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[I] computing vae decode graph completed, taking 58.01s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases, 10936.32 MiB RAM for weights --- run_plan.cpp:77
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79
+[V]   load_dit: 7286.88 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 4302.33 MiB params, compute CPU, params disk --- run_plan.cpp:85
+[V]   load_vae: 644.38 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n" to 14 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] parse '<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\nIsometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n', 1], ['Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:345
+[V] split prompt "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n<|im_start|>user\n" to 17 tokens ["<|im_start|>", "system", "Ċ", "Com", "preh", "end", "Ġand", "Ġanalyze", "Ġthe", "Ġprovided", "Ġprompt", ".", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "Isometric illustration of a tiny island with a lighthouse, two sailboats and seagulls, clean vector style, pastel colors" to 27 tokens ["Is", "ometric", "Ġillustration", "Ġof", "Ġa", "Ġtiny", "Ġisland", "Ġwith", "Ġa", "Ġl", "ighthouse", ",", "Ġtwo", "Ġsail", "boats", "Ġand", "Ġse", "ag", "ulls", ",", "Ġclean", "Ġvector", "Ġstyle", ",", "Ġpast", "el", "Ġcolors", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 397/399 tensors from $MODELS/Qwen/Qwen3-VL-8B-Instruct-GGUF/Qwen3VL-8B-Instruct-Q4_K_M.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   2/397 -   0.00MB/s[K
+  |###                                               |  23/397 - 675.49MB/s[K
+  |#####                                             |  34/397 - 615.89MB/s[K
+  |#######                                           |  50/397 - 696.84MB/s[K
+  |#########                                         |  67/397 - 721.53MB/s[K
+  |##########                                        |  78/397 - 678.70MB/s[K
+  |#############                                     | 100/397 - 740.78MB/s[K
+  |###############                                   | 118/397 - 950.62MB/s[K
+  |##################                                | 138/397 - 958.29MB/s[K
+  |####################                              | 155/397 - 946.02MB/s[K
+  |#######################                           | 178/397 - 971.04MB/s[K
+  |#########################                         | 196/397 - 951.41MB/s[K
+  |############################                      | 217/397 - 946.98MB/s[K
+  |##############################                    | 237/397 - 951.63MB/s[K
+  |#################################                 | 258/397 - 955.64MB/s[K
+  |####################################              | 280/397 - 958.95MB/s[K
+  |#####################################             | 291/397 - 933.74MB/s[K
+  |#######################################           | 302/397 - 909.02MB/s[K
+  |########################################          | 313/397 - 886.82MB/s[K
+  |#########################################         | 320/397 - 859.01MB/s[K
+  |#########################################         | 321/397 - 825.36MB/s[K
+  |#########################################         | 324/397 - 786.39MB/s[K
+  |###########################################       | 335/397 - 737.58MB/s[K
+  |############################################      | 346/397 - 728.22MB/s[K
+  |#############################################     | 353/397 - 714.64MB/s[K
+  |##############################################    | 364/397 - 708.62MB/s[K
+  |###############################################   | 373/397 - 702.34MB/s[K
+  |################################################  | 380/397 - 687.06MB/s[K
+  |##################################################| 390/397 - 682.04MB/s[K
+  |##################################################| 397/397 - 674.98MB/s[K
+[I] loading tensors completed, taking 6.37s (read: 6.30s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (4302.32 MB, 397 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:760
+[V] qwen3vl compute buffer size: 6.14 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[I] computing condition graph completed, taking 8674 ms --- llm_conditioner.cpp:1525
+[V] conditioning cache stored (4/4) --- conditioning_cache.h:131
+[V] free compute buffer: 6.14 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image_2_1 build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[I] loading 265/265 tensors from $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   2/265 -   0.00MB/s[K
+  |###                                               |  11/265 - 174.78MB/s[K
+  |###                                               |  14/265 - 213.86MB/s[K
+  |####                                              |  19/265 - 382.84MB/s[K
+  |#####                                             |  25/265 - 413.50MB/s[K
+  |######                                            |  28/265 - 463.18MB/s[K
+  |#######                                           |  33/265 - 455.82MB/s[K
+  |#######                                           |  35/265 - 412.84MB/s[K
+  |########                                          |  41/265 - 476.38MB/s[K
+  |########                                          |  42/265 - 431.42MB/s[K
+  |##########                                        |  49/265 - 488.69MB/s[K
+  |##########                                        |  50/265 - 451.97MB/s[K
+  |###########                                       |  57/265 - 497.69MB/s[K
+  |###########                                       |  58/265 - 464.85MB/s[K
+  |#############                                     |  65/265 - 502.38MB/s[K
+  |#############                                     |  66/265 - 473.82MB/s[K
+  |##############                                    |  69/265 - 495.69MB/s[K
+  |##############                                    |  73/265 - 476.61MB/s[K
+  |###############                                   |  77/265 - 500.77MB/s[K
+  |################                                  |  81/265 - 483.79MB/s[K
+  |################                                  |  84/265 - 492.65MB/s[K
+  |#################                                 |  89/265 - 488.82MB/s[K
+  |#################                                 |  90/265 - 470.49MB/s[K
+  |##################                                |  92/265 - 475.27MB/s[K
+  |###################                               |  97/265 - 473.03MB/s[K
+  |###################                               |  99/265 - 460.56MB/s[K
+  |####################                              | 103/265 - 478.29MB/s[K
+  |#####################                             | 106/265 - 463.89MB/s[K
+  |#####################                             | 109/265 - 476.62MB/s[K
+  |######################                            | 114/265 - 469.08MB/s[K
+  |#######################                           | 117/265 - 481.02MB/s[K
+  |#######################                           | 121/265 - 470.47MB/s[K
+  |########################                          | 124/265 - 476.21MB/s[K
+  |#########################                         | 129/265 - 474.42MB/s[K
+  |#########################                         | 130/265 - 462.97MB/s[K
+  |##########################                        | 134/265 - 475.47MB/s[K
+  |##########################                        | 137/265 - 464.77MB/s[K
+  |###########################                       | 140/265 - 469.82MB/s[K
+  |############################                      | 145/265 - 468.13MB/s[K
+  |############################                      | 148/265 - 472.90MB/s[K
+  |#############################                     | 153/265 - 471.21MB/s[K
+  |##############################                    | 154/265 - 461.55MB/s[K
+  |##############################                    | 158/265 - 472.36MB/s[K
+  |###############################                   | 162/265 - 465.09MB/s[K
+  |###############################                   | 163/265 - 456.63MB/s[K
+  |################################                  | 169/265 - 466.93MB/s[K
+  |#################################                 | 170/265 - 458.70MB/s[K
+  |##################################                | 177/265 - 469.90MB/s[K
+  |##################################                | 178/265 - 461.94MB/s[K
+  |###################################               | 185/265 - 472.57MB/s[K
+  |####################################              | 186/265 - 464.62MB/s[K
+  |####################################              | 188/265 - 467.02MB/s[K
+  |#####################################             | 193/265 - 466.14MB/s[K
+  |#####################################             | 194/265 - 458.80MB/s[K
+  |######################################            | 201/265 - 468.84MB/s[K
+  |#######################################           | 202/265 - 462.00MB/s[K
+  |#######################################           | 205/265 - 468.50MB/s[K
+  |########################################          | 209/265 - 463.04MB/s[K
+  |########################################          | 211/265 - 457.74MB/s[K
+  |#########################################         | 217/265 - 465.27MB/s[K
+  |##########################################        | 218/265 - 458.73MB/s[K
+  |##########################################        | 221/265 - 464.78MB/s[K
+  |###########################################       | 225/265 - 459.87MB/s[K
+  |############################################      | 228/265 - 463.16MB/s[K
+  |############################################      | 233/265 - 462.58MB/s[K
+  |#############################################     | 234/265 - 456.69MB/s[K
+  |#############################################     | 236/265 - 458.66MB/s[K
+  |##############################################    | 241/265 - 458.07MB/s[K
+  |##############################################    | 243/265 - 453.91MB/s[K
+  |###############################################   | 249/265 - 460.67MB/s[K
+  |################################################  | 250/265 - 455.22MB/s[K
+  |################################################  | 252/265 - 456.98MB/s[K
+  |################################################# | 258/265 - 457.57MB/s[K
+  |################################################# | 259/265 - 452.42MB/s[K
+  |##################################################| 263/265 - 458.71MB/s[K
+  |##################################################| 263/265 - 452.46MB/s[K
+  |##################################################| 265/265 - 459.04MB/s[K
+[I] loading tensors completed, taking 15.87s (read: 15.46s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.12s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (7286.88 MB, 265 tensors, 8 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.59 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 970.58 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |======>                                           | 1/8 -  47.71s/it - ETA 05:33[K[V] qwen_image_2_1 build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] free compute buffer: 970.58 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.59 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 1005.76 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |============>                                     | 2/8 -  30.33s/it - ETA 03:54[K
+  |==================>                               | 3/8 -  30.42s/it - ETA 03:00[K
+  |=========================>                        | 4/8 -  30.42s/it - ETA 02:18[K
+  |===============================>                  | 5/8 -  30.43s/it - ETA 01:41[K
+  |=====================================>            | 6/8 -  30.44s/it - ETA 01:06[K
+  |===========================================>      | 7/8 -  30.35s/it - ETA 00:32[K
+  |==================================================| 8/8 -  30.35s/it[K
+[I] sampling completed, taking 260.45s --- sampling.cpp:99
+[V] free compute buffer: 1005.76 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 949.58 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 370.27 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:191
+[V] processing 49 tiles --- tiling.cpp:192
+[I] loading 128/238 tensors from $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --- model_loader.cpp:1212
+
+  |##################                                |  44/128 - 821.81MB/s[K
+  |############################                      |  70/128 - 914.85MB/s[K
+  |##################################################| 128/128 - 777.28MB/s[K
+[I] loading tensors completed, taking 0.62s (read: 0.46s, memcpy: 0.00s, convert: 0.03s, copy_to_backend: 0.01s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |=>                                                |  1/49 -   1.83s/it - ETA 01:27[K
+  |==>                                               |  2/49 -   1.17s/it - ETA 01:10[K
+  |===>                                              |  3/49 -   1.17s/it - ETA 01:03[K
+  |====>                                             |  4/49 -   1.17s/it - ETA 01:00[K
+  |=====>                                            |  5/49 -   1.17s/it - ETA 00:57[K
+  |======>                                           |  6/49 -   1.17s/it - ETA 00:55[K
+  |=======>                                          |  7/49 -   1.17s/it - ETA 00:53[K
+  |========>                                         |  8/49 -   1.17s/it - ETA 00:51[K
+  |=========>                                        |  9/49 -   1.17s/it - ETA 00:49[K
+  |==========>                                       | 10/49 -   1.17s/it - ETA 00:48[K
+  |===========>                                      | 11/49 -   1.17s/it - ETA 00:46[K
+  |============>                                     | 12/49 -   1.17s/it - ETA 00:45[K
+  |=============>                                    | 13/49 -   1.17s/it - ETA 00:43[K
+  |==============>                                   | 14/49 -   1.17s/it - ETA 00:42[K
+  |===============>                                  | 15/49 -   1.17s/it - ETA 00:41[K
+  |================>                                 | 16/49 -   1.17s/it - ETA 00:39[K
+  |=================>                                | 17/49 -   1.17s/it - ETA 00:38[K
+  |==================>                               | 18/49 -   1.17s/it - ETA 00:37[K
+  |===================>                              | 19/49 -   1.17s/it - ETA 00:36[K
+  |====================>                             | 20/49 -   1.17s/it - ETA 00:34[K
+  |=====================>                            | 21/49 -   1.17s/it - ETA 00:33[K
+  |======================>                           | 22/49 -   1.17s/it - ETA 00:32[K
+  |=======================>                          | 23/49 -   1.17s/it - ETA 00:31[K
+  |========================>                         | 24/49 -   1.17s/it - ETA 00:29[K
+  |=========================>                        | 25/49 -   1.17s/it - ETA 00:28[K
+  |==========================>                       | 26/49 -   1.17s/it - ETA 00:27[K
+  |===========================>                      | 27/49 -   1.17s/it - ETA 00:26[K
+  |============================>                     | 28/49 -   1.17s/it - ETA 00:25[K
+  |=============================>                    | 29/49 -   1.17s/it - ETA 00:23[K
+  |==============================>                   | 30/49 -   1.17s/it - ETA 00:22[K
+  |===============================>                  | 31/49 -   1.17s/it - ETA 00:21[K
+  |================================>                 | 32/49 -   1.17s/it - ETA 00:20[K
+  |=================================>                | 33/49 -   1.17s/it - ETA 00:19[K
+  |==================================>               | 34/49 -   1.17s/it - ETA 00:17[K
+  |===================================>              | 35/49 -   1.17s/it - ETA 00:16[K
+  |====================================>             | 36/49 -   1.17s/it - ETA 00:15[K
+  |=====================================>            | 37/49 -   1.17s/it - ETA 00:14[K
+  |======================================>           | 38/49 -   1.17s/it - ETA 00:13[K
+  |=======================================>          | 39/49 -   1.17s/it - ETA 00:11[K
+  |========================================>         | 40/49 -   1.17s/it - ETA 00:10[K
+  |=========================================>        | 41/49 -   1.17s/it - ETA 00:09[K
+  |==========================================>       | 42/49 -   1.17s/it - ETA 00:08[K
+  |===========================================>      | 43/49 -   1.17s/it - ETA 00:07[K
+  |============================================>     | 44/49 -   1.17s/it - ETA 00:05[K
+  |=============================================>    | 45/49 -   1.17s/it - ETA 00:04[K
+  |==============================================>   | 46/49 -   1.17s/it - ETA 00:03[K
+  |===============================================>  | 47/49 -   1.17s/it - ETA 00:02[K
+  |================================================> | 48/49 -   1.17s/it - ETA 00:01[K
+  |==================================================| 49/49 -   1.17s/it[K
+[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.06 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 482.81 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[I] computing vae decode graph completed, taking 57.97s --- vae.hpp:372
+[V] auto-fit plan: 3 models, 3 phases, 12247.04 MiB RAM for weights --- run_plan.cpp:77
+[V]   MTL0: available weight/compute budget 11611.47 MiB --- run_plan.cpp:79
+[V]   load_dit: 7286.88 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 4302.33 MiB params, compute CPU, params disk --- run_plan.cpp:85
+[V]   load_vae: 644.38 MiB params, compute MTL0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[I] conditioning cache hit --- conditioning_cache.h:121
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image_2_1 build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[I] loading 265/265 tensors from $MODELS/unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q8_0.gguf --- model_loader.cpp:1212
+
+  |#                                                 |   1/265 -   0.00MB/s[K
+  |###                                               |  11/265 - 176.50MB/s[K
+  |###                                               |  13/265 - 169.08MB/s[K
+  |####                                              |  18/265 - 355.82MB/s[K
+  |####                                              |  20/265 - 309.84MB/s[K
+  |#####                                             |  25/265 - 330.88MB/s[K
+  |######                                            |  27/265 - 304.28MB/s[K
+  |#######                                           |  33/265 - 392.16MB/s[K
+  |#######                                           |  35/265 - 364.37MB/s[K
+  |########                                          |  41/265 - 424.98MB/s[K
+  |#########                                         |  43/265 - 399.92MB/s[K
+  |##########                                        |  49/265 - 445.81MB/s[K
+  |##########                                        |  52/265 - 463.26MB/s[K
+  |###########                                       |  57/265 - 460.03MB/s[K
+  |############                                      |  59/265 - 469.48MB/s[K
+  |#############                                     |  65/265 - 470.59MB/s[K
+  |#############                                     |  67/265 - 451.63MB/s[K
+  |##############                                    |  73/265 - 478.39MB/s[K
+  |##############                                    |  74/265 - 457.00MB/s[K
+  |###############                                   |  77/265 - 476.04MB/s[K
+  |################                                  |  81/265 - 460.62MB/s[K
+  |################                                  |  84/265 - 470.51MB/s[K
+  |#################                                 |  89/265 - 467.65MB/s[K
+  |#################                                 |  90/265 - 450.52MB/s[K
+  |##################                                |  93/265 - 465.93MB/s[K
+  |###################                               |  98/265 - 457.33MB/s[K
+  |###################                               |  99/265 - 442.52MB/s[K
+  |####################                              | 105/265 - 460.23MB/s[K
+  |#####################                             | 106/265 - 446.53MB/s[K
+  |#####################                             | 109/265 - 459.79MB/s[K
+  |######################                            | 113/265 - 449.78MB/s[K
+  |######################                            | 115/265 - 440.35MB/s[K
+  |#######################                           | 121/265 - 455.42MB/s[K
+  |########################                          | 122/265 - 444.01MB/s[K
+  |#########################                         | 129/265 - 460.20MB/s[K
+  |#########################                         | 130/265 - 449.44MB/s[K
+  |##########################                        | 137/265 - 464.33MB/s[K
+  |###########################                       | 138/265 - 453.86MB/s[K
+  |###########################                       | 140/265 - 457.42MB/s[K
+  |############################                      | 145/265 - 456.04MB/s[K
+  |############################                      | 148/265 - 461.27MB/s[K
+  |#############################                     | 153/265 - 460.35MB/s[K
+  |##############################                    | 154/265 - 451.43MB/s[K
+  |##############################                    | 158/265 - 462.29MB/s[K
+  |###############################                   | 162/265 - 455.51MB/s[K
+  |################################                  | 165/265 - 463.75MB/s[K
+  |################################                  | 169/265 - 457.09MB/s[K
+  |#################################                 | 171/265 - 450.90MB/s[K
+  |##################################                | 177/265 - 460.36MB/s[K
+  |##################################                | 178/265 - 452.53MB/s[K
+  |###################################               | 185/265 - 463.50MB/s[K
+  |####################################              | 186/265 - 456.14MB/s[K
+  |####################################              | 188/265 - 458.53MB/s[K
+  |#####################################             | 193/265 - 457.70MB/s[K
+  |#####################################             | 195/265 - 452.42MB/s[K
+  |######################################            | 201/265 - 460.69MB/s[K
+  |#######################################           | 202/265 - 453.84MB/s[K
+  |#######################################           | 205/265 - 460.53MB/s[K
+  |########################################          | 210/265 - 456.81MB/s[K
+  |#########################################         | 212/265 - 458.94MB/s[K
+  |#########################################         | 217/265 - 458.35MB/s[K
+  |##########################################        | 218/265 - 452.38MB/s[K
+  |###########################################       | 225/265 - 461.10MB/s[K
+  |###########################################       | 226/265 - 454.92MB/s[K
+  |############################################      | 233/265 - 463.18MB/s[K
+  |#############################################     | 234/265 - 457.16MB/s[K
+  |#############################################     | 236/265 - 458.93MB/s[K
+  |##############################################    | 241/265 - 458.10MB/s[K
+  |##############################################    | 243/265 - 453.81MB/s[K
+  |###############################################   | 249/265 - 460.57MB/s[K
+  |################################################  | 250/265 - 455.03MB/s[K
+  |################################################  | 254/265 - 461.55MB/s[K
+  |################################################# | 258/265 - 457.54MB/s[K
+  |##################################################| 260/265 - 459.38MB/s[K
+  |##################################################| 263/265 - 458.93MB/s[K
+  |##################################################| 264/265 - 454.80MB/s[K
+  |##################################################| 265/265 - 458.29MB/s[K
+[I] loading tensors completed, taking 15.90s (read: 15.45s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.11s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (7286.88 MB, 265 tensors, 8 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.55 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 969.77 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |======>                                           | 1/8 -  47.93s/it - ETA 05:35[K[V] qwen_image_2_1 build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:1034
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] free compute buffer: 969.77 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.55 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60
+[V] ggml: ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120
+[V] qwen_image_2_1 compute buffer size: 5.00 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] qwen_image_2_1 compute buffer size: 1005.71 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |============>                                     | 2/8 -  30.45s/it - ETA 03:55[K
+  |==================>                               | 3/8 -  30.42s/it - ETA 03:01[K
+  |=========================>                        | 4/8 -  30.40s/it - ETA 02:19[K
+  |===============================>                  | 5/8 -  30.40s/it - ETA 01:41[K
+  |=====================================>            | 6/8 -  30.41s/it - ETA 01:06[K
+  |===========================================>      | 7/8 -  30.40s/it - ETA 00:32[K
+  |==================================================| 8/8 -  30.36s/it[K
+[I] sampling completed, taking 260.77s --- sampling.cpp:99
+[V] free compute buffer: 1005.71 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 5.00 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 949.58 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 1020.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 969.00 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] model manager released 370.27 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[V] VAE decode tile size: 256x256 pixels (16x16 latent) --- vae.hpp:336
+[V] num tiles : 7, 7  --- tiling.cpp:191
+[V] processing 49 tiles --- tiling.cpp:192
+[I] loading 128/238 tensors from $MODELS/Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors --- model_loader.cpp:1212
+
+  |#                                                 |   2/128 -   0.00MB/s[K
+  |###################                               |  47/128 - 922.49MB/s[K
+  |#############################                     |  72/128 - 910.97MB/s[K
+  |##################################################| 128/128 - 771.08MB/s[K
+[I] loading tensors completed, taking 0.63s (read: 0.45s, memcpy: 0.00s, convert: 0.03s, copy_to_backend: 0.01s) --- model_loader.cpp:1476
+[V] model manager prepared params backend buffers (482.81 MB, 128 tensors, 1 blocks, VRAM) on MTL0 --- model_manager.cpp:760
+[V] wan_vae compute buffer size: 0.06 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:795
+[V] wan_vae compute buffer size: 486.00 MB(VRAM) on MTL0 (peak across 1 segment) --- execution_engine.cpp:795
+
+  |=>                                                |  1/49 -   1.83s/it - ETA 01:27[K
+  |==>                                               |  2/49 -   1.17s/it - ETA 01:10[K
+  |===>                                              |  3/49 -   1.17s/it - ETA 01:03[K
+  |====>                                             |  4/49 -   1.17s/it - ETA 01:00[K
+  |=====>                                            |  5/49 -   1.17s/it - ETA 00:57[K
+  |======>                                           |  6/49 -   1.17s/it - ETA 00:55[K
+  |=======>                                          |  7/49 -   1.17s/it - ETA 00:53[K
+  |========>                                         |  8/49 -   1.17s/it - ETA 00:51[K
+  |=========>                                        |  9/49 -   1.17s/it - ETA 00:49[K
+  |==========>                                       | 10/49 -   1.17s/it - ETA 00:48[K
+  |===========>                                      | 11/49 -   1.17s/it - ETA 00:46[K
+  |============>                                     | 12/49 -   1.17s/it - ETA 00:45[K
+  |=============>                                    | 13/49 -   1.17s/it - ETA 00:43[K
+  |==============>                                   | 14/49 -   1.17s/it - ETA 00:42[K
+  |===============>                                  | 15/49 -   1.17s/it - ETA 00:41[K
+  |================>                                 | 16/49 -   1.17s/it - ETA 00:39[K
+  |=================>                                | 17/49 -   1.17s/it - ETA 00:38[K
+  |==================>                               | 18/49 -   1.17s/it - ETA 00:37[K
+  |===================>                              | 19/49 -   1.17s/it - ETA 00:36[K
+  |====================>                             | 20/49 -   1.17s/it - ETA 00:34[K
+  |=====================>                            | 21/49 -   1.17s/it - ETA 00:33[K
+  |======================>                           | 22/49 -   1.17s/it - ETA 00:32[K
+  |=======================>                          | 23/49 -   1.17s/it - ETA 00:31[K
+  |========================>                         | 24/49 -   1.17s/it - ETA 00:29[K
+  |=========================>                        | 25/49 -   1.17s/it - ETA 00:28[K
+  |==========================>                       | 26/49 -   1.17s/it - ETA 00:27[K
+  |===========================>                      | 27/49 -   1.17s/it - ETA 00:26[K
+  |============================>                     | 28/49 -   1.17s/it - ETA 00:25[K
+  |=============================>                    | 29/49 -   1.17s/it - ETA 00:23[K
+  |==============================>                   | 30/49 -   1.17s/it - ETA 00:22[K
+  |===============================>                  | 31/49 -   1.17s/it - ETA 00:21[K
+  |================================>                 | 32/49 -   1.17s/it - ETA 00:20[K
+  |=================================>                | 33/49 -   1.17s/it - ETA 00:19[K
+  |==================================>               | 34/49 -   1.17s/it - ETA 00:17[K
+  |===================================>              | 35/49 -   1.17s/it - ETA 00:16[K
+  |====================================>             | 36/49 -   1.17s/it - ETA 00:15[K
+  |=====================================>            | 37/49 -   1.17s/it - ETA 00:14[K
+  |======================================>           | 38/49 -   1.17s/it - ETA 00:13[K
+  |=======================================>          | 39/49 -   1.17s/it - ETA 00:11[K
+  |========================================>         | 40/49 -   1.17s/it - ETA 00:10[K
+  |=========================================>        | 41/49 -   1.17s/it - ETA 00:09[K
+  |==========================================>       | 42/49 -   1.17s/it - ETA 00:08[K
+  |===========================================>      | 43/49 -   1.17s/it - ETA 00:07[K
+  |============================================>     | 44/49 -   1.17s/it - ETA 00:05[K
+  |=============================================>    | 45/49 -   1.17s/it - ETA 00:04[K
+  |==============================================>   | 46/49 -   1.17s/it - ETA 00:03[K
+  |===============================================>  | 47/49 -   1.17s/it - ETA 00:02[K
+  |================================================> | 48/49 -   1.17s/it - ETA 00:01[K
+  |==================================================| 49/49 -   1.17s/it[K
+[V] free compute buffer: 486.00 MB(VRAM) on MTL0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.06 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] model manager released 482.81 MiB of weights from MTL0; they reload from the model file --- model_manager_reclaim.cpp:457
+[I] computing vae decode graph completed, taking 57.99s --- vae.hpp:372

@@ -146,6 +146,39 @@ for _n, _c in list(CONFIGS.items()):
         _e["parts"]["te"] = Q_TE_W4A8
     CONFIGS[f"{_n}-edit"] = _e
 
+# "Can Qwen-Image-2.1-Turbo run Responsive on stable-diffusion.cpp on the M4 16 GB, with a per-component mix chosen
+# by hand and the memory check fixed?": per-component mixes on a locally patched sd.cpp (MF_SDCPP, MF_SDCPP_BIN).
+# Each mix is a text-to-image config and an editing one ("-edit", which adds the vision tower).
+Q_TE_Q3 = f("unsloth/Qwen3-VL-8B-Instruct-GGUF", "b93a7ee713758252c555be4210c00540df954dc2", "Qwen3-VL-8B-Instruct-Q3_K_M.gguf")
+Q_VISION_Q8 = f("Qwen/Qwen3-VL-8B-Instruct-GGUF", "f982a07559d4a2f6c8744d840bf6fccab30eea96", "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf")
+# Qwen's untiled VAE decode at 1024² asks for an 8.8 GB Metal buffer, which never fits beside anything else: sd.cpp
+# fails it and retries tiled. Every mix past the baseline-equivalent "q8" therefore tiles from the start.
+TE_DISK = ["--mmap", "--params-backend", "te=disk", "--vae-tiling"]
+ALL_DISK = ["--mmap", "--params-backend", "disk", "--vae-tiling"]
+MIXES = {
+    "q8": dict(dit="Q8_0"),
+    "q8-tedisk": dict(dit="Q8_0", args=TE_DISK),
+    "q8-disk": dict(dit="Q8_0", args=ALL_DISK),
+    "q8-tecpu-disk": dict(dit="Q8_0", args=["--backend", "te=cpu", *ALL_DISK]),
+    "q6-tedisk": dict(dit="Q6_K", args=TE_DISK),
+    "q6-disk": dict(dit="Q6_K", args=ALL_DISK),
+    "q5-tedisk": dict(dit="Q5_K_M", args=TE_DISK),
+    "q4-tedisk": dict(dit="Q4_K_M", args=TE_DISK),
+    "q4-disk": dict(dit="Q4_K_M", args=ALL_DISK),
+    "q8-te3-disk": dict(dit="Q8_0", te=Q_TE_Q3, args=ALL_DISK),
+    "q4-te3-tedisk": dict(dit="Q4_K_M", te=Q_TE_Q3, args=TE_DISK),
+    # Editing: the reference image's 4096 condition tokens make Qwen's prefix cache about 2 GiB (FP16) on top of a
+    # 2-4 GB denoiser workspace; "-nopc" turns the cache off.
+    "q8-disk-nopc": dict(dit="Q8_0", args=[*ALL_DISK, "--model-args", "qwen_image_2_1_prefix_cache=false"]),
+    "q4-disk-nopc": dict(dit="Q4_K_M", args=[*ALL_DISK, "--model-args", "qwen_image_2_1_prefix_cache=false"]),
+}
+for _n, _m in MIXES.items():
+    _c = dict(model=QWEN, runtime="sdcpp", args=_m.get("args", []),
+              parts={"diffusion": Q_DIT(_m["dit"]), "te": _m.get("te", Q_TE), "vae": Q_VAE})
+    CONFIGS[f"m58-{_n}"] = _c
+    for _v, _part in (("", Q_VISION), ("-v8", Q_VISION_Q8)):
+        CONFIGS[f"m58-{_n}-edit{_v}"] = {**_c, "edit": True, "parts": {**_c["parts"], "vision": _part}}
+
 
 def local(part: dict) -> Path:
     return MODELS / part["repo"] / part["file"] if part["file"] else MODELS / part["repo"]
@@ -334,23 +367,29 @@ def pip_versions(venv: Path, names: list) -> dict:
 
 
 class SdCpp:
-    """stable-diffusion.cpp's sd-server with the build on its command line; native async job API."""
+    """stable-diffusion.cpp's sd-server with the build on its command line; native async job API.
+    MF_SDCPP picks the source tree (default $IMG_ROOT/sdcpp), MF_SDCPP_BIN the sd-server binary (default its
+    build/bin/sd-server) and MF_SDCPP_PATCH the local patch that binary was built with, recorded in the result."""
     name = "stable-diffusion.cpp"
-    DIR = ROOT / "sdcpp"
+    DIR = Path(os.environ.get("MF_SDCPP", ROOT / "sdcpp"))
+    BIN = Path(os.environ.get("MF_SDCPP_BIN", DIR / "build" / "bin" / "sd-server"))
     FLAG = {"diffusion": "--diffusion-model", "te": "--llm", "vae": "--vae", "vision": "--llm_vision"}
 
     def __init__(self, cfg, log):
         self.cfg, self.log, self.proc = cfg, log, None
 
     def version(self):
-        return {"commit": git_rev(self.DIR), "ggml_commit": git_rev(self.DIR / "ggml")}
+        patch = os.environ.get("MF_SDCPP_PATCH")
+        return {"commit": git_rev(self.DIR), "ggml_commit": git_rev(self.DIR / "ggml"),
+                "local_patch": Path(patch).read_text() if patch else None,
+                "binary_sha256": hashlib.sha256(self.BIN.read_bytes()).hexdigest()}
 
     def pids(self):
         return [self.proc.pid] if self.proc and self.proc.poll() is None else []
 
     def start(self) -> float:
         bench.port_free()
-        args = [str(self.DIR / "build" / "bin" / "sd-server"), "--listen-port", str(PORT), "-v"]
+        args = [str(self.BIN), "--listen-port", str(PORT), "-v"]
         for role, part in self.cfg["parts"].items():
             args += [self.FLAG[role], str(local(part))]
         args += self.cfg.get("args", [])
