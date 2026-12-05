@@ -6,13 +6,13 @@
 
 **Fit plan**: The decision of how a Source model will run on a Device profile: precision per part of the model, which parts stay in memory and which are read from disk, and which runtime executes it.
 
-**Fit**: The runnable result of carrying out a Fit plan: its weights, converted by sarto or taken from a Community build, plus everything needed to start the model, together with its measured speed and quality loss.
+**Fit**: The runnable result of carrying out a Fit plan: its weights, each part converted by sarto or taken from a Community build, plus everything needed to start the model, together with its measured speed and quality loss.
 
-**Candidate**: A set of weights a Fit plan measures on a Device profile, either a Community build or one converted by sarto. A Fit's weights are the candidate its plan run chose.
+**Candidate**: A set of weights a Fit plan measures on a Device profile, with each part of the model either converted by sarto or taken from a Community build, so one Candidate may mix both. A Fit's weights are the candidate its plan run chose.
 
 **Plan run**: One execution of a Fit plan on a machine, from listing its candidates to a Fit or a refusal.
 
-**Community build**: A quantized build of a Source model published by someone other than its authors (e.g. unsloth, ggml-org). It is never a Source model: its Quality loss is measured against the Source's Reference pack, like any other Fit's.
+**Community build**: A quantized build of a Source model, or of one or more of its parts, published by someone other than its authors (e.g. unsloth, ggml-org). It is never a Source model: its Quality loss is measured against the Source's Reference pack, like any other Fit's.
 
 **Usable**: A Fit fast enough for interactive use while the machine stays responsive. For a text model, it generates at least 5 tokens per second with at least 8K context. For an image model, it produces a 1024×1024 image from a prompt in at most 120 seconds, with the model already loaded, at the Source's recommended step count and guidance; editing must stay responsive but its speed is only reported.
 
@@ -32,7 +32,7 @@
 
 **Prompt set**: The fixed, versioned prompts shared by every Source model, across chat, code, multilingual and tool calls, plus one 8K-context prompt. Each Reference pack adds the Source's own responses to it.
 
-**Calibration set**: The fixed, versioned text a Source model is run on to measure which of its weights matter most before sarto quantizes it. It never overlaps the Prompt set, so Quality loss is never scored on text the quantization was tuned to.
+**Calibration set**: The fixed, versioned inputs a Source model is run on to measure which of its weights matter most before sarto quantizes it: text for a text model; prompts, plus input images for editing, sampled at the Source's own settings for an image model. It never overlaps the Prompt set, so Quality loss is never scored on inputs the quantization was tuned to.
 
 **Quality band**: The grade a Fit's Quality loss earns: Near-lossless, Lossy, or Rejected.
 
