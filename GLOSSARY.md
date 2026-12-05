@@ -14,7 +14,7 @@
 
 **Community build**: A quantized build of a Source model, or of one or more of its parts, published by someone other than its authors (e.g. unsloth, ggml-org). It is never a Source model: its Quality loss is measured against the Source's Reference pack, like any other Fit's.
 
-**Usable**: A Fit fast enough for interactive use while the machine stays responsive. For a text model, it generates at least 5 tokens per second with at least 8K context. For an image model, it produces a 1024×1024 image from a prompt in at most 120 seconds, with the model already loaded, at the Source's recommended step count and guidance; editing must stay responsive but its speed is only reported.
+**Usable**: A Fit fast enough for interactive use while the machine stays responsive. For a text model, it generates at least 5 tokens per second with at least 8K context. For an image model, it produces a 1024×1024 image from a prompt in at most 120 seconds, with the model already loaded, at the Source's recommended step count and guidance; editing and image-to-image must stay responsive but their speed is only reported.
 
 **Responsive**: The machine stays responsive while a Fit runs: the desktop and the app in front keep answering without hangs, and memory pressure is only rarely critical. Background apps may be swapped out.
 
